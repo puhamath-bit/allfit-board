@@ -42,6 +42,7 @@ h2{font-size:20px;color:#8A8F98;margin:34px 0 12px;letter-spacing:.05em}
 <script>
 const $=id=>document.getElementById(id);
 const fmt=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const idbDel=k=>{try{const r=indexedDB.open('allfit-board',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{r.result.transaction('kv','readwrite').objectStore('kv').delete(k)}}catch(e){}};
 const getL=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
 function newNote(bg){const id=Date.now().toString(36);const L=getL('allfit-notes');L.unshift({id,title:'노트 '+fmt(Date.now()),bg,updated:Date.now()});localStorage.setItem('allfit-notes',JSON.stringify(L));location.href='note.html?id='+id+'&bg='+bg}
 $('newBlack').onclick=()=>newNote('black');$('newWhite').onclick=()=>newNote('white');
@@ -50,9 +51,9 @@ function card(o){const d=document.createElement('div');d.className='card';d.inne
 function renderNotes(){const L=getL('allfit-notes');const box=$('notes');box.innerHTML='';if(!L.length){box.innerHTML='<div class="empty">아직 노트가 없어요.</div>';return}
  L.sort((a,b)=>b.updated-a.updated).forEach(n=>box.appendChild(card({title:n.title,sub:'마지막 수정 '+fmt(n.updated),href:'note.html?id='+n.id+'&bg='+(n.bg||'black'),ops:[
   ['이름 바꾸기',()=>{const t=prompt('노트 이름',n.title);if(t){n.title=t;localStorage.setItem('allfit-notes',JSON.stringify(L));renderNotes()}}],
-  ['삭제',()=>{if(confirm('"'+n.title+'" 노트를 지울까요?')){localStorage.removeItem('allfit-board:note:'+n.id);localStorage.setItem('allfit-notes',JSON.stringify(L.filter(x=>x!==n)));renderNotes()}},1]]})))}
+  ['삭제',()=>{if(confirm('"'+n.title+'" 노트를 지울까요?')){localStorage.removeItem('allfit-board:note:'+n.id);idbDel('allfit-board:note:'+n.id);localStorage.setItem('allfit-notes',JSON.stringify(L.filter(x=>x!==n)));renderNotes()}},1]]})))}
 function renderImps(){const L=getL('allfit-imps');const box=$('imps');box.innerHTML='';$('impH').style.display=L.length?'':'none';
- L.forEach(n=>box.appendChild(card({title:n.title,sub:'불러온 날 '+fmt(n.added),href:'note.html?imp='+n.id,ops:[['삭제',()=>{if(confirm('지울까요?')){localStorage.removeItem('allfit-imp:'+n.id);localStorage.removeItem('allfit-board:imp:'+n.id);localStorage.setItem('allfit-imps',JSON.stringify(L.filter(x=>x!==n)));renderImps()}},1]]})))}
+ L.forEach(n=>box.appendChild(card({title:n.title,sub:'불러온 날 '+fmt(n.added),href:'note.html?imp='+n.id,ops:[['삭제',()=>{if(confirm('지울까요?')){localStorage.removeItem('allfit-imp:'+n.id);localStorage.removeItem('allfit-board:imp:'+n.id);idbDel('allfit-board:imp:'+n.id);localStorage.setItem('allfit-imps',JSON.stringify(L.filter(x=>x!==n)));renderImps()}},1]]})))}
 fetch('lessons.json',{cache:'no-store'}).then(r=>r.json()).then(L=>{const box=$('lessons');box.innerHTML='';L.forEach(l=>box.appendChild(card({title:l.title,sub:l.sub,href:l.file})))}).catch(()=>{$('lessons').innerHTML='<div class="empty">강의안 목록을 못 불러왔어요 (인터넷 확인).</div>'});
 $('imp').onclick=()=>$('file').click();
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const html=await f.text();const id=Date.now().toString(36);
