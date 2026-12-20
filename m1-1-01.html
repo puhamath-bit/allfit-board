@@ -60,17 +60,28 @@ svg [data-b]{transform:none}
 .neon{text-shadow:none}
 .title,.pq,.ln,.pr,.ch{color:#fff}
 #stage [style*="color:var(--n)"],#stage [style*="color:#FFE08A"],#stage [style*="color:#8A8F98"],#stage [style*="color:var(--g)"],#stage [style*="color:#D8DADD"]{color:#fff!important}
-.ap,.ap *{color:#000!important}</style></head><body><div id="stage">
+.ap,.ap *{color:#000!important}
+/* 2026-12-21 재구성: 문제 이미지 · 교재 개념 */
+.qlab{position:absolute;left:90px;font-size:28px;font-weight:700;letter-spacing:.04em;color:#fff}
+.qimg{position:absolute;left:90px;display:block;filter:invert(1);mix-blend-mode:normal;background:transparent}
+.ctt{position:absolute;left:90px;top:150px;font-weight:700;font-size:54px}
+.cp{font-size:36px;line-height:1.45;margin-bottom:20px}
+.cp b{font-weight:700}
+.ex{font-size:32px;padding-left:58px;margin-top:4px}
+.tg{display:inline-block;padding:2px 14px;border:2px solid #FFE08A;border-radius:10px;font-size:28px;font-weight:700;margin-right:12px;vertical-align:middle}
+.sn{font-size:31px;line-height:1.4;margin-bottom:14px}
+.side{border:2px dashed #5a5f66;border-radius:18px;padding:18px 24px}
+</style></head><body><div id="stage">
 
 <!-- S1 표지 -->
 <section class="slide">
   <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해 (1)</div></div>
   <div class="ab" style="left:90px;top:300px;width:1130px">
-    <div data-b="1" class="num" style="font-size:44px;color:var(--n);letter-spacing:.1em">Ⅰ. 소인수분해</div>
+    <div data-b="1" class="num" style="font-size:44px;letter-spacing:.1em">Ⅰ. 소인수분해</div>
     <div data-b="2" style="margin-top:26px;font-weight:700;font-size:110px;line-height:1.12">1강 <span class="neon">소인수분해 (1)</span></div>
-    <div data-b="3" style="margin-top:40px;font-size:40px;color:var(--g)">소수와 합성수 · 거듭제곱 · 소인수분해</div>
+    <div data-b="3" style="margin-top:40px;font-size:40px">소수와 합성수 · 거듭제곱 · 소인수분해</div>
   </div>
-  <div class="ab" style="left:90px;top:900px;font-size:26px;color:var(--g)">올피터(ALL-FITTER) 정쌤</div>
+  <div class="ab" style="left:90px;top:900px;font-size:26px">올피터(ALL-FITTER) 정쌤</div>
   <div class="pg">01</div>
 </section>
 
@@ -79,410 +90,472 @@ svg [data-b]{transform:none}
   <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 오늘 배울 것</div></div>
   <div class="title">오늘 배울 것</div>
   <div class="col" style="top:330px">
-    <div data-b="1" class="ln big" style="margin-bottom:56px"><span class="num neon">1.</span> 소수와 합성수</div>
-    <div data-b="2" class="ln big" style="margin-bottom:56px"><span class="num neon">2.</span> 거듭제곱 <span class="dim" style="font-size:44px">(밑과 지수)</span></div>
-    <div data-b="3" class="ln big"><span class="num neon">3.</span> 소인수분해와 소인수</div>
+    <div data-b="1" class="ln big" style="margin-bottom:56px"><span class="num">1.</span> 소수와 합성수</div>
+    <div data-b="2" class="ln big" style="margin-bottom:56px"><span class="num">2.</span> 거듭제곱 <span style="font-size:44px">(밑과 지수)</span></div>
+    <div data-b="3" class="ln big"><span class="num">3.</span> 소인수분해와 소인수</div>
   </div>
   <div class="pg">02</div>
 </section>
 
-<!-- S3 약수의 개수 -->
+<!-- S3 개념: 소수와 합성수 -->
 <section class="slide">
   <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수</div></div>
-  <div class="title">약수의 <span class="neon">개수</span></div>
-  <div class="col" style="top:270px">
-    <div data-b="1" class="ln"><span class="tex" data-tex="6=1\times6=2\times3"></span></div>
-    <div data-b="2" class="ln">6의 약수 → <span class="num">1, 2, 3, 6</span></div>
-    <div data-b="3" style="margin-bottom:30px"><table class="tb num">
-      <tr><td class="l">수</td><td class="h" style="width:150px">1</td><td class="h" style="width:150px">2</td><td class="h" style="width:150px">3</td><td class="h" style="width:150px">6</td></tr>
-      <tr><td class="l">약수의 개수</td><td><span data-b="4" data-ans class="neon">1개</span></td><td><span data-b="4" data-ans class="neon">2개</span></td><td><span data-b="4" data-ans class="neon">2개</span></td><td><span data-b="4" data-ans class="neon">4개</span></td></tr>
-    </table></div>
-    <div data-b="5" class="ln s" style="margin-bottom:18px">약수가 <b>2개뿐</b>인 수 → <span class="neon" style="font-weight:700">소수</span> <span class="dim">(prime number)</span></div>
-    <div data-b="6" class="ln s" style="margin-bottom:22px">약수가 <b>3개 이상</b>인 수 → <span style="font-weight:700">합성수</span></div>
-    <div data-b="7" class="kb" style="font-size:38px">1은 소수도 합성수도 아니다</div>
+  <div class="ctt">소수와 합성수</div>
+  <div class="col" style="top:255px">
+    <div data-b="1" class="cp">⑴ <b>소수</b>: 1보다 큰 자연수 중에서 약수가 1과 자기 자신뿐인 수<div class="ex">예) 2, 3, 5, 7, 11, …</div></div>
+    <div data-b="2" class="cp">⑵ <b>합성수</b>: 1보다 큰 자연수 중에서 소수가 아닌 수<div class="ex">예) 4, 6, 8, 9, 10, …</div></div>
+    <div data-b="3" class="cp" style="margin-bottom:40px">⑶ 모든 소수의 약수는 2개, 합성수의 약수는 3개 이상이다.</div>
+    <div data-b="4" class="cp"><span class="tg">참고</span>• 1은 소수도 아니고 합성수도 아니다.</div>
+    <div data-b="5" class="cp" style="padding-left:84px">• 2는 유일하게 짝수인 소수이고, 가장 작은 소수이다.</div>
   </div>
   <div class="pg">03</div>
 </section>
 
-<!-- S4 자연수 3분류 -->
+<!-- S4 약수의 개수(빈 표) -->
 <section class="slide">
   <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수</div></div>
-  <div class="title">자연수 <span class="neon">3분류</span> · 뜻</div>
-  <div class="col" style="top:270px">
-    <div data-b="1" style="margin-bottom:30px"><table class="tb">
-      <tr><td class="l">약수의 개수</td><td class="h" style="width:230px">1개</td><td class="h" style="width:230px">2개</td><td class="h" style="width:230px">3개 이상</td></tr>
-      <tr><td class="l">자연수</td><td><span data-b="2" data-ans class="neon num">1</span></td><td><span data-b="2" data-ans class="neon">소수</span></td><td><span data-b="2" data-ans class="neon">합성수</span></td></tr>
+  <div class="title">약수의 개수</div>
+  <div class="col" style="top:290px">
+    <div data-b="1" class="ln" style="margin-bottom:40px"><span class="tex "  data-tex="6=1\times6=2\times3"></span></div>
+    <div data-b="2"><table class="tb num">
+      <tr><td class="l">수</td><td class="h" style="width:150px">1</td><td class="h" style="width:150px">2</td><td class="h" style="width:150px">3</td><td class="h" style="width:150px">6</td></tr>
+      <tr><td class="l">약수의 개수</td><td></td><td></td><td></td><td></td></tr>
     </table></div>
-    <div data-b="3" class="ln s" style="margin-bottom:16px"><span class="neon" style="font-weight:700">소수</span> : <span class="warn">1보다 큰</span> 자연수 중 1과 자기 자신만을 약수로 가지는 수</div>
-    <div data-b="4" class="ln s" style="margin-bottom:22px"><span style="font-weight:700">합성수</span> : <span class="warn">1보다 큰</span> 자연수 중 소수가 아닌 수</div>
-    <div data-b="5" class="ln s" style="margin-bottom:22px">‘~아니다’, ‘옳지 않은 것’ → <span class="warn" style="font-size:44px">△</span> 세모</div>
-    <div data-b="6" class="ln">11의 약수 <span class="neon">→</span> <span class="num">1, 11</span> <span class="dim" style="font-size:32px;margin-left:16px">(등호 ✕, 화살표 ○)</span></div>
   </div>
   <div class="pg">04</div>
 </section>
 
-<!-- S5 에라토스테네스의 체 -->
+<!-- S5 에라토스테네스의 체(빈 표) -->
 <section class="slide">
   <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수</div></div>
-  <div class="title">에라토스테네스의 <span class="neon">체</span></div>
+  <div class="title">에라토스테네스의 체</div>
   <div data-b="1" class="ab" id="sieve30" style="left:90px;top:268px;width:640px;height:490px"></div>
-  <div class="ab" style="left:780px;top:272px;width:440px;font-size:34px;line-height:1.3">
-    <div data-b="2" style="margin-bottom:20px"><span class="neon">ㄱ.</span> 1 지우기</div>
-    <div data-b="3" style="margin-bottom:20px"><span class="neon">ㄴ.</span> 2 남기고<br>　 2의 배수 지우기</div>
-    <div data-b="4" style="margin-bottom:20px"><span class="neon">ㄷ.</span> 3 남기고<br>　 3의 배수 지우기</div>
-    <div data-b="5" style="margin-bottom:20px"><span class="neon">ㄹ.</span> 5 남기고 5의 배수</div>
-    <div data-b="6"><span class="neon">ㅁ.</span> 7 남기고 7의 배수</div>
+  <div class="ab" style="left:770px;top:262px;width:450px">
+    <div data-b="2" class="sn">➊ 1은 소수가 아니므로 지운다.</div>
+    <div data-b="3" class="sn">➋ 소수 2는 남기고 2의 배수를 모두 지운다.</div>
+    <div data-b="4" class="sn">➌ 소수 3은 남기고 3의 배수를 모두 지운다.</div>
+    <div data-b="5" class="sn">➍ 소수 5는 남기고 5의 배수를 모두 지운다.</div>
+    <div data-b="6" class="sn" style="padding-left:14px">⋮</div>
+    <div data-b="7" class="sn">이와 같은 방법으로 계속 지워 나가면 남는 수가 소수이다.</div>
   </div>
-  <div data-b="1" class="ab ref" style="left:780px;top:780px;font-size:36px">▶ 자체교재 1쪽 1~4번</div>
-  <div data-b="7" data-ans class="ab" style="left:90px;top:800px;width:660px;font-size:36px;line-height:1.4">소수 → <span class="num neon">2, 3, 5, 7, 11, 13, 17, 19, 23, 29</span></div>
   <div class="pg">05</div>
 </section>
 
-<!-- S5-1 교재 2~4번 -->
+<!-- S6 교재 1번 -->
 <section class="slide">
   <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수</div></div>
-  <div class="reft ref">▶ 자체교재 1쪽 2~4번</div>
-  <div class="col" style="top:320px">
-    <div class="ln s dim" style="margin-bottom:40px">약수를 모두 구하고, 소수인지 합성수인지 말하기</div>
-    <div data-b="1" class="pr" style="margin-bottom:50px"><span class="no">2번</span><span class="num big">4</span><span data-b="2" data-ans class="ap">1, 2, 4 / 합성수</span></div>
-    <div data-b="3" class="pr" style="margin-bottom:50px"><span class="no">3번</span><span class="num big">6</span><span data-b="4" data-ans class="ap">1, 2, 3, 6 / 합성수</span></div>
-    <div data-b="5" class="pr"><span class="no">4번</span><span class="num big">17</span><span data-b="6" data-ans class="ap">1, 17 / 소수</span></div>
-  </div>
+  <div class="qlab" style="top:142px">자체교재 1쪽 1번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q01.png" alt="1번" style="top:192px;width:906px;height:800px"></div>
   <div class="pg">06</div>
 </section>
 
-<!-- S5-2 추가 1-2 -->
+<!-- S7 추가 1-2 -->
 <section class="slide">
   <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수</div></div>
-  <div class="ab" style="left:90px;top:160px"><span class="add">＋추가문제 1-2</span></div>
-  <div class="ab pq" style="left:90px;top:240px;width:1130px">표를 31부터 50까지 이어서 써 보고,<br>체를 계속 돌려 소수를 찾으시오.</div>
-  <div data-b="1" class="ab" id="sieve50" style="left:90px;top:420px;width:1130px;height:200px"></div>
-  <div data-b="2" data-ans class="ab" style="left:90px;top:690px;font-size:44px">소수 → <span class="num neon">31, 37, 41, 43, 47</span></div>
-  <div data-b="3" data-ans class="ab kb" style="left:90px;top:790px;font-size:38px">1~50 소수는 모두 15개</div>
+  <div class="ab" style="left:90px;top:160px;width:1130px"><span class="add">＋추가문제 1-2</span><div data-b="1" class="pq" style="margin-top:18px">표를 31부터 50까지 이어서 써 보고,<br>체를 계속 돌려 소수를 찾으시오.</div></div>
+  <div data-b="2" class="ab" id="sieve50" style="left:90px;top:420px;width:1130px;height:200px"></div>
   <div class="pg">07</div>
 </section>
 
-<!-- S5-3 교재 5~6번 · 추가 1-1 -->
+<!-- S8 교재 2·3번 -->
 <section class="slide">
   <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수</div></div>
-  <div class="reft ref">▶ 자체교재 1쪽 5~6번</div>
-  <div class="col" style="top:300px">
-    <div data-b="1" class="pr"><span class="no">5번</span><span class="num big">79</span><span data-b="2" data-ans class="ap">1, 79 / 소수</span></div>
-    <div data-b="3" class="pr" style="margin-bottom:46px"><span class="no">6번</span><span class="num" style="font-size:48px">5, 13, 8, 27</span><span data-b="4" data-ans class="ap">소수, 소수, 합성수, 합성수</span></div>
-    <div data-b="5">
-      <div style="margin-bottom:14px"><span class="add">＋추가문제 1-1</span></div>
-      <div class="pq" style="font-size:40px"><span class="num neon">1, 3, 7, 9, 12, 17, 23</span> 중<br>소수의 개수를 <span class="tex" data-tex="a"></span>, 합성수의 개수를 <span class="tex" data-tex="b"></span>라 할 때 <span class="tex" data-tex="a-b"></span>의 값은?</div>
-    </div>
-    <div data-b="6" data-ans style="margin-top:22px"><span class="ap">2</span></div>
-  </div>
+  <div data-b="1"><div class="qlab" style="top:142px">자체교재 1쪽 2번</div><img class="qimg" src="img/m1-1-01/q02.png" alt="2번" style="top:190px;width:1053px;height:116px"></div>
+  <div data-b="2"><div class="qlab" style="top:600px">자체교재 1쪽 3번</div><img class="qimg" src="img/m1-1-01/q03.png" alt="3번" style="top:648px;width:1056px;height:116px"></div>
   <div class="pg">08</div>
 </section>
 
-<!-- S6 꼭 외울 성질 -->
+<!-- S9 교재 4·5번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수의 성질</div></div>
-  <div class="title">꼭 외울 <span class="neon">성질</span></div>
-  <div class="col" style="top:280px">
-    <div data-b="1" class="ln" style="margin-bottom:20px">가장 작은 소수는 <span class="num neon">2</span></div>
-    <div data-b="2" class="ln" style="margin-bottom:20px"><span class="num neon">2</span>는 유일한 <b>짝수</b> 소수</div>
-    <div data-b="3" class="ln" style="margin-bottom:20px">가장 작은 자연수는 <span class="num">1</span> <span class="warn" style="font-size:34px">(함정)</span></div>
-    <div data-b="4" class="ln" style="margin-bottom:34px">가장 작은 합성수는 <span class="num neon">4</span></div>
-    <div data-b="5">
-      <div class="ref" style="font-size:36px;margin-bottom:18px">▶ 자체교재 1쪽 7번</div>
-      <div class="pr"><span class="no">7번</span><span>가장 작은 합성수는 2이다.</span><span data-b="6" data-ans class="ap">×</span></div>
-    </div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수</div></div>
+  <div data-b="1"><div class="qlab" style="top:142px">자체교재 1쪽 4번</div><img class="qimg" src="img/m1-1-01/q04.png" alt="4번" style="top:190px;width:1056px;height:116px"></div>
+  <div data-b="2"><div class="qlab" style="top:600px">자체교재 1쪽 5번</div><img class="qimg" src="img/m1-1-01/q05.png" alt="5번" style="top:648px;width:1053px;height:115px"></div>
   <div class="pg">09</div>
 </section>
 
-<!-- S7 추가 2-1 · 2-2 -->
+<!-- S10 교재 6번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수의 성질</div></div>
-  <div class="col" style="top:160px">
-    <div data-b="1" style="margin-bottom:30px">
-      <div><span class="add">＋추가문제 2-1</span> <span class="pq" style="font-size:40px;margin-left:14px">다음 중 <span class="neon">옳은 것</span>은?</span> <span data-b="2" data-ans class="ap" style="margin-left:16px">③</span></div>
-      <div class="ch">① 1은 소수이다.<br>② 모든 소수는 홀수이다.<br>③ 5의 배수 중 소수는 1개뿐이다.<br>④ 합성수의 약수는 3개이다.<br>⑤ <span class="tex" data-tex="a,\,b"></span>가 소수이면 <span class="tex" data-tex="a\times b"></span>도 소수이다.</div>
-    </div>
-    <div data-b="3">
-      <div><span class="add">＋추가문제 2-2</span> <span class="pq" style="font-size:40px;margin-left:14px">다음 중 <span class="warn">옳지 않은 것</span>은?</span> <span data-b="4" data-ans class="ap" style="margin-left:16px">⑤</span></div>
-      <div class="ch">① 2는 소수이다.<br>② 1보다 큰 자연수 중 1과 자기 자신만을 약수로 가지는 수를<br>　 소수라 한다.<br>③ 1은 소수가 아니다.<br>④ 합성수는 약수가 3개 이상이다.<br>⑤ 소수는 약수가 1개뿐이다.</div>
-    </div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수</div></div>
+  <div class="qlab" style="top:142px">자체교재 1쪽 6번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q06.png" alt="6번" style="top:192px;width:1053px;height:428px"></div>
   <div class="pg">10</div>
 </section>
 
-<!-- S8 거듭제곱 · 밑과 지수 -->
+<!-- S11 추가 1-1 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 거듭제곱</div></div>
-  <div class="title"><span class="neon">거듭제곱</span> · 밑과 지수</div>
-  <div data-b="1" class="ab tex" style="left:90px;top:290px;font-size:50px" data-tex="2\times2\times2\times2\times2\times2\times2\times2\times2\times2"></div>
-  <div data-b="2" class="ab tex neon" style="left:90px;top:370px;font-size:70px" data-tex="=2^{10}"></div>
-  <div data-b="3" class="ab" style="left:90px;top:500px;font-size:40px">뜻 : 같은 수를 <span class="neon">거듭</span> 곱한 것</div>
-  <div data-b="4" class="ab tex" style="left:90px;top:660px;font-size:54px" data-tex="\underbrace{a\times a\times\cdots\times a}_{x\text{개}}="></div>
-  <div data-b="4" class="ab tex neon" style="left:690px;top:595px;font-size:150px" data-tex="a^{x}"></div>
-  <div data-b="5" class="ab" style="left:700px;top:840px;font-size:40px;color:#FFE08A">↑ 밑</div>
-  <div data-b="6" class="ab" style="left:900px;top:595px;font-size:40px;color:#FFE08A">← 지수</div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수</div></div>
+  <div class="ab" style="left:90px;top:160px;width:1130px"><span class="add">＋추가문제 1-1</span><div data-b="1" class="pq" style="margin-top:18px">1, 3, 7, 9, 12, 17, 23 중<br>소수의 개수를 <span class="tex "  data-tex="a"></span>, 합성수의 개수를 <span class="tex "  data-tex="b"></span>라 할 때<br><span class="tex "  data-tex="a-b"></span>의 값을 구하시오.</div></div>
   <div class="pg">11</div>
 </section>
 
-<!-- S9 헷갈리지 않기 -->
+<!-- S12 교재 7번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 거듭제곱</div></div>
-  <div class="title"><span class="neon">헷갈리지</span> 않기</div>
-  <div class="col" style="top:280px">
-    <div data-b="1" class="ln" style="margin-bottom:22px"><span class="tex" data-tex="a+a+a=a\times3"></span> <span class="dim" style="font-size:32px;margin-left:20px">덧셈</span></div>
-    <div data-b="2" class="ln" style="margin-bottom:44px"><span class="tex neon" data-tex="a\times a\times a=a^{3}"></span> <span class="dim" style="font-size:32px;margin-left:20px">곱셈</span></div>
-    <div data-b="3" class="ln" style="margin-bottom:22px"><span class="tex" data-tex="2^{2}"></span> → 2의 제곱</div>
-    <div data-b="4" class="ln" style="margin-bottom:44px"><span class="tex" data-tex="2^{3}"></span> → 2의 세제곱</div>
-    <div data-b="5" class="ln"><span class="tex" data-tex="2=2^{1}"></span> <span class="warn" style="font-size:36px;margin-left:16px">(지수 1은 생략)</span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수의 성질</div></div>
+  <div class="qlab" style="top:142px">자체교재 1쪽 7번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q07.png" alt="7번" style="top:192px;width:1056px;height:319px"></div>
   <div class="pg">12</div>
 </section>
 
-<!-- S9-1 추가 3-1 거듭제곱 표 -->
+<!-- S13 추가 2-1 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 거듭제곱</div></div>
-  <div class="ab" style="left:90px;top:160px"><span class="add">＋추가문제 3-1</span> <span class="pq" style="font-size:40px;margin-left:14px">다음 거듭제곱의 값을 구하시오.</span></div>
-  <div data-b="1" class="ab" style="left:90px;top:270px"><table class="tb num" id="t2"></table></div>
-  <div data-b="3" class="ab" style="left:90px;top:500px"><table class="tb num" id="t3"></table></div>
-  <div data-b="5" class="ab" style="left:660px;top:500px"><table class="tb num" id="t5"></table></div>
-  <div data-b="7" class="ab" style="left:90px;top:760px;font-size:46px"><span class="tex" data-tex="25\times3"></span> → <span class="tex neon" data-tex="5^{2}\times3"></span></div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수의 성질</div></div>
+  <div class="ab" style="left:90px;top:160px;width:1130px"><span class="add">＋추가문제 2-1</span><div data-b="1" class="pq" style="margin-top:18px">다음 중 옳은 것은?</div></div>
+  <div data-b="2" class="ab ch" style="left:90px;top:330px;width:1100px;font-size:38px;line-height:1.65;margin:0">① 1은 소수이다.<br>② 모든 소수는 홀수이다.<br>③ 5의 배수 중 소수는 1개뿐이다.<br>④ 합성수의 약수는 3개이다.<br>⑤ <span class="tex "  data-tex="a,\,b"></span>가 소수이면 <span class="tex "  data-tex="a\times b"></span>도 소수이다.</div>
   <div class="pg">13</div>
 </section>
 
-<!-- S10 교재 8~10번 -->
+<!-- S14 추가 2-2 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 거듭제곱</div></div>
-  <div class="reft ref">▶ 자체교재 1~2쪽 8~10번</div>
-  <div class="col" style="top:320px">
-    <div class="ln s dim" style="margin-bottom:40px">거듭제곱 <span class="tex" data-tex="a^{b}"></span>으로 나타낼 때 <span class="tex" data-tex="a,\,b"></span> 구하기</div>
-    <div data-b="1" class="pr" style="margin-bottom:46px"><span class="no">8번</span><span>2를 6번 곱한 수</span><span data-b="2" data-ans class="ap tex" data-tex="a=2,\;b=6"></span></div>
-    <div data-b="3" class="pr" style="margin-bottom:46px"><span class="no">9번</span><span class="tex" data-tex="3\times3\times3\times3"></span><span data-b="4" data-ans class="ap tex" data-tex="a=3,\;b=4"></span></div>
-    <div data-b="5" class="pr"><span class="no">10번</span><span class="tex" data-tex="7\times7\times7\times7\times7\times7\times7\times7"></span><span data-b="6" data-ans class="ap tex" data-tex="a=7,\;b=8"></span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소수와 합성수의 성질</div></div>
+  <div class="ab" style="left:90px;top:160px;width:1130px"><span class="add">＋추가문제 2-2</span><div data-b="1" class="pq" style="margin-top:18px">다음 중 옳지 않은 것은?</div></div>
+  <div data-b="2" class="ab ch" style="left:90px;top:330px;width:1100px;font-size:38px;line-height:1.65;margin:0">① 2는 소수이다.<br>② 1보다 큰 자연수 중 1과 자기 자신만을 약수로 가지는 수를 소수라 한다.<br>③ 1은 소수가 아니다.<br>④ 합성수는 약수가 3개 이상이다.<br>⑤ 소수는 약수가 1개뿐이다.</div>
   <div class="pg">14</div>
 </section>
 
-<!-- S11 곱을 거듭제곱으로 -->
+<!-- S15 개념: 거듭제곱 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
-  <div class="title">곱을 <span class="neon">거듭제곱</span>으로</div>
-  <div class="col" style="top:290px">
-    <div class="ln" style="margin-bottom:24px"><span data-b="1" class="tex" style="display:inline-block" data-tex="2\times2\times3\times3\times3"></span> <span data-b="2" class="tex neon" style="display:inline-block" data-tex="=2^{2}\times3^{3}"></span></div>
-    <div data-b="3" class="ln" style="margin-bottom:40px"><span class="kb" style="font-size:38px">밑이 다르면 따로 모은다</span></div>
-    <div data-b="4" class="ln" style="margin-bottom:20px"><span class="tex" data-tex="\dfrac{2}{5}\times\dfrac{2}{5}\times\dfrac{2}{5}=\left(\dfrac{2}{5}\right)^{3}"></span></div>
-    <div data-b="5" class="ln"><span class="tex" data-tex="\dfrac{2^{3}}{5}"></span> <span class="warn">✕</span> <span class="warn" style="font-size:36px;margin-left:10px">(괄호!)</span></div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 거듭제곱</div></div>
+  <div class="ctt">거듭제곱</div>
+  <div class="col" style="top:240px">
+    <div data-b="1" class="cp" style="margin-bottom:8px">⑴ <b>거듭제곱</b>: 같은 수나 문자를 여러 번 곱한 것을 간단히 나타낸 것</div>
+    <div data-b="2" class="cp" style="padding-left:58px;font-size:27px;display:flex;gap:16px;align-items:flex-start;white-space:nowrap"><span>➡</span><span class="tex" data-tex="2\times2=\underset{\text{2의 제곱}}{2^{2}},"></span><span class="tex" data-tex="2\times2\times2=\underset{\text{2의 세제곱}}{2^{3}},"></span><span class="tex" data-tex="2\times2\times2\times2=\underset{\text{2의 네제곱}}{2^{4}},\;\cdots"></span></div>
+    <div data-b="3" class="cp">⑵ <b>밑</b>: 거듭제곱에서 여러 번 곱하는 수나 문자</div>
+    <div data-b="4" class="cp" style="margin-bottom:30px">⑶ <b>지수</b>: 거듭제곱에서 밑을 곱한 횟수</div>
+    <div data-b="5" class="cp" style="font-size:34px"><span class="tg">참고</span>• <span class="tex "  data-tex="2^{1}"></span>은 2로 나타낸다.</div>
+    <div data-b="6" class="cp" style="font-size:34px;padding-left:84px">• 1의 거듭제곱은 항상 1이다. ➡ <span class="tex "  data-tex="1=1^{2}=1^{3}=\cdots=1^{100}=\cdots"></span></div>
+    <div data-b="7" class="cp" style="font-size:34px"><span class="tg">주의</span><span class="tex "  data-tex="\underbrace{2\times2\times2}_{\text{2를 3번 곱한 것}}=2^{3}"></span>이고, <span class="tex "  data-tex="\underbrace{2+2+2}_{\text{2를 3번 더한 것}}=2\times3"></span>이다.</div>
   </div>
   <div class="pg">15</div>
 </section>
 
-<!-- S11-1 교재 11~16번 -->
+<!-- S16 밑과 지수 그림 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
-  <div class="reft ref">▶ 자체교재 2쪽 11~16번</div>
-  <div class="col" style="top:285px">
-    <div data-b="1" class="pr" style="margin-bottom:18px"><span class="no">11번</span><span class="tex" data-tex="3\times3\times3\times3"></span><span data-b="2" data-ans class="ap tex" data-tex="3^{4}"></span></div>
-    <div data-b="3" class="pr" style="margin-bottom:18px"><span class="no">12번</span><span class="tex" data-tex="11\times11\times11"></span><span data-b="4" data-ans class="ap tex" data-tex="11^{3}"></span></div>
-    <div data-b="5" class="pr" style="margin-bottom:18px"><span class="no">13번</span><span class="tex" data-tex="7\times7\times11\times11\times11"></span><span data-b="6" data-ans class="ap tex" data-tex="7^{2}\times11^{3}"></span></div>
-    <div data-b="7" class="pr" style="margin-bottom:18px"><span class="no">14번</span><span class="tex" data-tex="2\times2\times2\times5\times17\times17"></span><span data-b="8" data-ans class="ap tex" data-tex="2^{3}\times5\times17^{2}"></span></div>
-    <div data-b="9" class="pr" style="margin-bottom:18px"><span class="no">15번</span><span class="tex" data-tex="\dfrac{3}{7}\times\dfrac{3}{7}\times\dfrac{3}{7}\times\dfrac{3}{7}"></span><span data-b="10" data-ans class="ap tex" data-tex="\left(\dfrac{3}{7}\right)^{4}"></span></div>
-    <div data-b="11" class="pr"><span class="no">16번</span><span class="tex" data-tex="\dfrac{1}{2\times2\times2\times5\times5\times5}"></span><span data-b="12" data-ans class="ap tex" data-tex="\dfrac{1}{2^{3}\times5^{3}}"></span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 거듭제곱</div></div>
+  <div class="title">밑과 지수</div>
+  <div data-b="1" class="ab" style="left:90px;top:330px;font-size:54px"><span class="tex "  data-tex="\underbrace{a\times a\times\cdots\times a}_{n\text{개}}="></span></div>
+  <div data-b="1" class="ab" style="left:660px;top:250px;font-size:150px"><span class="tex "  data-tex="a^{n}"></span></div>
+  <div data-b="2" class="ab" style="left:672px;top:480px;font-size:40px;color:#FFE08A">↑ 밑</div>
+  <div data-b="3" class="ab" style="left:860px;top:250px;font-size:40px;color:#FFE08A">← 지수</div>
+  <div data-b="4" class="ab side" style="left:90px;top:640px;font-size:46px"><span class="tex "  data-tex="\underbrace{a\times\cdots\times a}_{m\text{개}}\times\underbrace{b\times\cdots\times b}_{n\text{개}}=a^{m}\times b^{n}"></span></div>
   <div class="pg">16</div>
 </section>
 
-<!-- S11-2 교재 17~18번 -->
+<!-- S17 추가 3-1(빈 표) -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
-  <div class="reft ref">▶ 자체교재 2쪽 17~18번</div>
-  <div class="col" style="top:330px">
-    <div data-b="1" class="pr" style="margin-bottom:60px"><span class="no">17번</span><span>보기 ㄱ~ㅁ 중 옳은 것 고르기</span><span data-b="2" data-ans class="ap">④</span></div>
-    <div data-b="3" class="pr"><span class="no">18번</span><span class="tex" style="font-size:40px" data-tex="2\times2\times3\times5\times5\times3\times5\times2=2^{a}\times3^{b}\times5^{c}"></span></div>
-    <div data-b="3" class="pr" style="padding-left:144px"><span><span class="tex" data-tex="a+b-c"></span>의 값</span><span data-b="4" data-ans class="ap">2</span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 거듭제곱</div></div>
+  <div class="ab" style="left:90px;top:160px"><span class="add">＋추가문제 3-1</span> <span data-b="1" class="pq" style="font-size:40px;margin-left:14px;display:inline-block">다음 거듭제곱의 값을 구하시오.</span></div>
+  <div data-b="2" class="ab" style="left:90px;top:270px"><table class="tb num" id="t2"></table></div>
+  <div data-b="3" class="ab" style="left:90px;top:520px"><table class="tb num" id="t3"></table></div>
+  <div data-b="4" class="ab" style="left:660px;top:520px"><table class="tb num" id="t5"></table></div>
   <div class="pg">17</div>
 </section>
 
-<!-- S12 추가 4-1 · 4-2 -->
+<!-- S18 교재 8번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
-  <div class="col" style="top:170px">
-    <div data-b="1" style="margin-bottom:24px">
-      <div style="margin-bottom:18px"><span class="add">＋추가문제 4-1</span></div>
-      <div class="pq"><span class="tex" data-tex="2\times2\times3\times5\times5\times3\times5=2^{a}\times b^{2}\times5^{c}"></span><br>일 때, <span class="tex" data-tex="a+b+c"></span>의 값은?</div>
-    </div>
-    <div data-b="2" data-ans style="margin-bottom:60px"><span class="ap">8</span></div>
-    <div data-b="3" style="margin-bottom:24px">
-      <div style="margin-bottom:18px"><span class="add">＋추가문제 4-2</span></div>
-      <div class="pq"><span class="tex" data-tex="81=3^{a},\;\;125=5^{b}"></span> 일 때, <span class="tex" data-tex="a-b"></span>의 값은?</div>
-    </div>
-    <div data-b="4" data-ans><span class="ap">1</span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 거듭제곱</div></div>
+  <div class="qlab" style="top:142px">자체교재 1쪽 8번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q08.png" alt="8번" style="top:192px;width:1056px;height:229px"></div>
   <div class="pg">18</div>
 </section>
 
-<!-- S13 소인수분해의 뜻 -->
+<!-- S19 교재 9번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
-  <div class="title"><span class="neon">소인수분해</span>의 뜻</div>
-  <div class="col" style="top:280px">
-    <div data-b="1" class="ln" style="margin-bottom:22px"><span class="neon" style="font-weight:700">소인수</span> = 소수인 인수</div>
-    <div data-b="2" class="ln" style="margin-bottom:26px"><span class="tex" data-tex="6=1\times6=2\times3"></span></div>
-    <div data-b="3" class="ln s mt" style="margin-bottom:30px;font-size:36px">뜻 : <span class="warn">1보다 큰</span> 자연수를 그 수의 <span class="neon">소인수만의 곱</span>으로 나타내는 것</div>
-    <div data-b="4" class="ln" style="margin-bottom:22px"><span class="tex" data-tex="12=1\times12=2\times6=3\times4"></span></div>
-    <div data-b="5" data-ans class="ln"><span class="ap tex" style="font-size:44px" data-tex="12=2^{2}\times3"></span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 거듭제곱</div></div>
+  <div class="qlab" style="top:142px">자체교재 2쪽 9번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q09.png" alt="9번" style="top:192px;width:1053px;height:156px"></div>
   <div class="pg">19</div>
 </section>
 
-<!-- S14 방법 세 가지 -->
+<!-- S20 교재 10번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
-  <div class="title">소인수분해 <span class="neon">방법 세 가지</span></div>
-  <div data-b="1" class="ab mt" style="left:90px;top:285px;width:310px;height:430px">
-    <div class="mh">방법1 · 두 수의 곱으로</div>
-    <div class="tex" style="font-size:46px;margin-top:40px" data-tex="60=6\times10"></div>
-    <div class="warn" style="font-size:26px;margin-top:30px">추천 · 큰 수도 빠르다</div>
-  </div>
-  <div data-b="2" class="ab mt" style="left:470px;top:285px;width:310px;height:430px">
-    <div class="mh">방법2 · 나눗셈</div>
-    <div class="num" style="position:relative;margin:30px 0 0 40px;font-size:46px;line-height:1">
-      <div style="display:flex"><div style="width:64px;height:74px"></div><div style="border-left:3px solid #8A8F98;border-bottom:3px solid #8A8F98;width:140px;height:74px;padding-left:20px;box-sizing:border-box;display:flex;align-items:center">60</div></div>
-      <div style="display:flex"><div style="width:64px;height:74px"></div><div style="border-left:3px solid #8A8F98;border-bottom:3px solid #8A8F98;width:140px;height:74px"></div></div>
-      <div style="display:flex"><div style="width:64px;height:74px"></div><div style="border-left:3px solid #8A8F98;border-bottom:3px solid #8A8F98;width:140px;height:74px"></div></div>
-      <div style="display:flex"><div style="width:64px;height:74px"></div><div style="width:140px;height:74px"></div></div>
-    </div>
-  </div>
-  <div data-b="3" class="ab mt" style="left:850px;top:285px;width:310px;height:430px">
-    <div class="mh">방법3 · 가지치기</div>
-    <svg width="310" height="330" style="display:block" font-family="Bahnschrift SemiBold Condensed" text-anchor="middle">
-      <g stroke="#5a5f66" stroke-width="3"><line x1="155" y1="70" x2="85" y2="135"/><line x1="155" y1="70" x2="225" y2="135"/><line x1="85" y1="195" x2="45" y2="255"/><line x1="85" y1="195" x2="125" y2="255"/><line x1="225" y1="195" x2="185" y2="255"/><line x1="225" y1="195" x2="265" y2="255"/></g>
-      <g fill="#000" stroke="#8A8F98" stroke-width="3"><circle cx="155" cy="40" r="32"/><circle cx="85" cy="165" r="30"/><circle cx="225" cy="165" r="30"/><circle cx="45" cy="285" r="28"/><circle cx="125" cy="285" r="28"/><circle cx="185" cy="285" r="28"/><circle cx="265" cy="285" r="28"/></g>
-      <text x="155" y="54" font-size="38" fill="#F4F4F4">60</text>
-    </svg>
-  </div>
-  <div data-b="4" data-ans class="ab" style="left:90px;top:770px"><span class="ap tex" style="font-size:52px;padding:10px 36px" data-tex="60=2^{2}\times3\times5"></span></div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 거듭제곱</div></div>
+  <div class="qlab" style="top:142px">자체교재 2쪽 10번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q10.png" alt="10번" style="top:192px;width:1053px;height:225px"></div>
   <div class="pg">20</div>
 </section>
 
-<!-- S15 쓰는 약속 · 확인 -->
+<!-- S21 곱을 거듭제곱으로(결과 없음) -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
-  <div class="title">쓰는 <span class="neon">약속</span> · 확인</div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
+  <div class="title">곱을 거듭제곱으로</div>
   <div class="col" style="top:290px">
-    <div data-b="1" class="ln" style="margin-bottom:24px"><span class="neon num">1</span> 작은 소인수부터 <span style="margin-left:24px;font-size:40px"><span class="tex dim" data-tex="3\times2^{2}"></span> → <span class="tex" data-tex="2^{2}\times3"></span></span></div>
-    <div data-b="2" class="ln" style="margin-bottom:54px"><span class="neon num">2</span> 같은 소인수는 거듭제곱으로 <span style="margin-left:24px;font-size:40px"><span class="tex dim" data-tex="2\times2\times3"></span> → <span class="tex" data-tex="2^{2}\times3"></span></span></div>
-    <div data-b="3" class="ln" style="margin-bottom:24px"><span class="kb" style="font-size:38px">확인1</span> 밑이 모두 소수인가?</div>
-    <div data-b="4" class="ln"><span class="kb" style="font-size:38px">확인2</span> 다시 곱하면 원래 수가 나오나?</div>
+    <div data-b="1" class="ln" style="margin-bottom:30px"><span class="tex "  data-tex="2\times2\times3\times3\times3"></span></div>
+    <div data-b="2" class="ln" style="margin-bottom:60px"><span class="kb" style="font-size:38px">밑이 다르면 따로 모은다</span></div>
+    <div data-b="3" class="ln" style="margin-bottom:30px"><span class="tex "  data-tex="\dfrac{2}{5}\times\dfrac{2}{5}\times\dfrac{2}{5}"></span></div>
+    <div data-b="4" class="ln"><span class="kb" style="font-size:38px">분수는 괄호로 묶는다</span></div>
   </div>
   <div class="pg">21</div>
 </section>
 
-<!-- S15-1 교재 19~23번 -->
+<!-- S22 교재 11번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
-  <div class="reft ref" style="font-size:40px">▶ 자체교재 3쪽 19~20번</div>
-  <div class="col" style="top:270px">
-    <div data-b="1" class="pr" style="margin-bottom:18px"><span class="no">19번</span><span>28 (가지치기 · 나눗셈 빈칸)</span></div>
-    <div data-b="2" data-ans class="pr" style="padding-left:144px"><span class="ap">2, 7 / 2, 7 / <span class="tex" data-tex="28=2^{2}\times7"></span></span></div>
-    <div data-b="3" class="pr" style="margin-bottom:34px"><span class="no">20번</span><span>63의 소인수분해</span><span data-b="4" data-ans class="ap">③</span></div>
-    <div class="ref" style="font-size:40px;margin-bottom:26px">▶ 자체교재 3쪽 21~23번</div>
-    <div data-b="5" class="pr"><span class="no">21번</span><span>52의 소인수분해</span><span data-b="6" data-ans class="ap">④</span></div>
-    <div data-b="7" class="pr"><span class="no">22번</span><span>108의 소인수분해</span><span data-b="8" data-ans class="ap">③</span></div>
-    <div data-b="9" class="pr"><span class="no">23번</span><span>60의 소인수분해</span><span data-b="10" data-ans class="ap">④</span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
+  <div class="qlab" style="top:142px">자체교재 2쪽 11번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q11.png" alt="11번" style="top:192px;width:1056px;height:319px"></div>
   <div class="pg">22</div>
 </section>
 
-<!-- S16 추가 5-1~5-3 -->
+<!-- S23 교재 12번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
-  <div class="col" style="top:165px">
-    <div data-b="1" style="margin-bottom:16px"><span class="add">＋추가문제 5-1</span><div class="pq" style="margin-top:12px">28을 소인수분해 하고, 소인수를 모두 쓰시오.</div></div>
-    <div data-b="2" data-ans style="margin-bottom:44px"><span class="ap"><span class="tex" data-tex="2^{2}\times7"></span> / 소인수 → 2, 7</span></div>
-    <div data-b="3" style="margin-bottom:16px"><span class="add">＋추가문제 5-2</span><div class="pq" style="margin-top:12px"><span class="tex" data-tex="180=2^{a}\times3^{b}\times5^{c}"></span> 일 때, <span class="tex" data-tex="a,\,b,\,c"></span>의 값을 각각 구하시오.</div></div>
-    <div data-b="4" data-ans style="margin-bottom:44px"><span class="ap tex" data-tex="a=2,\;b=2,\;c=1"></span></div>
-    <div data-b="5" style="margin-bottom:16px"><span class="add">＋추가문제 5-3</span><div class="pq" style="margin-top:12px"><span class="tex" data-tex="36\times12"></span>를 소인수분해 하시오.</div></div>
-    <div data-b="6" data-ans><span class="ap tex" data-tex="2^{4}\times3^{3}"></span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
+  <div class="qlab" style="top:142px">자체교재 2쪽 12번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q12.png" alt="12번" style="top:192px;width:1056px;height:319px"></div>
   <div class="pg">23</div>
 </section>
 
-<!-- S17 지수 1이 숨어 있다 -->
+<!-- S24 교재 13·14번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해 결과에서 밑과 지수</div></div>
-  <div class="title">지수 <span class="neon">1</span>이 숨어 있다</div>
-  <div class="col" style="top:300px">
-    <div data-b="1" class="ln" style="font-size:56px;margin-bottom:20px"><span class="tex" data-tex="90=2\times3^{2}\times5"></span></div>
-    <div data-b="2" class="ln" style="font-size:56px;margin-bottom:60px;padding-left:98px"><span class="tex" data-tex="=2^{\textcolor{#2EF2C2}{1}}\times3^{2}\times5^{\textcolor{#2EF2C2}{1}}"></span></div>
-    <div data-b="3">
-      <div class="ref" style="font-size:40px;margin-bottom:22px">▶ 자체교재 3쪽 24번</div>
-      <div class="pr"><span class="no">24번</span><span><span class="tex" data-tex="90=2^{a}\times3^{b}\times5^{c}"></span> 일 때, <span class="tex" data-tex="a+b+c"></span></span><span data-b="4" data-ans class="ap">④ 4</span></div>
-    </div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
+  <div data-b="1"><div class="qlab" style="top:142px">자체교재 2쪽 13번</div><img class="qimg" src="img/m1-1-01/q13.png" alt="13번" style="top:190px;width:1053px;height:115px"></div>
+  <div data-b="2"><div class="qlab" style="top:600px">자체교재 2쪽 14번</div><img class="qimg" src="img/m1-1-01/q14.png" alt="14번" style="top:648px;width:1053px;height:113px"></div>
   <div class="pg">24</div>
 </section>
 
-<!-- S18 소인수분해 vs 소인수 -->
+<!-- S25 교재 15번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수 구하기</div></div>
-  <div class="title">소인수분해 <span class="dim">vs</span> <span class="neon">소인수</span></div>
-  <div class="col" style="top:320px">
-    <div data-b="1" class="ln" style="margin-bottom:40px">60을 <b>소인수분해</b> → <span class="tex neon" data-tex="2^{2}\times3\times5"></span></div>
-    <div data-b="2" class="ln" style="margin-bottom:40px">60의 <b>소인수</b> → <span class="num neon">2, 3, 5</span></div>
-    <div data-b="3" class="ln"><span class="kb" style="font-size:42px"><span class="tex" data-tex="2^{2}"></span> ✕</span> <span class="dim" style="font-size:34px;margin-left:16px">(<span class="tex" data-tex="2^{2}"></span>은 소수가 아니다)</span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
+  <div class="qlab" style="top:142px">자체교재 2쪽 15번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q15.png" alt="15번" style="top:192px;width:1056px;height:141px"></div>
   <div class="pg">25</div>
 </section>
 
-<!-- S19 교재 25~28번 -->
+<!-- S26 교재 16번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수 구하기</div></div>
-  <div class="reft ref">▶ 자체교재 3~4쪽 25~28번</div>
-  <div class="col" style="top:320px">
-    <div class="ln s dim" style="margin-bottom:36px">소인수를 모두 구하기</div>
-    <div data-b="1" class="pr" style="margin-bottom:36px"><span class="no">25번</span><span class="num big">75</span><span data-b="2" data-ans class="ap">3, 5</span></div>
-    <div data-b="3" class="pr" style="margin-bottom:36px"><span class="no">26번</span><span class="num big">108</span><span data-b="4" data-ans class="ap">2, 3</span></div>
-    <div data-b="5" class="pr" style="margin-bottom:36px"><span class="no">27번</span><span class="num big">150</span><span data-b="6" data-ans class="ap">2, 3, 5</span></div>
-    <div data-b="7" class="pr"><span class="no">28번</span><span class="num big">40</span><span data-b="8" data-ans class="ap">2, 5</span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
+  <div class="qlab" style="top:142px">자체교재 2쪽 16번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q16.png" alt="16번" style="top:192px;width:1056px;height:141px"></div>
   <div class="pg">26</div>
 </section>
 
-<!-- S20 추가 7-1 · 교재 29번 -->
+<!-- S27 교재 17번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수 구하기</div></div>
-  <div class="col" style="top:180px">
-    <div data-b="1" style="margin-bottom:22px"><span class="add">＋추가문제 7-1</span><div class="pq" style="margin-top:14px">28의 <span class="neon">소인수의 합</span>을 구하시오.</div></div>
-    <div data-b="2" data-ans style="margin-bottom:90px"><span class="ap">9</span></div>
-    <div class="ref" style="margin-bottom:30px">▶ 자체교재 4쪽 29번</div>
-    <div data-b="3" class="pr"><span class="no">29번</span><span>192의 모든 소인수의 합</span><span data-b="4" data-ans class="ap">① 5</span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
+  <div class="qlab" style="top:142px">자체교재 2쪽 17번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q17.png" alt="17번" style="top:192px;width:896px;height:800px"></div>
   <div class="pg">27</div>
 </section>
 
-<!-- S21 오늘 핵심 -->
+<!-- S28 교재 18번 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 오늘 핵심</div></div>
-  <div class="title">오늘 <span class="neon">핵심</span></div>
-  <div class="col" style="top:320px">
-    <div data-b="1" class="ln" style="display:flex;gap:34px;align-items:center;margin-bottom:56px"><span class="num neon" style="font-size:80px;width:100px">01</span><span>1 / 소수 / 합성수<br><span class="warn" style="font-size:36px">1은 어디에도 ✕</span></span></div>
-    <div data-b="2" class="ln" style="display:flex;gap:34px;align-items:center;margin-bottom:56px"><span class="num neon" style="font-size:80px;width:100px">02</span><span>밑 = 곱한 수, 지수 = 곱한 횟수</span></div>
-    <div data-b="3" class="ln" style="display:flex;gap:34px;align-items:center"><span class="num neon" style="font-size:80px;width:100px">03</span><span>소수만 남을 때까지, 작은 소인수부터</span></div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
+  <div class="qlab" style="top:142px">자체교재 2쪽 18번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q18.png" alt="18번" style="top:192px;width:1053px;height:235px"></div>
   <div class="pg">28</div>
 </section>
 
-<!-- S22 다음 강 예고 -->
+<!-- S29 추가 4-1 -->
 <section class="slide">
-  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 다음 강 예고</div></div>
-  <div class="title">다음 강 <span class="neon">예고</span></div>
-  <div class="col" style="top:360px">
-    <div data-b="1" class="ln" style="font-size:50px;line-height:1.6"><span class="neon" style="font-weight:700">2강</span><br>약수 구하기 · 약수의 개수 · 제곱인 수 만들기</div>
-  </div>
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
+  <div class="ab" style="left:90px;top:160px;width:1130px"><span class="add">＋추가문제 4-1</span><div data-b="1" class="pq" style="margin-top:18px"><span class="tex "  data-tex="2\times2\times3\times5\times5\times3\times5=2^{a}\times b^{2}\times5^{c}"></span><br>일 때, <span class="tex "  data-tex="a+b+c"></span>의 값을 구하시오.</div></div>
   <div class="pg">29</div>
 </section>
 
+<!-- S30 추가 4-2 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 곱을 거듭제곱으로 나타내기</div></div>
+  <div class="ab" style="left:90px;top:160px;width:1130px"><span class="add">＋추가문제 4-2</span><div data-b="1" class="pq" style="margin-top:18px"><span class="tex "  data-tex="81=3^{a},\;\;125=5^{b}"></span> 일 때, <span class="tex "  data-tex="a-b"></span>의 값을 구하시오.</div></div>
+  <div class="pg">30</div>
+</section>
+
+<!-- S31 개념: 소인수분해 ⑴~⑶ -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="ctt">소인수분해</div>
+  <div class="col" style="top:260px">
+    <div data-b="1" class="cp" style="margin-bottom:34px">⑴ <b>인수</b>: 자연수 <span class="tex "  data-tex="a,\,b,\,c"></span>에 대하여 <span class="tex "  data-tex="a=b\times c"></span>일 때, <span class="tex "  data-tex="a"></span>의 약수 <span class="tex "  data-tex="b,\,c"></span>를 <span class="tex "  data-tex="a"></span>의 인수라 한다.</div>
+    <div data-b="2" class="cp" style="margin-bottom:8px">⑵ <b>소인수</b>: 인수 중에서 소수인 것</div>
+    <div data-b="3" class="ex cp" style="margin-bottom:34px;font-size:32px">예) <span class="tex "  data-tex="6=1\times6=2\times3"></span> ➡ 6의 약수 1, 2, 3, 6 중에서 6의 소인수는 2, 3이다.</div>
+    <div data-b="4" class="cp">⑶ <b>소인수분해</b>: 1보다 큰 자연수를 소인수만의 곱으로 나타내는 것</div>
+  </div>
+  <div class="pg">31</div>
+</section>
+
+<!-- S32 개념: 소인수분해 ⑷ 방법 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="ctt" style="font-size:46px">⑷ 소인수분해 하는 방법</div>
+  <div data-b="1" class="ab mt" style="left:90px;top:245px;width:520px;height:390px;box-sizing:border-box">
+    <div class="mh">방법1</div>
+    <svg width="470" height="190" style="display:block" font-family="Bahnschrift SemiBold Condensed,Malgun Gothic" font-size="40" fill="#fff">
+      <text x="20" y="60">12</text><line x1="72" y1="48" x2="140" y2="20" stroke="#aaa" stroke-width="3"/><line x1="72" y1="52" x2="140" y2="90" stroke="#aaa" stroke-width="3"/>
+      <text x="150" y="34">2</text><text x="150" y="106">6</text><line x1="182" y1="94" x2="250" y2="66" stroke="#aaa" stroke-width="3"/><line x1="182" y1="98" x2="250" y2="136" stroke="#aaa" stroke-width="3"/>
+      <text x="260" y="80">2</text><text x="260" y="152">3</text>
+    </svg>
+    <div style="font-size:28px;line-height:1.4">가지의 끝이 모두 소수가 될 때까지 뻗어 나간다.</div>
+  </div>
+  <div data-b="2" class="ab mt" style="left:650px;top:245px;width:520px;height:390px;box-sizing:border-box">
+    <div class="mh">방법2</div>
+    <div class="num" style="font-size:40px;line-height:1;margin:6px 0 0 30px">
+      <div style="display:flex"><div style="width:46px;text-align:right;padding-right:6px;height:58px;line-height:58px">2</div><div style="border-left:3px solid #aaa;border-bottom:3px solid #aaa;width:110px;height:58px;line-height:58px;padding-left:16px;box-sizing:border-box">12</div></div>
+      <div style="display:flex"><div style="width:46px;text-align:right;padding-right:6px;height:58px;line-height:58px">2</div><div style="border-left:3px solid #aaa;border-bottom:3px solid #aaa;width:110px;height:58px;line-height:58px;padding-left:16px;box-sizing:border-box">6</div></div>
+      <div style="display:flex"><div style="width:52px;height:58px"></div><div style="width:110px;height:58px;line-height:58px;padding-left:16px;box-sizing:border-box">3</div></div>
+    </div>
+    <div style="font-size:28px;line-height:1.4;margin-top:8px">몫이 소수가 될 때까지 나누어떨어지는 소수로만 나눈다.</div>
+  </div>
+  <div data-b="3" class="ab" style="left:90px;top:670px;width:1130px;font-size:36px">소인수분해 결과 <span class="tex "  data-tex="12=2\times2\times3=2^{2}\times3"></span></div>
+  <div data-b="4" class="ab" style="left:90px;top:745px;width:1130px;font-size:30px">(같은 소인수의 곱은 거듭제곱으로 나타낸다.)</div>
+  <div data-b="5" class="ab" style="left:90px;top:820px;width:1130px;font-size:32px;line-height:1.45"><span class="tg">참고</span>일반적으로 소인수분해 한 결과는 크기가 작은 소인수부터 차례로 쓴다. 이때 곱의 순서를 생각하지 않는다면 그 결과는 오직 한 가지뿐이다.</div>
+  <div class="pg">32</div>
+</section>
+
+<!-- S33 60 빈 틀(결과 없음) -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="title">60으로 해 보기</div>
+  <div data-b="1" class="ab mt" style="left:90px;top:285px;width:330px;height:430px;box-sizing:border-box">
+    <div class="mh">두 수의 곱으로</div>
+    <div class="tex" style="font-size:46px;margin-top:40px" data-tex="60=6\times10"></div>
+  </div>
+  <div data-b="2" class="ab mt" style="left:470px;top:285px;width:330px;height:430px;box-sizing:border-box">
+    <div class="mh">나눗셈</div>
+    <div class="num" style="margin:30px 0 0 40px;font-size:46px;line-height:1">
+      <div style="display:flex"><div style="width:64px;height:74px"></div><div style="border-left:3px solid #8A8F98;border-bottom:3px solid #8A8F98;width:140px;height:74px;padding-left:20px;box-sizing:border-box;display:flex;align-items:center">60</div></div>
+      <div style="display:flex"><div style="width:64px;height:74px"></div><div style="border-left:3px solid #8A8F98;border-bottom:3px solid #8A8F98;width:140px;height:74px"></div></div>
+      <div style="display:flex"><div style="width:64px;height:74px"></div><div style="border-left:3px solid #8A8F98;border-bottom:3px solid #8A8F98;width:140px;height:74px"></div></div>
+    </div>
+  </div>
+  <div data-b="3" class="ab mt" style="left:850px;top:285px;width:330px;height:430px;box-sizing:border-box">
+    <div class="mh">가지치기</div>
+    <svg width="290" height="330" style="display:block" font-family="Bahnschrift SemiBold Condensed" text-anchor="middle">
+      <g stroke="#5a5f66" stroke-width="3"><line x1="145" y1="70" x2="75" y2="135"/><line x1="145" y1="70" x2="215" y2="135"/><line x1="75" y1="195" x2="35" y2="255"/><line x1="75" y1="195" x2="115" y2="255"/><line x1="215" y1="195" x2="175" y2="255"/><line x1="215" y1="195" x2="255" y2="255"/></g>
+      <g fill="#000" stroke="#8A8F98" stroke-width="3"><circle cx="145" cy="40" r="32"/><circle cx="75" cy="165" r="30"/><circle cx="215" cy="165" r="30"/><circle cx="35" cy="285" r="28"/><circle cx="115" cy="285" r="28"/><circle cx="175" cy="285" r="28"/><circle cx="255" cy="285" r="28"/></g>
+      <text x="145" y="54" font-size="38" fill="#fff">60</text>
+    </svg>
+  </div>
+  <div class="pg">33</div>
+</section>
+
+<!-- S34 교재 19번 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="qlab" style="top:142px">자체교재 3쪽 19번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q19.png" alt="19번" style="top:192px;width:690px;height:800px"></div>
+  <div class="pg">34</div>
+</section>
+
+<!-- S35 교재 20번 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="qlab" style="top:142px">자체교재 3쪽 20번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q20.png" alt="20번" style="top:192px;width:1056px;height:300px"></div>
+  <div class="pg">35</div>
+</section>
+
+<!-- S36 교재 21번 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="qlab" style="top:142px">자체교재 3쪽 21번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q21.png" alt="21번" style="top:192px;width:1053px;height:301px"></div>
+  <div class="pg">36</div>
+</section>
+
+<!-- S37 교재 22번 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="qlab" style="top:142px">자체교재 3쪽 22번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q22.png" alt="22번" style="top:192px;width:1053px;height:301px"></div>
+  <div class="pg">37</div>
+</section>
+
+<!-- S38 교재 23번 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="qlab" style="top:142px">자체교재 3쪽 23번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q23.png" alt="23번" style="top:192px;width:1056px;height:301px"></div>
+  <div class="pg">38</div>
+</section>
+
+<!-- S39 추가 5-1 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="ab" style="left:90px;top:160px;width:1130px"><span class="add">＋추가문제 5-1</span><div data-b="1" class="pq" style="margin-top:18px">28을 소인수분해 하고, 소인수를 모두 쓰시오.</div></div>
+  <div class="pg">39</div>
+</section>
+
+<!-- S40 추가 5-2 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="ab" style="left:90px;top:160px;width:1130px"><span class="add">＋추가문제 5-2</span><div data-b="1" class="pq" style="margin-top:18px"><span class="tex "  data-tex="180=2^{a}\times3^{b}\times5^{c}"></span> 일 때,<br><span class="tex "  data-tex="a,\,b,\,c"></span>의 값을 각각 구하시오.</div></div>
+  <div class="pg">40</div>
+</section>
+
+<!-- S41 추가 5-3 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해</div></div>
+  <div class="ab" style="left:90px;top:160px;width:1130px"><span class="add">＋추가문제 5-3</span><div data-b="1" class="pq" style="margin-top:18px"><span class="tex "  data-tex="36\times12"></span>를 소인수분해 하시오.</div></div>
+  <div class="pg">41</div>
+</section>
+
+<!-- S42 교재 24번 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수분해 결과에서 밑과 지수</div></div>
+  <div class="qlab" style="top:142px">자체교재 3쪽 24번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q24.png" alt="24번" style="top:192px;width:1056px;height:361px"></div>
+  <div class="pg">42</div>
+</section>
+
+<!-- S43 개념: 소인수 구하기 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수 구하기</div></div>
+  <div class="ctt">소인수 구하기</div>
+  <div class="col" style="top:300px">
+    <div data-b="1" class="cp side" style="font-size:42px;line-height:1.5">소인수는 어떤 수를 소인수분해 했을 때, 밑이 되는 수이다.</div>
+  </div>
+  <div class="pg">43</div>
+</section>
+
+<!-- S44 교재 25·26번 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수 구하기</div></div>
+  <div data-b="1"><div class="qlab" style="top:142px">자체교재 3쪽 25번</div><img class="qimg" src="img/m1-1-01/q25.png" alt="25번" style="top:190px;width:1053px;height:115px"></div>
+  <div data-b="2"><div class="qlab" style="top:600px">자체교재 3쪽 26번</div><img class="qimg" src="img/m1-1-01/q26.png" alt="26번" style="top:648px;width:1053px;height:115px"></div>
+  <div class="pg">44</div>
+</section>
+
+<!-- S45 교재 27·28번 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수 구하기</div></div>
+  <div data-b="1"><div class="qlab" style="top:142px">자체교재 3쪽 27번</div><img class="qimg" src="img/m1-1-01/q27.png" alt="27번" style="top:190px;width:1056px;height:113px"></div>
+  <div data-b="2"><div class="qlab" style="top:600px">자체교재 4쪽 28번</div><img class="qimg" src="img/m1-1-01/q28.png" alt="28번" style="top:648px;width:1056px;height:115px"></div>
+  <div class="pg">45</div>
+</section>
+
+<!-- S46 추가 7-1 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수 구하기</div></div>
+  <div class="ab" style="left:90px;top:160px;width:1130px"><span class="add">＋추가문제 7-1</span><div data-b="1" class="pq" style="margin-top:18px">28의 소인수의 합을 구하시오.</div></div>
+  <div class="pg">46</div>
+</section>
+
+<!-- S47 교재 29번 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 소인수 구하기</div></div>
+  <div class="qlab" style="top:142px">자체교재 4쪽 29번</div>
+  <div data-b="1"><img class="qimg" src="img/m1-1-01/q29.png" alt="29번" style="top:192px;width:1053px;height:288px"></div>
+  <div class="pg">47</div>
+</section>
+
+<!-- S48 오늘 핵심 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 오늘 핵심</div></div>
+  <div class="title">오늘 핵심</div>
+  <div class="col" style="top:320px">
+    <div data-b="1" class="ln" style="display:flex;gap:34px;align-items:center;margin-bottom:56px"><span class="num" style="font-size:80px;width:100px">01</span><span>1 / 소수 / 합성수<br><span style="font-size:36px">1은 소수도 합성수도 아니다</span></span></div>
+    <div data-b="2" class="ln" style="display:flex;gap:34px;align-items:center;margin-bottom:56px"><span class="num" style="font-size:80px;width:100px">02</span><span>밑 = 곱하는 수, 지수 = 곱한 횟수</span></div>
+    <div data-b="3" class="ln" style="display:flex;gap:34px;align-items:center"><span class="num" style="font-size:80px;width:100px">03</span><span>소인수만의 곱으로, 작은 소인수부터</span></div>
+  </div>
+  <div class="pg">48</div>
+</section>
+
+<!-- S49 다음 강 예고 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">자체인강 1강 · 다음 강 예고</div></div>
+  <div class="title">다음 강 예고</div>
+  <div class="col" style="top:360px">
+    <div data-b="1" class="ln" style="font-size:50px;line-height:1.6"><span style="font-weight:700">2강</span><br>약수 구하기 · 약수의 개수 · 제곱인 수 만들기</div>
+  </div>
+  <div class="pg">49</div>
+</section>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -490,9 +563,8 @@ const $=id=>document.getElementById(id);
 function sieve(el,from,to,cols,w,h,gap,fs){$(el).innerHTML=Array.from({length:to-from+1},(_,i)=>`<div class="cell num" style="left:${(i%cols)*(w+gap)}px;top:${Math.floor(i/cols)*(h+gap)}px;width:${w}px;height:${h}px;border-radius:16px;border:2px solid #2a2d31;background:#07080a;font-size:${fs}px;color:#D8DADD">${from+i}</div>`).join('')}
 sieve('sieve30',1,30,6,96,86,10,44);
 sieve('sieve50',31,50,10,100,88,12,44);
-// 거듭제곱 표
-function ptab(el,b,n,w){const v=Array.from({length:n},(_,i)=>b**(i+1));const st=+$(el).closest('[data-b]').dataset.b+1;
- $(el).innerHTML=`<tr>${v.map((_,i)=>`<td class="h" style="width:${w}px"><span class="tex" data-tex="${b}^{${i+1}}"></span></td>`).join('')}</tr><tr>${v.map(x=>`<td><span data-b="${st}" data-ans class="neon">${x}</span></td>`).join('')}</tr>`}
+// 거듭제곱 표 (값 칸은 비움)
+function ptab(el,b,n,w){let h='<tr>';for(let i=1;i<=n;i++)h+='<td class="h" style="width:'+w+'px"><span class="tex" data-tex="'+b+'^{'+i+'}"></span></td>';h+='</tr><tr>'+'<td></td>'.repeat(n)+'</tr>';$(el).innerHTML=h}
 ptab('t2',2,10,88);ptab('t3',3,4,100);ptab('t5',5,4,100);
 document.querySelectorAll('[data-tex]').forEach(e=>{try{katex.render(e.dataset.tex,e,{throwOnError:false})}catch(_){e.textContent=e.dataset.tex}});
 </script>
