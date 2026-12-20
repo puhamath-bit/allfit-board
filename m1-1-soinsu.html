@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>중1-1 Ⅰ. 소인수분해 · 올핏 수업 화면 (전자칠판용 시안)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+@font-face{font-family:'Bitgoeul';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_seven@1.2/Bitgoeul_Light.woff') format('woff');font-weight:300}
+@font-face{font-family:'Bitgoeul';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_seven@1.2/Bitgoeul_Medium.woff') format('woff');font-weight:500}
+@font-face{font-family:'Bitgoeul';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_seven@1.2/Bitgoeul_Bold.woff') format('woff');font-weight:700}
+:root{--n:#2EF2C2;--g:#8A8F98}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;width:1920px;height:1080px;transform-origin:0 0;background:#000;color:#F4F4F4;font-family:'Bitgoeul','Malgun Gothic',sans-serif;font-weight:500;word-break:keep-all}
+.slide{position:absolute;inset:0;display:none}
+.slide.on{display:block}
+.hd{position:absolute;left:90px;top:56px;border-left:6px solid var(--n);padding-left:18px}
+.hd .a{font-weight:700;font-size:22px;letter-spacing:.16em;color:var(--g)}
+.hd .b{font-size:22px;color:var(--n);margin-top:8px}
+.pg{position:absolute;left:1160px;width:60px;text-align:right;bottom:48px;font-family:'Bahnschrift SemiBold Condensed',sans-serif;font-size:26px;color:#4a4e54}
+.ab{position:absolute}
+.title{position:absolute;left:90px;top:160px;font-weight:700;font-size:62px;letter-spacing:-.02em}
+.neon{color:var(--n);text-shadow:0 0 20px rgba(46,242,194,.45)}
+.dim{color:var(--g)}
+.num{font-family:'Bahnschrift SemiBold Condensed',sans-serif}
+.box{border:2px solid #2a2d31;border-radius:24px;background:#07080a}
+.cell{position:absolute;display:flex;align-items:center;justify-content:center}
+.space{position:absolute;left:90px;width:1130px;border:2px dashed #2a2d31;border-radius:24px}
+.space>span{position:absolute;left:24px;top:16px;font-size:22px;color:#3a3e44}
+.src{position:absolute;left:90px;bottom:48px;font-size:20px;color:#3f4348}
+.pill{padding:12px 32px;border-radius:40px;background:#2EF2C2;color:#000;font-weight:700;font-size:40px;box-shadow:0 0 26px rgba(46,242,194,.6)}
+/* 엔터 박자 */
+[data-b]{opacity:0;transform:translateY(22px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1)}
+[data-b].in{opacity:1;transform:none}
+svg [data-b]{transform:none}
+.pcell{transition:background .4s,color .4s,box-shadow .4s,border-color .4s}
+.pcell.lit{background:#2EF2C2;color:#000!important;border-color:#2EF2C2!important;box-shadow:0 0 16px rgba(46,242,194,.5)}
+.pcell.off{color:#3a3e44!important}
+.pcell.one{border-color:#FFE08A!important;color:#FFE08A!important}
+.lens{opacity:0;transition:opacity .6s}.lens.lit{opacity:1}
+.ring{transition:stroke .5s,fill .5s}.ring.lit{stroke:#FFE08A;fill:rgba(255,224,138,.06)}
+</style></head><body><div id="stage">
+
+<!-- 1 표지 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">비상교육 교과서 기준</div></div>
+  <div class="ab" style="left:90px;top:300px">
+    <div data-b="0" class="num" style="font-size:38px;color:var(--n);letter-spacing:.1em">Ⅰ. 소인수분해</div>
+    <div data-b="0" style="margin-top:22px;font-weight:700;font-size:100px;line-height:1.12;transition-delay:.1s">수를 <span class="neon">쪼개면</span><br>보이는 것</div>
+    <div data-b="0" style="margin-top:36px;font-size:30px;color:var(--g);line-height:1.5;transition-delay:.25s">소수 · 거듭제곱 · 소인수분해<br>최대공약수와 최소공배수</div>
+  </div>
+  <svg class="ab" width="1920" height="1080" style="left:0;top:0" font-family="Bahnschrift SemiBold Condensed" text-anchor="middle"><g id="t1"></g></svg>
+  <div class="pg">01</div>
+</section>
+
+<!-- 2 소수와 합성수 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">01 소수와 합성수</div></div>
+  <div class="title">약수가 <span class="neon">딱 2개</span>인 수, 소수</div>
+  <div id="grid"></div>
+  <div data-b="1" class="ab" style="left:880px;top:310px;width:340px"><div style="font-weight:700;font-size:44px" class="neon">소수</div><div style="font-size:28px;color:var(--g);margin-top:10px;line-height:1.45">1보다 큰 자연수 중<br>약수가 1과 자기 자신뿐인 수</div></div>
+  <div data-b="2" class="ab" style="left:880px;top:520px;width:340px"><div style="font-weight:700;font-size:44px">합성수</div><div style="font-size:28px;color:var(--g);margin-top:10px;line-height:1.45">1보다 큰 자연수 중<br>소수가 아닌 수</div></div>
+  <div data-b="3" class="ab" style="left:880px;top:730px;width:340px;font-size:30px;color:#FFE08A;line-height:1.45">1은 소수도<br>합성수도 아니다</div>
+  <div class="pg">02</div>
+</section>
+
+<!-- 3 거듭제곱 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">02 거듭제곱</div></div>
+  <div class="title">같은 수의 곱은 <span class="neon">짧게</span></div>
+  <div data-b="0" class="ab tex" style="left:110px;top:400px;font-size:80px" data-tex="2\times2\times2\times2"></div>
+  <svg class="ab" width="1920" height="1080" style="left:0;top:0"><path data-b="1" d="M115 530 Q115 566 150 566 L330 566 Q366 566 374 600 Q382 566 418 566 L598 566 Q633 566 633 530" fill="none" stroke="#5a5f66" stroke-width="4" stroke-linecap="round"/></svg>
+  <div data-b="1" class="ab" style="left:270px;top:620px;font-size:32px;color:var(--g)">4번 곱함</div>
+  <div data-b="2" class="ab tex" style="left:700px;top:400px;font-size:80px" data-tex="="></div>
+  <div data-b="2" class="ab tex neon" style="left:810px;top:360px;font-size:136px" data-tex="2^{4}"></div>
+  <div data-b="3" class="ab" style="left:960px;top:330px;font-size:30px;color:var(--g)">← 지수</div>
+  <div data-b="3" class="ab" style="left:830px;top:570px;font-size:30px;color:var(--g)">↑ 밑</div>
+  <div class="pg">03</div>
+</section>
+
+<!-- 4 소인수분해 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">03 소인수분해</div></div>
+  <div class="title"><span class="neon">소인수</span>만의 곱으로 나타내기</div>
+  <svg class="ab" width="1920" height="1080" style="left:0;top:0" font-family="Bahnschrift SemiBold Condensed" text-anchor="middle"><g id="t4"></g></svg>
+  <div data-b="4" class="ab box" style="left:740px;top:470px;width:480px;height:160px;display:flex;align-items:center;justify-content:center;border-color:#2EF2C2;box-shadow:0 0 28px rgba(46,242,194,.3)"><div class="tex" style="font-size:58px;white-space:nowrap" data-tex="60=2^{2}\times3\times5"></div></div>
+  <div data-b="4" class="ab" style="left:740px;top:660px;font-size:28px;color:var(--g)">작은 소수부터 차례로 나눈다</div>
+  <div class="pg">04</div>
+</section>
+
+<!-- 5 약수 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">04 소인수분해를 이용하여 약수 구하기</div></div>
+  <div class="title"><span class="tex" style="font-size:64px" data-tex="12=2^{2}\times3"></span> 의 약수는?</div>
+  <div id="tab" class="ab" style="left:90px;top:320px"></div>
+  <div data-b="7" class="ab" style="left:760px;top:360px"><div style="font-size:30px;color:var(--g)">약수의 개수</div><div class="tex" style="font-size:56px;margin-top:18px;white-space:nowrap" data-tex="(2+1)\times(1+1)=6"></div><div style="font-size:26px;color:var(--g);margin-top:22px">지수에 1을 더해서 곱한다</div></div>
+  <div class="pg">05</div>
+</section>
+
+<!-- 6 최대공약수와 최소공배수 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">05 최대공약수와 최소공배수</div></div>
+  <div class="title"><span class="tex" style="font-size:58px" data-tex="12=2^{2}\times3,\;\;18=2\times3^{2}"></span></div>
+  <svg class="ab" width="1920" height="1080" style="left:0;top:0" font-family="Bahnschrift SemiBold Condensed" text-anchor="middle">
+    <g data-b="0">
+    <circle class="ring" data-lit="2" cx="320" cy="620" r="210" fill="rgba(255,255,255,.02)" stroke="#5a5f66" stroke-width="3"/>
+    <circle class="ring" data-lit="2" cx="560" cy="620" r="210" fill="rgba(255,255,255,.02)" stroke="#5a5f66" stroke-width="3"/>
+    <text x="210" y="390" font-family="Bitgoeul" font-size="32" fill="#8A8F98">12</text>
+    <text x="670" y="390" font-family="Bitgoeul" font-size="32" fill="#8A8F98">18</text>
+    <text x="260" y="648" font-size="76" fill="#F4F4F4">2</text>
+    <text x="620" y="648" font-size="76" fill="#F4F4F4">3</text>
+    </g>
+    <path class="lens" data-lit="1" d="M440 448 A210 210 0 0 1 440 792 A210 210 0 0 1 440 448 Z" fill="rgba(46,242,194,.14)" stroke="#2EF2C2" stroke-width="4" style="filter:drop-shadow(0 0 12px rgba(46,242,194,.7))"/>
+    <g data-b="0"><text x="440" y="595" font-size="76" fill="#2EF2C2">2</text><text x="440" y="695" font-size="76" fill="#2EF2C2">3</text></g>
+  </svg>
+  <div data-b="1" class="ab" style="left:820px;top:430px"><div style="font-size:30px;color:var(--n)">최대공약수 · 겹친 곳</div><div class="tex" style="font-size:60px;margin-top:10px" data-tex="2\times3=6"></div></div>
+  <div data-b="2" class="ab" style="left:820px;top:640px"><div style="font-size:30px;color:#FFE08A">최소공배수 · 전부</div><div class="tex" style="font-size:60px;margin-top:10px;white-space:nowrap" data-tex="2^{2}\times3^{2}=36"></div></div>
+  <div class="pg">06</div>
+</section>
+
+<!-- 7 예제 1 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">대표 예제 1 · 서로소</div></div>
+  <div class="ab" style="left:90px;top:160px;font-weight:700;font-size:52px">다음 중 두 수가 <span class="neon">서로소</span>인 것은?</div>
+  <div id="ch"></div>
+  <div class="space" style="top:430px;height:540px"><span>풀이 공간</span></div>
+  <div data-b="1" class="ab pill" style="left:1010px;top:890px">정답 ②</div>
+  <div class="src" style="bottom:20px">출처: 매쓰플랫 교과서_비상 중등수학1 소인수분해 연계 문항</div>
+  <div class="pg" style="bottom:20px">07</div>
+</section>
+
+<!-- 8 예제 2 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">대표 예제 2 · 최대공약수</div></div>
+  <div class="ab" style="left:90px;top:160px;font-weight:700;font-size:52px;line-height:1.35">세 수 <span class="num neon" style="font-size:60px">36, 45, 81</span>의 최대공약수를<br>소인수의 곱으로 나타내시오.</div>
+  <div class="space" style="top:350px;height:620px"><span>풀이 공간</span></div>
+  <div data-b="1" class="ab pill" style="left:930px;top:880px;display:flex;align-items:center;gap:14px">정답 <span class="tex" style="font-size:52px" data-tex="3^{2}"></span></div>
+  <div class="src" style="bottom:20px">출처: 매쓰플랫 교과서_비상 중등수학1 소인수분해 연계 문항</div>
+  <div class="pg" style="bottom:20px">08</div>
+</section>
+
+<!-- 9 정리 -->
+<section class="slide">
+  <div class="hd"><div class="a">ALL-FIT MATH · 중1-1</div><div class="b">한 장 정리</div></div>
+  <div class="title">오늘의 <span class="neon">세 줄</span></div>
+  <div id="sum"></div>
+  <div class="pg">09</div>
+</section>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-tex]').forEach(e=>{try{katex.render(e.dataset.tex,e,{throwOnError:false})}catch(_){e.textContent=e.dataset.tex}});
+const E=[[0,1],[0,2],[2,3],[2,4],[4,5],[4,6]],LV=[0,1,1,2,2,3,3];
+function tree(N,r,col,beat0,step){return E.map(([a,b],i)=>`<line data-b="${beat0+LV[b]*step}" x1="${N[a][0]}" y1="${N[a][1]+r*.5}" x2="${N[b][0]}" y2="${N[b][1]-r*.9}" stroke="${col}" stroke-width="4"/>`).join('')+
+ N.map((n,i)=>{const leaf=i>0&&['2','3','5'].includes(n[2]);return `<g data-b="${beat0+LV[i]*step}"><circle cx="${n[0]}" cy="${n[1]-12}" r="${r}" fill="#000" stroke="${leaf?'#2EF2C2':col}" stroke-width="${leaf?5:3}" ${leaf?'style="filter:drop-shadow(0 0 10px rgba(46,242,194,.7))"':''}/><text x="${n[0]}" y="${n[1]+8}" font-size="${r*1.1}" fill="${leaf?'#2EF2C2':'#F4F4F4'}">${n[2]}</text></g>`}).join('')}
+$('t1').innerHTML=tree([[900,330,'60'],[790,480,'2'],[1010,480,'30'],[910,630,'2'],[1100,630,'15'],[1010,780,'3'],[1170,780,'5']],50,'#3a3d42',0,0);
+$('t4').innerHTML=tree([[380,360,'60'],[270,500,'2'],[490,500,'30'],[400,640,'2'],[580,640,'15'],[490,780,'3'],[670,780,'5']],50,'#4a4e54',0,1);
+// 2 격자 1~30
+const P=[2,3,5,7,11,13,17,19,23,29];
+$('grid').innerHTML=Array.from({length:30},(_,i)=>{const v=i+1;const cls=P.includes(v)?'data-lit="1"':(v==1?'data-one="3"':'data-off="2"');
+ return `<div class="cell num pcell" ${cls} style="left:${90+(i%6)*122}px;top:${300+Math.floor(i/6)*104}px;width:110px;height:92px;border-radius:18px;border:2px solid #1f2226;font-size:48px;color:#8A8F98">${v}</div>`}).join('');
+// 5 약수 표
+const RW=['1','2','2^{2}'],CL=['1','3'],VAL=[['1','3'],['2','6'],['4','12']];
+let th=`<div class="cell" style="left:0;top:0;width:150px;height:110px;font-size:36px;color:#8A8F98">×</div>`;
+CL.forEach((c,j)=>th+=`<div class="cell" style="left:${170+j*220}px;top:0;width:200px;height:110px;font-size:50px;color:#2EF2C2">${katex.renderToString(c)}</div>`);
+let k=1;RW.forEach((r,i)=>{th+=`<div class="cell" style="left:0;top:${130+i*135}px;width:150px;height:115px;font-size:50px;color:#2EF2C2">${katex.renderToString(r)}</div>`;
+ CL.forEach((c,j)=>th+=`<div data-b="${k++}" class="cell box num" style="left:${170+j*220}px;top:${130+i*135}px;width:200px;height:115px;font-size:58px">${VAL[i][j]}</div>`)});
+$('tab').innerHTML=th+`<div style="position:absolute;left:0;top:118px;width:610px;height:3px;background:#2a2d31"></div><div style="position:absolute;left:158px;top:0;width:3px;height:530px;background:#2a2d31"></div>`;
+// 7 선택지
+const CH=['15와 24','8과 15','14와 35','36과 54','2와 6'];
+$('ch').innerHTML=CH.map((c,i)=>`<div class="ab" style="left:${90+(i%3)*380}px;top:${270+Math.floor(i/3)*80}px;font-size:46px;display:flex;align-items:center;gap:18px"><span class="num" style="width:56px;height:56px;border-radius:50%;border:3px solid #5a5f66;display:inline-flex;align-items:center;justify-content:center;font-size:32px;color:#8A8F98">${i+1}</span><span class="num">${c}</span></div>`).join('');
+// 9 정리
+const SUM=[['소수','약수가 1과 자기 자신뿐인 수 (1은 제외)'],['소인수분해','작은 소수부터 나눠 소인수만의 곱으로'],['최대공약수 · 최소공배수','공통 소인수는 작은 지수, 모든 소인수는 큰 지수']];
+$('sum').innerHTML=SUM.map((s,i)=>`<div data-b="${i}" class="ab" style="left:90px;top:${340+i*190}px;display:flex;align-items:center;gap:36px"><span class="num neon" style="font-size:84px;width:110px">0${i+1}</span><div><div style="font-weight:700;font-size:50px">${s[0]}</div><div style="font-size:30px;color:#8A8F98;margin-top:8px">${s[1]}</div></div></div>`).join('');
+
+// ---- 엔터 박자 ----
+const slides=[...document.querySelectorAll('.slide')];let cur=0,beat=0;
+const maxB=s=>Math.max(0,...[...s.querySelectorAll('[data-b],[data-lit],[data-off],[data-one]')].map(e=>+(e.dataset.b??e.dataset.lit??e.dataset.off??e.dataset.one)));
+const dots=document.createElement('div');dots.style.cssText='position:absolute;left:0;width:1280px;bottom:52px;text-align:center;pointer-events:none';$('stage').appendChild(dots);
+function apply(){const s=slides[cur];
+ s.querySelectorAll('[data-b]').forEach(e=>e.classList.toggle('in',+e.dataset.b<=beat));
+ s.querySelectorAll('[data-lit]').forEach(e=>e.classList.toggle('lit',+e.dataset.lit<=beat));
+ s.querySelectorAll('[data-off]').forEach(e=>e.classList.toggle('off',+e.dataset.off<=beat));
+ s.querySelectorAll('[data-one]').forEach(e=>e.classList.toggle('one',+e.dataset.one<=beat));
+ const n=maxB(s);dots.innerHTML=n<1?'':Array.from({length:n+1},(_,k)=>`<span style="display:inline-block;width:10px;height:10px;margin:0 7px;border-radius:50%;background:${k<=beat?'#2EF2C2':'#2a2d31'}"></span>`).join('')}
+function show(i,b=0){cur=Math.min(slides.length-1,Math.max(0,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));beat=b;apply()}
+function next(){if(beat<maxB(slides[cur])){beat++;apply()}else if(cur<slides.length-1)show(cur+1)}
+function prev(){if(beat>0){beat--;apply()}else if(cur>0)show(cur-1,maxB(slides[cur-1]))}
+window.seek=(i,b)=>{document.body.classList.add('still');show(i,Math.min(b,maxB(slides[i])))};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){e.preventDefault();next()}
+ if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(e.key)){e.preventDefault();prev()}
+ if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=$('stage');st.style.transform='scale('+s+')';st.style.left=(innerWidth-1920*s)/2+'px';st.style.top=(innerHeight-1080*s)/2+'px'}
+addEventListener('resize',fit);fit();
+document.fonts.ready.then(()=>show(0));
+</script>
+<style>
+#ink{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:40;touch-action:none}
+body.m-pen #ink,body.m-er #ink,body.m-se #ink{pointer-events:auto;cursor:crosshair}
+#spot{position:absolute;inset:0;z-index:45;pointer-events:none;display:none;background:radial-gradient(circle 190px at var(--x,960px) var(--y,540px),transparent 0,transparent 180px,rgba(0,0,0,.82) 195px)}
+body.m-spot #spot{display:block}
+#laser{position:absolute;z-index:46;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 18px 6px rgba(255,59,59,.75);pointer-events:none;display:none}
+body.m-laser #laser.v{display:block}
+#ering{position:absolute;z-index:47;border:2px solid #aaa;border-radius:50%;pointer-events:none;display:none;transform:translate(-50%,-50%)}
+body.m-er #ering.v,body.m-se #ering.v{display:block}
+body.m-laser #stage,body.m-spot #stage{cursor:none}
+#tb{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:99;display:grid;grid-template-columns:56px 56px;gap:7px;opacity:.4;transition:opacity .2s;touch-action:manipulation}
+#tb:hover,#tb.act{opacity:1}
+#tb button{height:52px;border-radius:13px;border:1px solid #333;background:#121314;color:#cfd2d6;font:700 13px 'Malgun Gothic',sans-serif;cursor:pointer;padding:0;line-height:1.15}
+#tb button.on{background:#2EF2C2;color:#000;border-color:#2EF2C2}
+#tb .sw{height:34px;border:2px solid #000}
+#tb .sw.on{outline:3px solid #fff;outline-offset:1px;background:inherit}
+#tb .gap{grid-column:1/3;height:1px;background:#2a2d31;margin:2px 0}
+#toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:100;background:#121314;border:1px solid #2EF2C2;color:#2EF2C2;font:700 18px 'Malgun Gothic';padding:8px 18px;border-radius:20px;opacity:0;transition:opacity .25s;pointer-events:none}
+</style>
+<script>
+(function(){
+const st=document.getElementById('stage');
+const mk=(tag,id)=>{const e=document.createElement(tag);e.id=id;st.appendChild(e);return e};
+const ink=mk('canvas','ink');ink.width=3840;ink.height=2160;
+const spot=mk('div','spot'),las=mk('div','laser'),ring=mk('div','ering');
+const ctx=ink.getContext('2d');ctx.scale(2,2);
+const bc=document.createElement('canvas');bc.width=3840;bc.height=2160;const bx=bc.getContext('2d');bx.scale(2,2);
+const NEON=[['#2EF2C2','민트'],['#FF4FA3','핑크'],['#FFE94D','옐로'],['#3DA9FF','블루'],['#C6FF3D','라임'],['#FFFFFF','흰색']];
+const INK={},HIST={},REDO={};let mode='',color='#2EF2C2',cur=-1,drawing=null,holdT=null,anchor=null;
+const PEN_W=5,ER_W=34,SE_R=18,HOLD_MS=550;
+const toast=document.createElement('div');toast.id='toast';document.body.appendChild(toast);
+function say(t){toast.textContent=t;toast.style.opacity=1;clearTimeout(say.t);say.t=setTimeout(()=>toast.style.opacity=0,700)}
+// ---------- toolbar ----------
+const tb=document.createElement('div');tb.id='tb';
+const B=[['prev','◀'],['next','▶'],['laser','레이저'],['spot','조명'],['undo','↶<br>되돌리기'],['redo','↷<br>복구'],['g'],['pen','펜'],['clr','비우기'],...NEON.map(c=>[c[0],c[1]]),['g'],['se','획<br>지우개'],['er','정밀<br>지우개'],['fs','전체']];
+tb.innerHTML=B.map(([k,l])=>k=='g'?'<div class="gap"></div>':k[0]=='#'?`<button class="sw" data-k="${k}" title="${l}" style="background:${k};box-shadow:0 0 10px ${k}"></button>`:`<button data-k="${k}">${l}</button>`).join('');
+document.body.appendChild(tb);
+function slideIdx(){return [...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'))}
+function P(e){const r=st.getBoundingClientRect(),s=r.width/1920;return[(e.clientX-r.left)/s,(e.clientY-r.top)/s]}
+// ---------- drawing ----------
+function path(g,p,closed){g.beginPath();g.moveTo(p[0][0],p[0][1]);
+  if(p.length>2&&!closed){for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;g.quadraticCurveTo(p[i][0],p[i][1],mx,my)}const l=p[p.length-1];g.lineTo(l[0],l[1])}
+  else{for(let i=1;i<p.length;i++)g.lineTo(p[i][0],p[i][1]);if(closed)g.closePath()}}
+function drawStroke(g,s){g.save();g.lineCap='round';g.lineJoin='round';
+  if(s.t=='er'){g.globalCompositeOperation='destination-out';g.strokeStyle='#000';g.lineWidth=ER_W;path(g,s.p,false);g.stroke();g.restore();return}
+  g.strokeStyle=s.c;g.lineWidth=s.w;g.shadowColor=s.c;g.shadowBlur=14;
+  if(s.p.length==1){g.fillStyle=s.c;g.beginPath();g.arc(s.p[0][0],s.p[0][1],s.w/2,0,7);g.fill()}
+  else{path(g,s.p,s.closed);g.stroke()}
+  g.restore()}
+function strokes(){return INK[cur]||(INK[cur]=[])}
+function rebuild(){bx.clearRect(0,0,1920,1080);strokes().forEach(s=>drawStroke(bx,s));show()}
+function show(){ctx.clearRect(0,0,1920,1080);ctx.drawImage(bc,0,0,1920,1080);if(drawing)drawStroke(ctx,drawing)}
+function save(){REDO[cur]=[];(HIST[cur]=HIST[cur]||[]).push(strokes().slice());if(HIST[cur].length>60)HIST[cur].shift()}
+function sync(){const i=slideIdx();if(i!==cur){cur=i;rebuild()}}
+// ---------- shape recognition (hold still) ----------
+const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function segD(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+function rdp(p,eps){if(p.length<3)return p.slice();let mi=0,md=0;for(let i=1;i<p.length-1;i++){const d=segD(p[i],p[0],p[p.length-1]);if(d>md){md=d;mi=i}}
+  if(md>eps){const a=rdp(p.slice(0,mi+1),eps),b=rdp(p.slice(mi),eps);return a.slice(0,-1).concat(b)}return[p[0],p[p.length-1]]}
+function dropFlat(v,closed){let ch=true;while(ch&&v.length>3){ch=false;for(let i=0;i<v.length;i++){if(!closed&&(i==0||i==v.length-1))continue;
+  const a=v[(i-1+v.length)%v.length],b=v[i],c=v[(i+1)%v.length];const u=[a[0]-b[0],a[1]-b[1]],w=[c[0]-b[0],c[1]-b[1]];
+  const ang=Math.acos(Math.max(-1,Math.min(1,(u[0]*w[0]+u[1]*w[1])/(Math.hypot(...u)*Math.hypot(...w)||1))))*180/Math.PI;
+  if(ang>150||D(a,b)<12){v.splice(i,1);ch=true;break}}}return v}
+function snapAxis(a,b){const r=((Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI)%180+180)%180;if(r<7||r>173)return[b[0],a[1]];if(Math.abs(r-90)<7)return[a[0],b[1]];return b}
+function recognize(raw){const p=raw.map(q=>[q[0],q[1]]);let L=0;for(let i=1;i<p.length;i++)L+=D(p[i-1],p[i]);if(L<45)return null;
+  const a=p[0],b=p[p.length-1];
+  if(D(a,b)/L>0.9)return{p:[a,snapAxis(a,b)],closed:false,name:'직선'};
+  const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),bw=x1-x0,bh=y1-y0,dg=Math.hypot(bw,bh);
+  if(D(a,b)<0.25*dg&&bw>25&&bh>25){ // 닫힌 도형
+    const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=bw/2,ry=bh/2;
+    const ee=p.reduce((s,q)=>s+Math.abs(Math.hypot((q[0]-cx)/rx,(q[1]-cy)/ry)-1),0)/p.length;
+    let v=rdp(p.concat([p[0]]),0.07*dg);v.pop();v=dropFlat(v,true);
+    if(ee<0.09||v.length>4&&ee<0.16){let RX=rx,RY=ry,nm='타원';if(Math.abs(rx-ry)/Math.max(rx,ry)<0.18){RX=RY=(rx+ry)/2;nm='원'}
+      return{p:Array.from({length:73},(_,k)=>[cx+RX*Math.cos(k/72*Math.PI*2),cy+RY*Math.sin(k/72*Math.PI*2)]),closed:true,name:nm}}
+    if(v.length==3)return{p:v,closed:true,name:'삼각형'};
+    if(v.length==4){const ax=v.every((q,i)=>{const n=v[(i+1)%4],r=((Math.atan2(n[1]-q[1],n[0]-q[0])*180/Math.PI)%90+90)%90;return r<14||r>76});
+      return ax?{p:[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],closed:true,name:'사각형'}:{p:v,closed:true,name:'사각형'}}
+    if(v.length<=6)return{p:v,closed:true,name:v.length+'각형'};
+    return null}
+  let v=dropFlat(rdp(p,0.05*dg),false);
+  if(v.length<=4)return{p:v.map((q,i)=>i?snapAxis(v[i-1],q):q),closed:false,name:'꺾은선'};
+  return null}
+function arm(x,y){if(!drawing||drawing.t!='free'||drawing.snapped)return;if(!anchor||D(anchor,[x,y])>7){anchor=[x,y];clearTimeout(holdT);holdT=setTimeout(()=>{if(!drawing||drawing.snapped)return;const r=recognize(drawing.p);if(r){drawing.p=r.p;drawing.closed=r.closed;drawing.snapped=true;show();say(r.name)}},HOLD_MS)}}
+// ---------- stroke eraser ----------
+function hit(s,pt){if(s.t=='er')return false;const p=s.p,r=SE_R+s.w/2;if(p.length==1)return D(p[0],pt)<r;for(let i=1;i<p.length;i++)if(segD(pt,p[i-1],p[i])<r)return true;if(s.closed&&segD(pt,p[p.length-1],p[0])<r)return true;return false}
+let seSaved=false;
+function strokeErase(pt){const arr=strokes(),keep=arr.filter(s=>!hit(s,pt));if(keep.length!==arr.length){if(!seSaved){save();seSaved=true}INK[cur]=keep;rebuild()}}
+// ---------- pointer ----------
+function track(x,y){spot.style.setProperty('--x',x+'px');spot.style.setProperty('--y',y+'px');las.style.left=x+'px';las.style.top=y+'px';las.classList.add('v');
+  ring.style.left=x+'px';ring.style.top=y+'px';const d=mode=='er'?ER_W:SE_R*2;ring.style.width=ring.style.height=d+'px';ring.style.borderColor=mode=='se'?'#FF4FA3':'#aaa';ring.classList.add('v')}
+ink.addEventListener('pointerdown',e=>{e.preventDefault();sync();ink.setPointerCapture(e.pointerId);const[x,y]=P(e);track(x,y);
+  if(mode=='se'){seSaved=false;strokeErase([x,y]);drawing={t:'se'};return}
+  const pr=e.pointerType=='pen'&&e.pressure?e.pressure:.5;
+  drawing=mode=='er'?{t:'er',p:[[x,y]]}:{t:'free',c:color,w:PEN_W*(0.7+0.6*pr),p:[[x,y]],closed:false};anchor=null;arm(x,y);show()});
+ink.addEventListener('pointermove',e=>{const[x,y]=P(e);track(x,y);if(!drawing)return;
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  if(drawing.t=='se'){evs.forEach(ev=>strokeErase(P(ev)));return}
+  if(drawing.snapped)return;
+  evs.forEach(ev=>{const q=P(ev),l=drawing.p[drawing.p.length-1];if(D(q,l)>1.5)drawing.p.push(q)});arm(x,y);show()});
+function end(){clearTimeout(holdT);if(!drawing)return;const s=drawing;drawing=null;if(s.t=='se')return;save();delete s.snapped;strokes().push(s);drawStroke(bx,s);show()}
+ink.addEventListener('pointerup',end);ink.addEventListener('pointercancel',end);
+addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('#tb'))return;const[x,y]=P(e);track(x,y)});
+addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#tb'))return;const[x,y]=P(e);track(x,y)});
+// ---------- modes ----------
+function setMode(m,force){mode=(force?m:(mode===m?'':m));['pen','er','se','laser','spot'].forEach(x=>document.body.classList.toggle('m-'+x,mode===x));ui()}
+function ui(){tb.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',k!=='undo'&&k!=='redo'&&k===mode||(k[0]=='#'&&mode==='pen'&&k===color))});tb.classList.toggle('act',!!mode)}
+function undo(){sync();const h=HIST[cur];if(h&&h.length){(REDO[cur]=REDO[cur]||[]).push(strokes().slice());INK[cur]=h.pop();rebuild();say('되돌리기')}}
+function redo(){sync();const r=REDO[cur];if(r&&r.length){(HIST[cur]=HIST[cur]||[]).push(strokes().slice());INK[cur]=r.pop();rebuild();say('복구')}}
+function clearAll(){sync();if(strokes().length){save();INK[cur]=[];rebuild()}}
+const key=k=>dispatchEvent(new KeyboardEvent('keydown',{key:k}));
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;e.stopPropagation();
+  if(k=='prev')key('ArrowLeft');else if(k=='next')key('ArrowRight');
+  else if(k[0]=='#'){color=k;setMode('pen',true)}
+  else if(k=='undo')undo();else if(k=='redo')redo();else if(k=='clr')clearAll();
+  else if(k=='fs'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else setMode(k)});
+addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&(k=='y'||(k=='z'&&e.shiftKey))){e.preventDefault();redo();return}
+  if((e.ctrlKey||e.metaKey)&&k=='z'){e.preventDefault();undo();return}
+  if(k=='y')redo();
+  if(k=='l')setMode('laser');if(k=='s')setMode('spot');if(k=='p')setMode('pen');if(k=='e')setMode('er');if(k=='w')setMode('se');if(k=='z')undo();if(k=='c')clearAll();
+  if(k>='1'&&k<='6'){color=NEON[+k-1][0];setMode('pen',true)}
+  if(k=='escape'&&mode)setMode('',true);
+  setTimeout(sync,0)});
+setInterval(sync,300);ui();
+})();
+</script>
+
+<style>body.still [data-b],body.still .pcell,body.still .lens,body.still .ring{transition:none!important}</style>
+</body></html>
