@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#f7e9d
 #lamp .head{position:absolute;left:14px;top:12px;width:52px;height:26px;border-radius:6px 6px 26px 26px;background:linear-gradient(#5a4a3e,#2c231d);box-shadow:0 2px 4px rgba(0,0,0,.3)}
 #lamp .bulb{position:absolute;left:28px;top:32px;width:24px;height:9px;border-radius:50%;background:#fff6d6;box-shadow:0 0 18px 8px rgba(255,236,170,.0);transition:box-shadow .2s}
 body.lit #lamp .bulb{box-shadow:0 0 22px 10px rgba(255,236,170,.9)}
-body.lit #dim,body.lit #beam,body.lit #pool{animation:flick 1.1s ease-out forwards}
+body.lit #dim{animation:flick 1.1s ease-out forwards}
 @keyframes flick{0%{opacity:0}10%{opacity:1}16%{opacity:.15}24%{opacity:1}30%{opacity:.6}38%,100%{opacity:1}}
 /* 책장 */
 #crown{position:absolute;left:432px;top:118px;width:826px;height:86px;border-radius:10px 10px 0 0;background:linear-gradient(#7c5232,#5c3a20 60%,#4a2e18);box-shadow:inset 0 3px 0 rgba(255,220,170,.25),inset 0 -6px 10px rgba(0,0,0,.18),0 6px 14px rgba(60,35,15,.25)}
@@ -27,11 +27,11 @@ body.lit #dim,body.lit #beam,body.lit #pool{animation:flick 1.1s ease-out forwar
 #shelf::after{content:'';position:absolute;left:20px;right:20px;top:0;bottom:0;pointer-events:none;background:radial-gradient(ellipse 60% 75% at 50% 15%,rgba(255,226,160,.28),rgba(255,226,160,0) 70%)}
 #logo{position:absolute;left:50%;top:50%;width:470px;height:89px;transform:translate(-50%,-50%) scale(1);
  -webkit-mask:url(logo-mask.png) center/contain no-repeat;mask:url(logo-mask.png) center/contain no-repeat;
- background:linear-gradient(110deg,#8a5a14 0%,#d9a93e 18%,#fff3c4 26%,#f2c95a 34%,#a8761f 52%,#f6d77a 70%,#fffbe6 76%,#c99632 84%,#8a5a14 100%);background-size:250% 100%;animation:shine 3.2s linear infinite}
-#logoGlow{position:absolute;left:50%;top:50%;width:470px;height:89px;transform:translate(-50%,-50%) scale(1);filter:drop-shadow(0 0 6px rgba(255,214,110,.9)) drop-shadow(0 0 16px rgba(255,190,60,.55));animation:glow 2.4s ease-in-out infinite}
+ background:linear-gradient(110deg,#8a5a14 0%,#d9a93e 18%,#fff3c4 26%,#f2c95a 34%,#a8761f 52%,#f6d77a 70%,#fffbe6 76%,#c99632 84%,#8a5a14 100%);background-size:250% 100%;animation:shine 14s linear infinite}
+#logoGlow{position:absolute;left:50%;top:50%;width:470px;height:89px;transform:translate(-50%,-50%) scale(1);filter:drop-shadow(0 0 6px rgba(255,214,110,.9)) drop-shadow(0 0 16px rgba(255,190,60,.55));animation:glow 9s ease-in-out infinite}
 @keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
 @keyframes glow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,214,110,.6)) drop-shadow(0 0 10px rgba(255,190,60,.3))}50%{filter:drop-shadow(0 0 9px rgba(255,224,130,1)) drop-shadow(0 0 22px rgba(255,190,60,.75))}}
-.spark{position:absolute;width:16px;height:16px;pointer-events:none;background:radial-gradient(circle,#fff 0 18%,rgba(255,230,150,0) 60%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 2.2s ease-in-out infinite;opacity:0}
+.spark{position:absolute;width:16px;height:16px;pointer-events:none;background:radial-gradient(circle,#fff 0 18%,rgba(255,230,150,0) 60%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 7s ease-in-out infinite;opacity:0}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
 #shelf{position:absolute;left:440px;top:204px;width:810px;height:600px;background:linear-gradient(90deg,#d8a670 0,#c38d58 20px,#6e4a2e 20px,#7c5536 50%,#6e4a2e calc(100% - 20px),#c38d58 calc(100% - 20px),#d8a670);box-shadow:0 14px 24px rgba(60,35,15,.35)}
 #shelf::before{content:'';position:absolute;left:20px;right:20px;top:0;bottom:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 38px,rgba(0,0,0,.06) 38px 40px);pointer-events:none}
@@ -48,14 +48,22 @@ body.lit #dim,body.lit #beam,body.lit #pool{animation:flick 1.1s ease-out forwar
  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),2px 0 3px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .book::before,.book::after{content:'';position:absolute;left:4px;right:4px;height:3px;background:rgba(240,205,120,.85)}
 .book::before{top:12px}.book::after{bottom:16px}
-.book .t{position:absolute;left:0;right:0;top:22px;bottom:26px;writing-mode:vertical-rl;color:#fff6e2;font:700 15px 'Bitgoeul','Malgun Gothic';display:flex;align-items:center;justify-content:flex-start;overflow:hidden;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.35);letter-spacing:.02em;margin:0 auto}
+.book .t{position:absolute;left:0;right:0;top:24px;bottom:28px;writing-mode:vertical-rl;text-orientation:upright;color:#f4dfa6;font:700 14px/1.1 'Bitgoeul','Malgun Gothic';display:flex;align-items:center;justify-content:flex-start;overflow:hidden;white-space:normal;word-break:keep-all;text-shadow:0 -1px 0 rgba(0,0,0,.45),0 1px 0 rgba(255,240,200,.25);letter-spacing:-1px;margin:0 auto}
 .book.hard::before{height:2px;box-shadow:0 5px 0 rgba(240,205,120,.85)}
 .book.out{transform:translateY(-26px) scale(1.07);box-shadow:0 22px 22px rgba(0,0,0,.4);z-index:5}
 .book.tilt{transform-origin:bottom right;transform:rotate(-6deg)}
 .book.add{--c:#efe2cc;border:2px dashed #b98a58;background:rgba(255,248,235,.35);box-shadow:none;color:#7a5530}
 .book.add .t{color:#7a5530;text-shadow:none;justify-content:center}
 .empty{align-self:center;margin:auto;color:#e9d2b0;font-size:15px;opacity:.8}
-/* 메모 메뉴 */
+.pin{position:absolute;top:0;width:30px;height:9px;margin-left:-15px;border-radius:0 0 8px 8px;background:linear-gradient(#e9d6a8,#a8874a);box-shadow:0 1px 2px rgba(0,0,0,.4);z-index:6;pointer-events:none}
+.pin::after{content:'';position:absolute;left:8px;top:7px;width:14px;height:4px;border-radius:50%;background:#fff3cf;box-shadow:0 0 10px 4px rgba(255,226,150,.0)}
+.cone{position:absolute;top:6px;width:200px;height:168px;margin-left:-100px;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,238,190,.55),rgba(255,230,170,.12) 70%,rgba(255,230,170,0));filter:blur(7px);mix-blend-mode:screen;pointer-events:none;z-index:6;opacity:0}
+.wash{position:absolute;left:0;right:0;top:0;height:170px;pointer-events:none;background:radial-gradient(ellipse 18% 90% at 18% 0,rgba(255,220,150,.22),transparent 70%),radial-gradient(ellipse 18% 90% at 50% 0,rgba(255,220,150,.22),transparent 70%),radial-gradient(ellipse 18% 90% at 82% 0,rgba(255,220,150,.22),transparent 70%);opacity:0}
+body.lit .cone,body.lit .wash{animation:flick 1.1s ease-out forwards;animation-delay:var(--d)}
+body.lit .pin::after{box-shadow:0 0 12px 5px rgba(255,226,150,.85);transition:box-shadow .2s var(--d)}
+.nav{position:absolute;top:70px;width:34px;height:52px;border-radius:10px;border:none;background:rgba(255,246,226,.85);color:#6b4a2b;font:700 20px sans-serif;z-index:7;cursor:pointer;display:none;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.nav.l{left:2px}.nav.r{right:2px}.row.ovl .nav.l,.row.ovr .nav.r{display:block}
+#more{position:absolute;left:845px;top:822px;transform:translateX(-50%);padding:4px 14px;border-radius:12px;background:rgba(255,246,226,.9);color:#6b4a2b;font:700 14px 'Bitgoeul','Malgun Gothic';display:none;z-index:8;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}/* 메모 메뉴 */
 .memo{position:absolute;left:262px;width:150px;padding:13px 10px 11px;background:#fffaf0;border-radius:3px;box-shadow:0 4px 8px rgba(80,50,20,.22);font:700 17px 'Bitgoeul','Malgun Gothic';color:#3d2b1a;text-align:center;cursor:pointer;line-height:1.25}
 .memo::before{content:'';position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8f8f,#c0392b);box-shadow:0 2px 2px rgba(0,0,0,.3)}
 .memo small{display:block;font-size:12px;color:#8a6a4a;font-weight:500;margin-top:3px}
@@ -82,8 +90,7 @@ body.lit #dim,body.lit #beam,body.lit #pool{animation:flick 1.1s ease-out forwar
   <div id="crown"><div id="logoGlow"><div id="logo"></div></div></div>
   <div id="shelf"><div id="inner"></div></div>
   <div id="plinth"></div>
-  <div id="beam"></div><div id="pool"></div>
-  <div id="lamp"><div class="rod"></div><div class="head"></div><div class="bulb"></div></div>
+  <div id="more">▼ 칸이 더 있어요</div>
   <div class="memo" id="mNew" style="top:120px;transform:rotate(-3deg)">+ 새 노트<small>빈 노트 꺼내기</small></div>
   <div class="memo" id="mFolder" style="top:215px;transform:rotate(2deg)">+ 책장 칸<small>폴더 만들기</small></div>
   <div class="memo" id="mImp" style="top:310px;transform:rotate(-1.5deg)">HTML 불러오기<small>기기 파일 열기</small></div>
@@ -113,7 +120,7 @@ function bookEl(o){const b=document.createElement('div');b.className='book'+(o.h
   const h=hash(o.key);b.style.setProperty('--c',o.color||COLS[h%COLS.length]);b.style.setProperty('--w',(o.add?46:46+h%3*7)+'px');b.style.setProperty('--h',(o.add?120:122+h%4*11)+'px');
   b.innerHTML='<div class="t"></div>';b.querySelector('.t').textContent=o.title;b.title=o.title;
   b.onclick=()=>{if(o.add){o.onAdd();return}b.classList.add('out');setTimeout(()=>openBook(o,b),330)};return b}
-function render(){const inner=$('inner');inner.innerHTML='';
+function render(){const inner=$('inner');inner.innerHTML='';rowsDone=0;
   const rows=[];const byShelf={};LESSONS.forEach(l=>{const k=l.shelf||'강의안';(byShelf[k]=byShelf[k]||[]).push(l)});
   Object.keys(byShelf).forEach(k=>rows.push({name:k,lesson:true,items:byShelf[k].map(l=>({key:l.file,title:l.title,sub:l.sub||'',hard:true,color:l.color,href:l.file,lesson:true}))}));
   const N=getL('allfit-notes'),I=getL('allfit-imps'),F=folders();
@@ -124,9 +131,19 @@ function render(){const inner=$('inner');inner.innerHTML='';
     r.items.forEach(it=>bs.appendChild(bookEl(it)));
     if(r.folder)bs.appendChild(bookEl({key:'add'+r.folder.id,title:'+ 새 노트',add:true,onAdd:()=>newNoteDlg(r.folder.id)}));
     else if(!r.items.length){const e=document.createElement('div');e.className='empty';e.textContent='비어 있어요';bs.appendChild(e)}
-    const pl=document.createElement('div');pl.className='plank';const pq=document.createElement('div');pq.className='plaque';pq.textContent=r.name;pl.appendChild(pq);
+    const pl=document.createElement('div');pl.className='plank';const pq=document.createElement('div');pq.className='plaque';pq.textContent=r.name+(r.items.length?' · '+r.items.length+'권':'');pl.appendChild(pq);
     if(r.folder)pq.onclick=()=>folderDlg(r.folder);
-    row.appendChild(bs);row.appendChild(pl);inner.appendChild(row)})}
+    const d=(rowsDone++)*0.18+.1+'s';row.style.setProperty('--d',d);
+    const wash=document.createElement('div');wash.className='wash';row.appendChild(wash);
+    [18,50,82].forEach(p=>{const c=document.createElement('div');c.className='cone';c.style.left=p+'%';row.appendChild(c);const q=document.createElement('div');q.className='pin';q.style.left=p+'%';row.appendChild(q)});
+    const nl=document.createElement('button');nl.className='nav l';nl.textContent='‹';nl.onclick=()=>bs.scrollBy({left:-320,behavior:'smooth'});
+    const nr=document.createElement('button');nr.className='nav r';nr.textContent='›';nr.onclick=()=>bs.scrollBy({left:320,behavior:'smooth'});
+    const upd=()=>{row.classList.toggle('ovl',bs.scrollLeft>4);row.classList.toggle('ovr',bs.scrollLeft+bs.clientWidth<bs.scrollWidth-4)};bs.addEventListener('scroll',upd);
+    row.appendChild(bs);row.appendChild(pl);row.appendChild(nl);row.appendChild(nr);inner.appendChild(row);requestAnimationFrame(upd)});
+  requestAnimationFrame(updMore)}
+let rowsDone=0;
+function updMore(){const i=$('inner');$('more').style.display=i.scrollHeight>i.clientHeight+4&&i.scrollTop+i.clientHeight<i.scrollHeight-4?'block':'none'}
+$('inner').addEventListener('scroll',updMore);$('more').onclick=()=>$('inner').scrollBy({top:196,behavior:'smooth'});
 // ---- 모달 ----
 function modal(color,title,sub,acts){const c=$('card');c.innerHTML='';const cv=document.createElement('div');cv.className='cover';cv.style.setProperty('--c',color);
   cv.innerHTML='<div class="fr"><b></b><small></small></div><div class="brand">ALL-FIT MATH</div>';cv.querySelector('b').textContent=title;cv.querySelector('small').textContent=sub||'';
