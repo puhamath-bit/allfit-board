@@ -110,10 +110,12 @@ body.lit .pin::after{box-shadow:0 0 12px 5px rgba(255,226,150,.85);transition:bo
   <div class="memo" id="mNew" style="top:120px;transform:rotate(-3deg)">+ 새 노트<small>빈 노트 꺼내기</small></div>
   <div class="memo" id="mFolder" style="top:215px;transform:rotate(2deg)">+ 책장 칸<small>폴더 만들기</small></div>
   <div class="memo" id="mImp" style="top:310px;transform:rotate(-1.5deg)">HTML 불러오기<small>기기 파일 열기</small></div>
-  <div class="memo" id="mInst" style="top:405px;transform:rotate(2.5deg);display:none">앱으로 설치<small>홈 화면 아이콘</small></div>
+  <div class="memo" id="mSync" style="top:405px;transform:rotate(-2deg)">기기 동기화<small id="syncS">로그인하면 다른 기기와 같게</small></div>
+  <div class="memo" id="mInst" style="top:500px;transform:rotate(2.5deg);display:none">앱으로 설치<small>홈 화면 아이콘</small></div>
 </div>
 <div id="ov"><div id="card"></div></div>
 <input type="file" id="file" accept=".html,.htm,text/html" style="display:none">
+<script src="sync.js?v=20261221i"></script>
 <script>
 const $=id=>document.getElementById(id);
 const room=$('room'),W=1672,H=941;
@@ -198,6 +200,8 @@ $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const html=
  const L=getL('allfit-imps');L.unshift({id,title:f.name.replace(/\.html?$/i,''),added:Date.now(),folder:folders()[0].id});setL('allfit-imps',L);location.href='note.html?imp='+id};
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('mInst').style.display=''});$('mInst').onclick=()=>{dp&&dp.prompt()};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+SYNC.init({onPull:()=>render(),onState:m=>{$('syncS').textContent=SYNC.user?(m+' · '+SYNC.user.email.split('@')[0]):'로그인하면 다른 기기와 같게'}});
+$('mSync').onclick=()=>{if(!window.firebase||!firebase.auth){alert('동기화 준비 중이에요. 잠시 뒤 다시 눌러 주세요.');return}if(!SYNC.user)SYNC.signIn();else if(confirm(SYNC.user.email+' 계정으로 동기화 중이에요 ('+(SYNC.msg||'')+').\n이 기기에서 로그아웃할까요?'))SYNC.signOut()};
 render();
 fetch('lessons.json',{cache:'no-store'}).then(r=>r.json()).then(L=>{LESSONS=L;render()}).catch(()=>{});
 </script></body></html>
