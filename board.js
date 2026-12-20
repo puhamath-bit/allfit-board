@@ -37,11 +37,11 @@ body.m-laser #stage,body.m-spot #stage{cursor:none}
 #bdots{position:absolute;left:0;width:1280px;bottom:52px;text-align:center;pointer-events:none;z-index:30}
 #tb{position:fixed;right:8px;top:50%;transform:translateY(-50%);transform-origin:right center;z-index:99;display:grid;grid-template-columns:58px 58px;gap:6px;opacity:.45;transition:opacity .2s;touch-action:manipulation}
 #tb:hover,#tb.act{opacity:1}
-#tb button{height:50px;border-radius:13px;border:1px solid #333;background:#121314;color:#cfd2d6;font:700 13px 'Malgun Gothic',sans-serif;cursor:pointer;padding:0;line-height:1.15}
-#tb button.on{background:#2EF2C2;color:#000;border-color:#2EF2C2}
+#tb button{height:50px;border-radius:13px;border:1px solid #3a3d41;background:#26282b;color:#8f949b;font:700 13px 'Malgun Gothic',sans-serif;cursor:pointer;padding:0;line-height:1.15}
+#tb button.on{background:#6b7077;color:#fff;border-color:#8a8f96}
 #tb button.bad{background:#5a1020;border-color:#ff4f6a}
 #tb .sw{height:32px;border:2px solid #000}
-#tb .sw.on{outline:3px solid #2EF2C2;outline-offset:1px}
+#tb .sw.on{outline:3px solid #9aa0a6;outline-offset:1px}
 #tb .gap{grid-column:1/3;height:1px;background:#2a2d31;margin:1px 0}
 #tb .pgn{display:flex;align-items:center;justify-content:center;color:#8A8F98;font:700 15px 'Malgun Gothic',sans-serif}
 #bpop{position:fixed;z-index:100;display:none;flex-direction:column;gap:8px;background:#0b0c0d;border:1px solid #2a2d31;border-radius:16px;padding:12px;min-width:220px}

@@ -197,7 +197,7 @@ $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const html=
  try{localStorage.setItem('allfit-imp:'+id,html)}catch(e){alert('저장 공간이 부족해요.');return}
  const L=getL('allfit-imps');L.unshift({id,title:f.name.replace(/\.html?$/i,''),added:Date.now(),folder:folders()[0].id});setL('allfit-imps',L);location.href='note.html?imp='+id};
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('mInst').style.display=''});$('mInst').onclick=()=>{dp&&dp.prompt()};
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 render();
 fetch('lessons.json',{cache:'no-store'}).then(r=>r.json()).then(L=>{LESSONS=L;render()}).catch(()=>{});
 </script></body></html>
