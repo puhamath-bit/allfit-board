@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<title>올핏 판서 노트</title>
+<style>html,body{margin:0;height:100%;background:#000}</style>
+</head><body>
+<script>
+(function(){
+const q=new URLSearchParams(location.search),id=q.get('id'),imp=q.get('imp');
+const eng=new URL('board.js',location.href).href;
+if(imp){const html=localStorage.getItem('allfit-imp:'+imp);if(!html){document.write('<p style="color:#fff">불러온 파일을 찾지 못했어요.</p>');return}
+  const inj='<script>window.BOARD_CFG={key:"imp:'+imp+'"}<\/script><script src="'+eng+'"><\/script>';
+  let h=html.replace(/<script[^>]*board\.js[^>]*><\/script>/i,'');
+  h=/<\/body>/i.test(h)?h.replace(/<\/body>/i,inj+'</body>'):h+inj;
+  document.write(h);return}
+const L=JSON.parse(localStorage.getItem('allfit-notes')||'[]');const n=L.find(x=>x.id===id);
+if(n)document.title=n.title+' · 올핏 판서';
+window.BOARD_CFG={key:'note:'+id,bg:q.get('bg')||'black',onSave(){const L2=JSON.parse(localStorage.getItem('allfit-notes')||'[]');const m=L2.find(x=>x.id===id);if(m){m.updated=Date.now();localStorage.setItem('allfit-notes',JSON.stringify(L2))}}};
+document.write('<script src="'+eng+'"><\/script>');
+})();
+</script>
+</body></html>

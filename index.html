@@ -1,1 +1,64 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ALL-FIT 수업 화면</title><body style="background:#000;color:#eee;font-family:sans-serif;padding:40px"><h2 style="color:#2EF2C2">ALL-FIT 수업 화면</h2><p><a style="color:#fff;font-size:22px" href="m1-1-soinsu.html">중1-1 Ⅰ. 소인수분해</a></p></body>
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>올핏 판서</title>
+<style>
+@font-face{font-family:'Bitgoeul';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_seven@1.2/Bitgoeul_Bold.woff') format('woff');font-weight:700}
+body{margin:0;background:#000;color:#e8eaed;font-family:'Malgun Gothic',sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:36px 24px 80px}
+h1{font-family:'Bitgoeul','Malgun Gothic';font-size:44px;margin:0;color:#2EF2C2;text-shadow:0 0 18px rgba(46,242,194,.45)}
+.sub{color:#8A8F98;margin:8px 0 28px}
+h2{font-size:20px;color:#8A8F98;margin:34px 0 12px;letter-spacing:.05em}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.big{font:700 20px 'Malgun Gothic';padding:18px 26px;border-radius:16px;border:1px solid #2EF2C2;background:#0c1a17;color:#2EF2C2;cursor:pointer}
+.big.g{border-color:#333;background:#121314;color:#cfd2d6}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:#0b0c0d;border:1px solid #23262a;border-radius:16px;padding:18px;cursor:pointer}
+.card b{display:block;font-size:19px;margin-bottom:6px}
+.card small{color:#8A8F98}
+.card .ops{margin-top:12px;display:flex;gap:8px}
+.card .ops button{font:700 14px 'Malgun Gothic';padding:7px 12px;border-radius:10px;border:1px solid #333;background:#16181a;color:#cfd2d6;cursor:pointer}
+.card .ops .x{color:#ff7a8a}
+.empty{color:#555}
+.hint{margin-top:40px;color:#6b7078;font-size:15px;line-height:1.7;border-top:1px solid #1d2023;padding-top:18px}
+</style></head><body><div class="wrap">
+<h1>올핏 판서</h1>
+<div class="sub">ALL-FIT MATH 전자칠판 · 강의안과 빈 노트</div>
+<div class="row">
+ <button class="big" id="newBlack">+ 새 노트 (검정)</button>
+ <button class="big g" id="newWhite">+ 새 노트 (흰색)</button>
+ <button class="big g" id="imp">HTML 불러오기</button>
+ <button class="big g" id="inst" style="display:none">앱으로 설치</button>
+ <input type="file" id="file" accept=".html,.htm,text/html" style="display:none">
+</div>
+<h2>강의안</h2><div class="list" id="lessons"><div class="empty">불러오는 중...</div></div>
+<h2>내 노트</h2><div class="list" id="notes"></div>
+<h2 id="impH" style="display:none">불러온 HTML</h2><div class="list" id="imps"></div>
+<div class="hint">안드로이드에서 앱처럼 쓰기: 크롬에서 이 주소를 열고 오른쪽 위 ⋮ 메뉴 > <b>앱 설치</b>(또는 홈 화면에 추가)를 누르면 바탕화면에 '올핏 판서' 아이콘이 생겨요.<br>노트와 판서는 이 기기 안에 저장돼요. 다른 기기와는 따로예요.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const getL=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
+function newNote(bg){const id=Date.now().toString(36);const L=getL('allfit-notes');L.unshift({id,title:'노트 '+fmt(Date.now()),bg,updated:Date.now()});localStorage.setItem('allfit-notes',JSON.stringify(L));location.href='note.html?id='+id+'&bg='+bg}
+$('newBlack').onclick=()=>newNote('black');$('newWhite').onclick=()=>newNote('white');
+function card(o){const d=document.createElement('div');d.className='card';d.innerHTML='<b></b><small></small>'+(o.ops?'<div class="ops"></div>':'');d.querySelector('b').textContent=o.title;d.querySelector('small').textContent=o.sub||'';
+ d.onclick=e=>{if(!e.target.closest('.ops'))location.href=o.href};(o.ops||[]).forEach(([l,f,x])=>{const b=document.createElement('button');b.textContent=l;if(x)b.className='x';b.onclick=f;d.querySelector('.ops').appendChild(b)});return d}
+function renderNotes(){const L=getL('allfit-notes');const box=$('notes');box.innerHTML='';if(!L.length){box.innerHTML='<div class="empty">아직 노트가 없어요.</div>';return}
+ L.sort((a,b)=>b.updated-a.updated).forEach(n=>box.appendChild(card({title:n.title,sub:'마지막 수정 '+fmt(n.updated),href:'note.html?id='+n.id+'&bg='+(n.bg||'black'),ops:[
+  ['이름 바꾸기',()=>{const t=prompt('노트 이름',n.title);if(t){n.title=t;localStorage.setItem('allfit-notes',JSON.stringify(L));renderNotes()}}],
+  ['삭제',()=>{if(confirm('"'+n.title+'" 노트를 지울까요?')){localStorage.removeItem('allfit-board:note:'+n.id);localStorage.setItem('allfit-notes',JSON.stringify(L.filter(x=>x!==n)));renderNotes()}},1]]})))}
+function renderImps(){const L=getL('allfit-imps');const box=$('imps');box.innerHTML='';$('impH').style.display=L.length?'':'none';
+ L.forEach(n=>box.appendChild(card({title:n.title,sub:'불러온 날 '+fmt(n.added),href:'note.html?imp='+n.id,ops:[['삭제',()=>{if(confirm('지울까요?')){localStorage.removeItem('allfit-imp:'+n.id);localStorage.removeItem('allfit-board:imp:'+n.id);localStorage.setItem('allfit-imps',JSON.stringify(L.filter(x=>x!==n)));renderImps()}},1]]})))}
+fetch('lessons.json',{cache:'no-store'}).then(r=>r.json()).then(L=>{const box=$('lessons');box.innerHTML='';L.forEach(l=>box.appendChild(card({title:l.title,sub:l.sub,href:l.file})))}).catch(()=>{$('lessons').innerHTML='<div class="empty">강의안 목록을 못 불러왔어요 (인터넷 확인).</div>'});
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const html=await f.text();const id=Date.now().toString(36);
+ try{localStorage.setItem('allfit-imp:'+id,html)}catch(e){alert('저장 공간이 부족해요.');return}
+ const L=getL('allfit-imps');L.unshift({id,title:f.name.replace(/\.html?$/i,''),added:Date.now()});localStorage.setItem('allfit-imps',JSON.stringify(L));location.href='note.html?imp='+id};
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').style.display=''});$('inst').onclick=()=>{dp&&dp.prompt()};
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderNotes();renderImps();
+</script></body></html>
