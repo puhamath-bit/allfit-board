@@ -53,11 +53,11 @@ body{touch-action:none}
 #bnext{width:50px;height:50px;font-size:19px;border-width:2px;opacity:.75}
 #bprev{display:none!important}
 #tb .pgn{grid-column:1/3;height:26px}
-body.tbhide #tb{display:none}
+body.tbhide #tb>*:not([data-k=pen]):not([data-k=se]):not([data-k=lasso]):not([data-k=undo]):not([data-k=hide]){display:none}body.tbhide:not(.tbh) #tb{grid-template-columns:58px}body.tbh.tbhide #tb{left:auto}
 body.tbh #tb{left:6px;right:6px;top:auto;bottom:3px;transform:none!important;grid-template-columns:none;grid-template-rows:38px;grid-auto-flow:column;grid-auto-columns:50px;gap:3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;justify-content:start}
 body.tbh #tb::-webkit-scrollbar{display:none}body.tbh #tb button{height:38px;font-size:11px;border-radius:9px}body.tbh #tb .sw{height:38px}body.tbh #tb .gap{display:none}body.tbh #tb .pgn{grid-column:auto;height:38px;font-size:12px}
 #bhandle{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:99;width:34px;height:110px;border-radius:16px 0 0 16px;border:2px solid #5c6066;border-right:none;background:rgba(30,32,35,.45);color:#8a8f96;opacity:.75;font:700 14px 'Malgun Gothic',sans-serif;display:none;align-items:center;justify-content:center;writing-mode:vertical-rl;cursor:pointer;padding:0}
-body.tbhide #bhandle{display:flex}
+
 #printbox.shot{display:block;position:fixed;left:0;top:0;z-index:-5;pointer-events:none}
 #printbox.shot .pp{width:1920px;height:1080px}
 #printbox.shot .psc{position:relative;width:1920px;height:1080px;overflow:hidden}
@@ -437,7 +437,7 @@ tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   else if(k==='zoom')openPop(b,[{l:'확대 +',f:()=>zoomAt(view.z*1.4,innerWidth/2,innerHeight/2)},{l:'축소 −',f:()=>zoomAt(view.z/1.4,innerWidth/2,innerHeight/2)},{l:'원래 크기',f:()=>zoomAt(1,0,0)},{l:'손으로 옮기기',f:()=>setMode('hand',true)}]);
   else if(k==='pdf')openPop(b,[{l:'공유 · 출력용 정답 빼고',f:()=>sharePDF(true,true)},{l:'공유 · 출력용 정답 포함',f:()=>sharePDF(true,false)},{l:'공유 · 화면 그대로 (검정 바탕)',f:()=>sharePDF(false,false)},{l:'인쇄 · 출력용 정답 빼고',f:()=>exportPDF(true,true)},{l:'인쇄 · 출력용 정답 포함',f:()=>exportPDF(true,false)}]);
   else if(k==='ori'){const h=!document.body.classList.contains('tbh');document.body.classList.toggle('tbh',h);try{localStorage.setItem('allfit-tbori',h?'h':'v')}catch(_){}closePop();fitTb()}
-  else if(k==='hide'){document.body.classList.add('tbhide');closePop();placeNav()}
+  else if(k==='hide'){const h=!document.body.classList.contains('tbhide');document.body.classList.toggle('tbhide',h);b.innerHTML=h?'도구<br>펼치기':'도구<br>숨기기';closePop();fitTb()}
   else setMode(k)});
 addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();
   if(['arrowright','pagedown',' ','enter','arrowdown'].includes(k)){e.preventDefault();next();return}
@@ -456,7 +456,7 @@ document.body.appendChild(bnext);document.body.appendChild(bprev);
 [bnext,bprev].forEach(b=>{b.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();closePop();(b===bnext?next:prev)()})});
 const handle=document.createElement('button');handle.id='bhandle';handle.textContent='도구';document.body.appendChild(handle);
 handle.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();document.body.classList.remove('tbhide');fitTb()});
-function placeNav(){const hid=document.body.classList.contains('tbhide');if(!hid&&document.body.classList.contains('tbh')){const r=tb.getBoundingClientRect();bnext.style.left=(innerWidth-62)+'px';bnext.style.top=(r.top-60)+'px';bprev.style.left=(r.left-82)+'px';bprev.style.top=(innerHeight-46)+'px';return}const r=hid?{left:innerWidth-34,top:innerHeight*.2,height:innerHeight*.6}:tb.getBoundingClientRect();const x=r.left-14;bnext.style.left=(x-50)+'px';bnext.style.top=Math.min(innerHeight-62,r.top+r.height*.62)+'px';bprev.style.left=(x-30)+'px';bprev.style.top=(parseFloat(bnext.style.top)-36)+'px'}
+function placeNav(){const hid=false;if(!hid&&document.body.classList.contains('tbh')){const r=tb.getBoundingClientRect();bnext.style.left=(innerWidth-62)+'px';bnext.style.top=(r.top-60)+'px';bprev.style.left=(r.left-82)+'px';bprev.style.top=(innerHeight-46)+'px';return}const r=hid?{left:innerWidth-34,top:innerHeight*.2,height:innerHeight*.6}:tb.getBoundingClientRect();const x=r.left-14;bnext.style.left=(x-50)+'px';bnext.style.top=Math.min(innerHeight-62,r.top+r.height*.62)+'px';bprev.style.left=(x-30)+'px';bprev.style.top=(parseFloat(bnext.style.top)-36)+'px'}
 function fitTb(){if(document.body.classList.contains('tbh')){tb.style.transform='';placeNav();return}tb.style.transform='translateY(-50%)';const h=tb.offsetHeight,k=Math.min(1,(innerHeight-16)/h,Math.max(.5,innerWidth/1400));tb.style.transform='translateY(-50%) scale('+k+')';placeNav()}
 try{if(localStorage.getItem('allfit-tbori')==='h')document.body.classList.add('tbh')}catch(_){}
 addEventListener('resize',fitTb);setTimeout(fitTb,0);
