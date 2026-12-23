@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>올핏 실습실</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F5EDE0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#222}
+header{background:#003B41;color:#fff;display:flex;align-items:center;gap:8px;padding:12px 14px}
+header h1{margin:0;font-size:20px;flex:1}
+header a{background:#CD9B6A;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:8px 12px;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:16px}
+h2{color:#003B41;font-size:18px;margin:20px 0 8px}
+.lab{display:block;background:#fff;border:2px solid #eadfcd;border-radius:14px;padding:14px 16px;margin-bottom:10px;text-decoration:none;color:#222}
+.lab:hover,.lab:focus{border-color:#003B41}
+.lab b{display:block;font-size:17px;color:#003B41}
+.lab span{display:block;font-size:14px;color:#6b4f2a;margin-top:4px;line-height:1.5}
+</style>
+</head>
+<body>
+<header><h1>올핏 실습실</h1><a href="https://allfit-notice.web.app/">클래스룸</a></header>
+<main id="list"></main>
+<script>
+// 새 실습 페이지는 여기에 한 줄만 추가하면 됩니다. [학년, 제목, 설명, 파일]
+const LABS=[
+ ['초4','평면도형의 이동','밀기 · 뒤집기 · 돌리기 · 점의 이동 · 내 도형 만들기','move.html'],
+ ['초6','쌓기나무','쌓고 돌려 보기 · 위, 앞, 옆에서 본 모양','ssak.html']
+];
+const list=document.getElementById('list'); let g='';
+for(const [grade,title,desc,file] of [...LABS].sort((a,b)=>a[0].localeCompare(b[0]))){
+  if(grade!==g){ g=grade; const h=document.createElement('h2'); h.textContent=grade; list.appendChild(h); }
+  const a=document.createElement('a'); a.className='lab'; a.href=file; a.innerHTML='<b></b><span></span>'; a.querySelector('b').textContent=title; a.querySelector('span').textContent=desc; list.appendChild(a);
+}
+</script>
+</body>
+</html>
