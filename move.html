@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>올핏 도형의 이동 놀이터</title>
+<style>
+:root{--teal:#003B41;--camel:#CD9B6A;--cream:#F5EDE0;--red:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--cream);font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#222;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%;height:100dvh}
+header{background:var(--teal);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px}
+header h1{font-size:18px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font-family:inherit;border:0;border-radius:10px;padding:9px 12px;font-size:15px;font-weight:700;cursor:pointer}
+.hb{background:var(--camel);color:#fff}
+#main{flex:1;display:flex;min-height:0}
+#left{width:360px;max-width:42%;overflow:auto;padding:10px;border-right:2px solid #e3d6c2;background:#fbf6ee}
+#right{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+#stage{position:relative;flex:1;min-height:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#tools{flex:none;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:#fbf6ee;border-top:2px solid #e3d6c2}
+#tools:empty{display:none}
+.tb{background:#fff;color:var(--teal);border:2px solid var(--teal);padding:8px 10px}
+.tb.go{background:var(--teal);color:#fff}
+.card{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;border:2px solid #eadfcd}
+.tag{display:inline-block;background:var(--camel);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin-bottom:6px}
+.q{font-size:17px;font-weight:700;line-height:1.55;margin:4px 0 8px}
+.tip{font-size:14px;color:#6b4f2a;background:#fff6e6;border-radius:10px;padding:8px 10px;line-height:1.55;margin-top:8px}
+.ans{display:flex;align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap;font-size:15px;font-weight:700}
+.ans input{width:60px;font-size:18px;padding:6px;border:2px solid #cbb99c;border-radius:8px;text-align:center}
+select{font-size:16px;font-family:inherit;padding:6px;border:2px solid #cbb99c;border-radius:8px;background:#fff}
+.ok{color:#1e8449;font-weight:700}.no{color:var(--red);font-weight:700}
+.btn2{background:var(--teal);color:#fff}.btn3{background:#e9dcc6;color:#333}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{border:3px solid #e0d3bd;border-radius:10px;padding:4px;background:#fff;cursor:pointer;text-align:center;font-weight:700}
+.choice canvas{display:block;margin:0 auto;max-width:100%}
+.choice.sel{border-color:var(--teal)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #e0d3bd;margin:5px 0}
+.opt.sel{border-color:var(--teal)}
+.hist{font-size:14px;line-height:1.7;margin-top:6px;word-break:keep-all}
+#msg{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:var(--teal);color:#fff;font-size:22px;font-weight:700;padding:14px 22px;border-radius:16px;display:none;text-align:center;z-index:5;width:max-content;max-width:85%;pointer-events:none}
+#list{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:10}
+#list .panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:86vh;overflow:auto;background:var(--cream);border-radius:16px;padding:14px}
+#list h2{margin:4px 0 6px;color:var(--teal);font-size:20px}
+.grp{font-weight:700;color:var(--teal);margin:12px 0 4px}
+.item{display:block;width:100%;text-align:left;background:#fff;border:2px solid #eadfcd;margin:4px 0;font-size:15px}
+.small{font-size:13px;color:#777}
+.nav{display:flex;gap:6px}.nav button{flex:1}
+@media (max-width:820px){#main{flex-direction:column-reverse}#left{width:auto;max-width:none;height:38%;flex:none;border-right:0;border-top:2px solid #e3d6c2}header h1{font-size:16px}.tb{padding:7px 8px;font-size:14px}#tools{gap:4px}.q{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1 id="title">올핏 도형의 이동 놀이터</h1><button class="hb" id="btnList">문제 고르기</button></header>
+<div id="main">
+  <div id="left"></div>
+  <div id="right">
+    <div id="stage"><canvas id="cv"></canvas><div id="msg"></div></div>
+    <div id="tools"></div>
+  </div>
+</div>
+</div>
+<div id="list"><div class="panel" id="listPanel"></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const el=html=>{const d=document.createElement('div');d.innerHTML=html.trim();return d.firstElementChild;};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+// ===== 도형 (8x8 모눈 안) =====
+const S={
+  tri:[[2,2],[2,6],[5,6]],
+  L:[[2,1],[4,1],[4,5],[6,5],[6,7],[2,7]],
+  flag:[[2,1],[6,3],[3,4],[3,7],[2,7]],
+  trap:[[2,2],[4,2],[6,6],[2,6]],
+  hook:[[1,1],[6,1],[6,4],[4,4],[4,3],[3,3],[3,7],[1,7]],
+  quad:[[1,2],[5,1],[6,5],[3,7]]
+};
+const DIR={R:'오른쪽',L:'왼쪽',U:'위쪽',D:'아래쪽'}, VEC={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};
+const push=(d,n)=>({t:'push',d,n}), flip=d=>({t:'flip',d}), turn=(deg,cw=true)=>({t:'turn',deg,cw});
+const opName=o=>o.t==='push'?`${DIR[o.d]}으로 ${o.n}칸 밀기`:o.t==='flip'?`${DIR[o.d]}으로 뒤집기`:`${o.cw?'시계 방향':'시계 반대 방향'}으로 ${o.deg}° 돌리기`;
+// 점 하나를 움직임. u: 0 -> 1 (움직이는 중간 모습)
+function movePt([x,y],o,c,u=1){
+  if(o.t==='push') return [x+VEC[o.d][0]*o.n*u, y+VEC[o.d][1]*o.n*u];
+  if(o.t==='flip'){ const k=u===1?-1:Math.cos(Math.PI*u); return (o.d==='L'||o.d==='R')?[c[0]+(x-c[0])*k,y]:[x,c[1]+(y-c[1])*k]; }
+  const a=(o.cw?1:-1)*o.deg*Math.PI/180*u; let co=Math.cos(a), si=Math.sin(a); if(u===1){co=Math.round(co);si=Math.round(si);}
+  const dx=x-c[0],dy=y-c[1]; return [c[0]+dx*co-dy*si, c[1]+dx*si+dy*co];
+}
+const moveShape=(pts,o,c,u)=>pts.map(p=>movePt(p,o,c,u));
+const applyAll=(pts,ops,c=[4,4])=>ops.reduce((q,o)=>moveShape(q,o,c,1),pts);
+// 같은 도형인지: 일직선 위의 점은 빼고 꼭짓점을 순서(방향 무관)로 비교
+function clean(p){ let q=p.map(v=>[Math.round(v[0]*10)/10,Math.round(v[1]*10)/10]); for(let i=0;i<q.length&&q.length>2;){ const a=q[(i-1+q.length)%q.length],b=q[i],c=q[(i+1)%q.length]; if(Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))<1e-6){q.splice(i,1);i=0;}else i++; } return q; }
+function same(a,b){ a=clean(a).map(String); b=clean(b).map(String); if(a.length!==b.length) return false; const n=a.length;
+  for(const bb of [b,[...b].reverse()]) for(let s=0;s<n;s++) if(a.every((v,i)=>v===bb[(i+s)%n])) return true; return false; }
+
+// ===== 그리기 =====
+const cv=$('cv'), g=cv.getContext('2d');
+let boards=[], onTap=null;
+const COL={fill:'rgba(205,155,106,.6)',line:'#003B41'};
+function paint(ctx,b){ // b: {x,y,s,cols,rows,title,polys,pts,draw,cells,axis}
+  const {x,y,s,cols,rows}=b;
+  ctx.fillStyle='#fff'; ctx.fillRect(x,y,cols*s,rows*s);
+  if(!b.noGrid){ ctx.strokeStyle='#b9d0d6'; ctx.lineWidth=1; ctx.beginPath(); for(let i=0;i<=cols;i++){ctx.moveTo(x+i*s,y);ctx.lineTo(x+i*s,y+rows*s);} for(let j=0;j<=rows;j++){ctx.moveTo(x,y+j*s);ctx.lineTo(x+cols*s,y+j*s);} ctx.stroke(); }
+  ctx.strokeStyle='#8a7555'; ctx.lineWidth=2; ctx.strokeRect(x,y,cols*s,rows*s);
+  if(b.title){ ctx.fillStyle='#003B41'; ctx.font='bold 15px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(b.title,x+cols*s/2,y-5); }
+  if(b.cells) b.cells(ctx);
+  for(const p of b.polys||[]){ if(!p.pts.length) continue; ctx.beginPath(); p.pts.forEach(([a,c],i)=>i?ctx.lineTo(x+a*s,y+c*s):ctx.moveTo(x+a*s,y+c*s)); ctx.closePath();
+    ctx.setLineDash(p.dash?[6,5]:[]); if(!p.dash){ctx.fillStyle=p.fill||COL.fill;ctx.fill();} ctx.strokeStyle=p.line||COL.line; ctx.lineWidth=p.dash?2:3; ctx.lineJoin='round'; ctx.stroke(); ctx.setLineDash([]);
+    if(!p.noDot){ dot(ctx,x+p.pts[0][0]*s,y+p.pts[0][1]*s,Math.max(5,s*.17),p.dash?'#e8a39a':'#c0392b'); } }
+  if(b.draw){ const d=b.draw; ctx.strokeStyle='#c0392b'; ctx.lineWidth=3; ctx.beginPath(); d.pts.forEach(([a,c],i)=>i?ctx.lineTo(x+a*s,y+c*s):ctx.moveTo(x+a*s,y+c*s)); if(d.closed){ctx.closePath();ctx.fillStyle='rgba(192,57,43,.16)';ctx.fill();} ctx.stroke(); d.pts.forEach(([a,c],i)=>dot(ctx,x+a*s,y+c*s,i?5:7,'#c0392b')); }
+  for(const p of b.points||[]){ dot(ctx,x+p.x*s,y+p.y*s,Math.max(7,s*.2),p.color||'#c0392b'); if(p.label){ ctx.fillStyle='#222'; ctx.font=`bold ${Math.max(14,s*.45)}px sans-serif`; ctx.textAlign='left'; ctx.textBaseline='bottom'; ctx.fillText(p.label,x+p.x*s+7,y+p.y*s-4); } }
+}
+function dot(ctx,x,y,r,c){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=c; ctx.fill(); }
+function redraw(){
+  const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1); if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);}
+  g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,W,H); if(!boards.length) return;
+  const M=14, T=22, G=18, n=boards.length;
+  const cs=boards.map(b=>b.cols), rs=boards.map(b=>b.rows), sum=a=>a.reduce((p,q)=>p+q,0);
+  const sRow=Math.min((W-2*M-G*(n-1))/sum(cs), (H-2*M-T)/Math.max(...rs));
+  const sCol=Math.min((W-2*M)/Math.max(...cs), (H-2*M-(T+G)*n+G)/sum(rs));
+  const horiz=sRow>=sCol, s=Math.max(4,Math.min(64,horiz?sRow:sCol));
+  if(horiz){ let x=(W-sum(cs)*s-G*(n-1))/2; boards.forEach(b=>{ b.s=s; b.x=x; b.y=(H-T-b.rows*s)/2+T; x+=b.cols*s+G; }); }
+  else { let y=(H-sum(rs)*s-(T+G)*n+G)/2; boards.forEach(b=>{ b.s=s; y+=T; b.y=y; b.x=(W-b.cols*s)/2; y+=b.rows*s+G; }); }
+  boards.forEach(b=>paint(g,b));
+}
+new ResizeObserver(redraw).observe($('stage'));
+cv.addEventListener('pointerdown',e=>{ if(!onTap) return; const r=cv.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
+  for(const b of boards){ const gx=(px-b.x)/b.s, gy=(py-b.y)/b.s; if(gx>-.5&&gy>-.5&&gx<b.cols+.5&&gy<b.rows+.5){ onTap(b,gx,gy); return; } } });
+let animId=0, busy=false;
+function animate(ms,fn,done){ const id=++animId, t0=performance.now(); busy=true;
+  const step=()=>{ if(id!==animId) return; let u=Math.min(1,(performance.now()-t0)/ms); const e=u<1?u*u*(3-2*u):1; fn(e); redraw(); if(u<1) setTimeout(step,16); else { busy=false; done&&done(); } }; step(); }
+function stopAnim(){ animId++; busy=false; }
+function flash(t,ms=1500){ const m=$('msg'); m.innerHTML=t; m.style.display='block'; clearTimeout(flash.h); flash.h=setTimeout(()=>m.style.display='none',ms); }
+function tool(label,fn,cls=''){ const b=el(`<button class="tb ${cls}">${label}</button>`); b.onclick=fn; $('tools').appendChild(b); return b; }
+function result(box,ok,okText,noText){ box.innerHTML=ok?`<span class="ok">${okText||'정답!'}</span>`:`<span class="no">${noText||'다시 생각해 봐요'}</span>`; if(ok) flash('정답이에요!'); }
+const opTools=(kind,run)=>{ const A={push:[['←','L'],['↑','U'],['↓','D'],['→','R']].map(([a,d])=>[a+' 밀기',push(d,1)]),
+   flip:['L','R','U','D'].map(d=>[DIR[d]+' 뒤집기',flip(d)]),
+   turn:[['↻ 90°',turn(90)],['↻ 180°',turn(180)],['↻ 270°',turn(270)],['↻ 360°',turn(360)],['↺ 90°',turn(90,false)],['↺ 180°',turn(180,false)],['↺ 270°',turn(270,false)],['↺ 360°',turn(360,false)]]};
+  kind.split(',').forEach(k=>A[k].forEach(([l,o])=>tool(l,()=>run(o)))); };
+
+// ===== 화면 종류 =====
+const SHOW={};
+// 1) 마음대로 움직여 보기
+SHOW.free=(p,X)=>{
+  let name=p.shape||'tri', pts, hist=[];
+  const isPush=p.kind==='push', size=isPush?[14,10]:[8,8];
+  const start=()=>isPush?S[name].map(([x,y])=>[x+3,y+1]):S[name].map(v=>v.slice());
+  X.innerHTML=`<div class="ans"><span>도형</span><select>${Object.keys(S).map((k,i)=>`<option value="${k}">도형 ${i+1}</option>`).join('')}</select></div><div class="hist"></div><div class="tip">${p.tip}</div>`;
+  const sel=X.querySelector('select'), H=X.querySelector('.hist'); sel.value=name;
+  const reset=()=>{ stopAnim(); pts=start(); hist=[]; H.textContent='아래 버튼을 눌러 움직여 보세요. 빨간 점을 잘 보세요.';
+    boards=[{cols:size[0],rows:size[1],title:'처음 도형',polys:[{pts:start()}]},{cols:size[0],rows:size[1],title:'움직인 도형',polys:[{pts}]}];
+    if(isPush) boards=[{cols:size[0],rows:size[1],title:'점선 = 처음 도형 (모눈 한 칸 = 1 cm)',polys:[{pts:start(),dash:true},{pts}]}];
+    redraw(); };
+  sel.onchange=()=>{ name=sel.value; reset(); };
+  opTools(p.kind==='all'?'flip,turn':p.kind,o=>{ if(busy) return;
+    if(o.t==='push'&&!moveShape(pts,o,[4,4]).every(([x,y])=>x>=0&&y>=0&&x<=size[0]&&y<=size[1])){ flash('모눈 끝이에요'); return; }
+    const from=pts, b=boards[boards.length-1], poly=b.polys[b.polys.length-1];
+    animate(o.t==='push'?250:700,u=>{ poly.pts=moveShape(from,o,[4,4],u); },()=>{ pts=poly.pts=moveShape(from,o,[4,4],1);
+      if(o.t==='push'&&hist.length&&hist.at(-1).t==='push'&&hist.at(-1).d===o.d) hist.at(-1).n++; else hist.push({...o});
+      const home=same(pts,start());
+      H.innerHTML=hist.slice(-8).map(opName).join(' → ')+(home?'<br><span class="ok">처음 도형과 똑같아졌어요!</span>':''); redraw(); }); });
+  tool('처음으로',reset,'go'); reset();
+};
+// 2) 모눈에 직접 그리기
+SHOW.draw=(p,X)=>{
+  const isPush=p.ops[0].t==='push', size=isPush?[14,10]:[8,8];
+  const src=isPush?S[p.shape].map(([x,y])=>[x+p.at[0],y+p.at[1]]):S[p.shape];
+  const ans=applyAll(src,p.ops);
+  const d={pts:[],closed:false};
+  const ab={cols:size[0],rows:size[1],title:'여기에 그려요',draw:d,polys:[]};
+  if(isPush){ ab.title='처음 도형 (모눈 한 칸 = 1 cm) · 여기에 그려요'; ab.polys=[{pts:src}]; boards=[ab]; }
+  else boards=[{cols:8,rows:8,title:'처음 도형',polys:[{pts:src}]},ab];
+  X.innerHTML=`<div class="ans res"></div><div class="tip">꼭짓점이 올 자리를 순서대로 콕콕 누르고, 마지막에 첫 번째 점을 한 번 더 누르면 도형이 닫혀요.<br>${p.tip||''}</div>`;
+  const R=X.querySelector('.res');
+  onTap=(b,gx,gy)=>{ if(b!==ab||busy) return; const x=Math.round(gx),y=Math.round(gy); if(x<0||y<0||x>ab.cols||y>ab.rows||Math.hypot(gx-x,gy-y)>.48) return;
+    if(d.closed) return; if(d.pts.length>2&&d.pts[0][0]===x&&d.pts[0][1]===y){ d.closed=true; R.innerHTML='"채점하기"를 눌러요.'; }
+    else if(!d.pts.some(q=>q[0]===x&&q[1]===y)) d.pts.push([x,y]); redraw(); };
+  tool('↶ 점 하나 지우기',()=>{ if(d.closed) d.closed=false; else d.pts.pop(); R.textContent=''; redraw(); });
+  tool('모두 지우기',()=>{ stopAnim(); d.pts.length=0; d.closed=false; R.textContent=''; if(isPush) ab.polys=[{pts:src}]; else ab.polys=[]; redraw(); });
+  tool('채점하기',()=>{ if(!d.closed&&d.pts.length>2) d.closed=true; redraw(); if(d.pts.length<3){ R.innerHTML='<span class="no">먼저 도형을 그려요</span>'; return; }
+    const ok=same(d.pts,ans); result(R,ok,'정답! 똑같이 그렸어요.',isPush?'아직 달라요. 꼭짓점 하나를 골라 칸 수를 다시 세어 봐요.':'아직 달라요. 빨간 점이 어디로 가는지 먼저 생각해 봐요.'); },'go');
+  tool('▶ 움직여서 확인',()=>{ if(busy) return; let from=src, k=0; const poly={pts:src,fill:'rgba(0,59,65,.25)'}; ab.polys=isPush?[{pts:src,dash:true},poly]:[poly];
+    const next=()=>{ const o=p.ops[k]; animate(isPush?1400:900,u=>{ poly.pts=moveShape(from,o,[4,4],u); },()=>{ from=moveShape(from,o,[4,4],1); if(++k<p.ops.length) setTimeout(next,300); }); }; next(); });
+};
+function thumb(pts,dotOn=true){ const c=document.createElement('canvas'), s=15, d=2; c.width=(8*s+4)*d; c.height=(8*s+4)*d; c.style.width=(8*s+4)+'px'; const x=c.getContext('2d'); x.scale(d,d); paint(x,{x:2,y:2,s,cols:8,rows:8,polys:[{pts,noDot:!dotOn}]}); return c; }
+// 3) 알맞은 모양 고르기
+SHOW.choose=(p,X)=>{
+  const src=S[p.shape], ans=applyAll(src,p.ops);
+  const cand=[src,...[flip('R'),flip('U'),turn(90),turn(180),turn(270)].map(o=>applyAll(src,[o])),...[turn(90),turn(270)].map(o=>applyAll(src,[flip('R'),o]))];
+  const wrong=shuffle(cand.filter(c=>!same(c,ans))).filter((c,i,a)=>a.findIndex(q=>same(q,c))===i).slice(0,3);
+  const opts=shuffle([ans,...wrong]);
+  const view={cols:8,rows:8,title:'처음 도형',polys:[{pts:src}]}; boards=[view];
+  X.innerHTML=`<div class="choices"></div><div class="ans res"></div>${p.tip?`<div class="tip">${p.tip}</div>`:''}`;
+  opts.forEach((o,i)=>{ const ch=el(`<div class="choice">${'①②③④'[i]}</div>`); ch.appendChild(thumb(o)); ch.onclick=()=>{ X.querySelectorAll('.choice').forEach(q=>q.classList.remove('sel')); ch.classList.add('sel'); result(X.querySelector('.res'),same(o,ans),'정답!','다시 생각해 봐요. 아래 "움직여서 확인"을 눌러도 돼요.'); }; X.querySelector('.choices').appendChild(ch); });
+  tool('▶ 움직여서 확인',()=>{ if(busy) return; let from=src,k=0; view.title='움직이는 중'; const next=()=>{ const o=p.ops[k]; animate(900,u=>{ view.polys=[{pts:moveShape(from,o,[4,4],u)}]; },()=>{ from=moveShape(from,o,[4,4],1); if(++k<p.ops.length) setTimeout(next,300); else { view.title='움직인 도형'; redraw(); } }); }; next(); },'go');
+  tool('처음 도형 보기',()=>{ stopAnim(); view.title='처음 도형'; view.polys=[{pts:src}]; redraw(); });
+};
+// 4) 어떻게 움직였을까
+SHOW.how=(p,X)=>{
+  const src=S[p.shape], ans=applyAll(src,[p.op]);
+  const all=[flip('R'),flip('U'),turn(90),turn(180),turn(90,false),turn(360)];
+  const wrong=shuffle(all.filter(o=>!same(applyAll(src,[o]),ans))).slice(0,3);
+  const opts=shuffle([p.op,...wrong]);
+  const A={cols:8,rows:8,title:'처음 도형',polys:[{pts:src}]}, B={cols:8,rows:8,title:'움직인 도형',polys:[{pts:ans}]}; boards=[A,B];
+  X.innerHTML=`<div></div><div class="ans res"></div>`; const list=X.firstElementChild;
+  opts.forEach(o=>{ const b=el(`<button class="opt">${opName(o)}</button>`); b.onclick=()=>{ if(busy) return; list.querySelectorAll('.opt').forEach(q=>q.classList.remove('sel')); b.classList.add('sel'); X.querySelector('.res').textContent='직접 움직여 볼게요...';
+      const poly={pts:src,fill:'rgba(0,59,65,.25)'}; B.polys=[{pts:ans,dash:true},poly];
+      animate(900,u=>{ poly.pts=moveShape(src,o,[4,4],u); },()=>result(X.querySelector('.res'),same(moveShape(src,o,[4,4],1),ans),'정답! 점선과 딱 겹쳐요.','점선과 겹치지 않아요. 다시 골라 봐요.')); }; list.appendChild(b); });
+};
+// 5) 조각을 움직여 목표 모양 만들기
+SHOW.match=(p,X)=>{
+  const src=S[p.shape], goal=applyAll(src,p.ops); let pts=src, n=0;
+  const A={cols:8,rows:8,title:'내 조각',polys:[{pts}]}; boards=[A,{cols:8,rows:8,title:'이 모양을 만들어요',polys:[{pts:goal,fill:'rgba(0,59,65,.3)'}]}];
+  X.innerHTML=`<div class="ans res">움직인 횟수: 0번</div><div class="tip">먼저 머릿속으로 어떻게 움직일지 정하고 눌러요. ${p.best}번 만에 만들 수 있어요.</div>`; const R=X.querySelector('.res');
+  opTools(p.kind,o=>{ if(busy) return; const from=pts; animate(700,u=>{ A.polys=[{pts:moveShape(from,o,[4,4],u)}]; },()=>{ pts=moveShape(from,o,[4,4],1); n++; const ok=same(pts,goal); R.innerHTML=ok?`<span class="ok">${n}번 만에 성공!</span>`:`움직인 횟수: ${n}번`; if(ok) flash('똑같이 만들었어요!'); }); });
+  tool('처음으로',()=>{ stopAnim(); pts=src; n=0; A.polys=[{pts}]; R.textContent='움직인 횟수: 0번'; redraw(); },'go');
+};
+// 6) 점의 이동
+const describe=(a,b)=>{ const dx=b[0]-a[0],dy=b[1]-a[1], r=[]; if(dx) r.push(`${dx>0?'오른쪽':'왼쪽'}으로 ${Math.abs(dx)}칸`); if(dy) r.push(`${dy>0?'아래쪽':'위쪽'}으로 ${Math.abs(dy)}칸`); return r.join(', '); };
+SHOW.ptFree=(p,X)=>{
+  let a=[5,5], trail=[[5,5]];
+  const b={cols:10,rows:10,title:'점 ㄱ을 움직여 봐요 (모눈 한 칸 = 1 cm)'}; boards=[b];
+  X.innerHTML=`<div class="q">지금까지: <span class="h">그대로</span></div><div class="tip">아래 화살표를 누르면 점이 한 칸씩 가요. 처음 자리에서 어느 쪽으로 몇 칸인지 말해 보고 위 글과 맞춰 보세요.<br>가는 길은 여러 가지여도 도착한 곳은 같을 수 있어요.</div>`;
+  const draw=()=>{ const cur=trail.at(-1); b.points=[{x:a[0],y:a[1],color:'#999',label:'처음'},{x:cur[0],y:cur[1],label:'ㄱ'}];
+    b.cells=ctx=>{ ctx.strokeStyle='#CD9B6A'; ctx.lineWidth=4; ctx.beginPath(); trail.forEach(([x,y],i)=>i?ctx.lineTo(b.x+x*b.s,b.y+y*b.s):ctx.moveTo(b.x+x*b.s,b.y+y*b.s)); ctx.stroke(); };
+    X.querySelector('.h').textContent=describe(a,cur)||'처음 자리'; redraw(); };
+  [['← 왼쪽','L'],['↑ 위','U'],['↓ 아래','D'],['→ 오른쪽','R']].forEach(([l,d])=>tool(l,()=>{ const [x,y]=trail.at(-1), nx=x+VEC[d][0], ny=y+VEC[d][1]; if(nx<0||ny<0||nx>10||ny>10) return flash('모눈 끝이에요'); trail.push([nx,ny]); draw(); }));
+  tool('처음으로',()=>{ trail=[a.slice()]; draw(); },'go'); draw();
+};
+SHOW.ptGo=(p,X)=>{ // 설명대로 점 찍기
+  const a=p.a, to=a.slice(); p.moves.forEach(([d,n])=>{ to[0]+=VEC[d][0]*n; to[1]+=VEC[d][1]*n; });
+  const b={cols:10,rows:10,title:'도착할 곳을 눌러요 (1칸 = 1 cm)',points:[{x:a[0],y:a[1],label:'ㄱ'}]}; boards=[b];
+  X.innerHTML=`<div class="ans res"></div>`; const R=X.querySelector('.res');
+  onTap=(bb,gx,gy)=>{ const x=Math.round(gx),y=Math.round(gy); if(x<0||y<0||x>10||y>10) return; b.points=[{x:a[0],y:a[1],label:'ㄱ'},{x,y,color:'#003B41',label:'ㄴ'}]; redraw(); result(R,x===to[0]&&y===to[1],'정답! '+p.moves.map(([d,n])=>`${DIR[d]} ${n}칸`).join(', ')+' 갔어요.','다시! 점 ㄱ에서부터 한 칸씩 세어 봐요.'); };
+};
+SHOW.ptSay=(p,X)=>{ // 어떻게 이동했는지 쓰기
+  const {a,c}=p, dx=c[0]-a[0], dy=c[1]-a[1];
+  const b={cols:10,rows:10,title:'모눈 한 칸 = 1 cm',points:[{x:a[0],y:a[1],label:'ㄱ'},{x:c[0],y:c[1],color:'#003B41',label:'ㄴ'}]}; boards=[b];
+  X.innerHTML=`<div class="ans"><select class="h"><option>왼쪽</option><option>오른쪽</option></select>으로 <input class="hn" inputmode="numeric"> cm</div><div class="ans"><select class="v"><option>위쪽</option><option>아래쪽</option></select>으로 <input class="vn" inputmode="numeric"> cm</div><div class="ans"><button class="btn2">확인</button><span class="res"></span></div>`;
+  X.querySelector('button').onclick=()=>{ const ok=X.querySelector('.h').value===(dx>0?'오른쪽':'왼쪽')&&+X.querySelector('.hn').value===Math.abs(dx)&&X.querySelector('.v').value===(dy>0?'아래쪽':'위쪽')&&+X.querySelector('.vn').value===Math.abs(dy); result(X.querySelector('.res'),ok,'정답!','방향과 칸 수를 따로따로 다시 세어 봐요.'); };
+};
+// 7) 물건의 이동: 명령을 만들어 물고기 잡기
+SHOW.fish=(p,X)=>{
+  const st=p.start; let pos=st.slice(), cmds=[], got=new Set();
+  const b={cols:8,rows:8,title:'배를 움직여 물고기를 모두 잡아요'}; boards=[b];
+  X.innerHTML=`<div class="q">명령</div><div class="hist"></div><div class="ans res"></div><div class="tip">화살표 하나가 1칸이에요. 명령을 다 넣고 "출발"을 눌러요. 바위(검은 칸)는 지나갈 수 없어요.</div>`;
+  const H=X.querySelector('.hist'), R=X.querySelector('.res');
+  const draw=()=>{ b.cells=ctx=>{ const {x,y,s}=b; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font=`${s*.7}px sans-serif`;
+      p.rocks.forEach(([i,j])=>{ ctx.fillStyle='#4a4a4a'; ctx.fillRect(x+i*s+2,y+j*s+2,s-4,s-4); });
+      p.fish.forEach(([i,j],k)=>{ if(!got.has(k)) ctx.fillText('🐟',x+(i+.5)*s,y+(j+.5)*s); }); ctx.fillText('⛵',x+(pos[0]+.5)*s,y+(pos[1]+.5)*s); }; redraw(); };
+  const show=()=>{ const g2=[]; cmds.forEach(d=>{ if(g2.length&&g2.at(-1)[0]===d) g2.at(-1)[1]++; else g2.push([d,1]); }); H.textContent=g2.map(([d,n])=>`${DIR[d]}으로 ${n}칸`).join(' → ')||'아직 없어요'; };
+  const reset=()=>{ stopAnim(); pos=st.slice(); got=new Set(); R.textContent=''; draw(); };
+  [['←','L'],['↑','U'],['↓','D'],['→','R']].forEach(([l,d])=>tool(l,()=>{ if(busy) return; cmds.push(d); show(); }));
+  tool('하나 지우기',()=>{ if(busy) return; cmds.pop(); show(); });
+  tool('모두 지우기',()=>{ cmds=[]; show(); reset(); });
+  tool('▶ 출발',()=>{ if(busy||!cmds.length) return; reset(); let k=0; const step=()=>{ if(k>=cmds.length){ const ok=got.size===p.fish.length; R.innerHTML=ok?`<span class="ok">모두 잡았어요! (${cmds.length}칸)</span>`:`<span class="no">${p.fish.length}마리 중 ${got.size}마리. 명령을 고쳐 봐요.</span>`; if(ok) flash('성공!'); return; }
+      const from=pos.slice(), v=VEC[cmds[k]], to=[from[0]+v[0],from[1]+v[1]];
+      if(to[0]<0||to[1]<0||to[0]>7||to[1]>7||p.rocks.some(([i,j])=>i===to[0]&&j===to[1])){ R.innerHTML=`<span class="no">${k+1}번째 칸에서 막혔어요.</span>`; return; }
+      animate(220,u=>{ pos=[from[0]+v[0]*u,from[1]+v[1]*u]; draw(); },()=>{ pos=to; p.fish.forEach(([i,j],n)=>{ if(i===to[0]&&j===to[1]) got.add(n); }); draw(); k++; step(); }); }; step(); },'go');
+  show(); draw();
+};
+// 8) 규칙적인 무늬
+const RULES={push:{n:'밀기',f:(r,c)=>[]}, flip:{n:'뒤집기',f:(r,c)=>[...(c%2?[flip('R')]:[]),...(r%2?[flip('D')]:[])]}, turn:{n:'돌리기',f:(r,c)=>{ const k=[[0,1],[3,2]][r%2][c%2]; return k?[turn(90*k)]:[]; }}};
+const MOTIF=[[0,0],[2,0],[2,.6],[.8,.6],[.8,1.6],[0,1.6]];
+const tileAt=(rule,r,c)=>applyAll(MOTIF,RULES[rule].f(r,c),[1,1]).map(([x,y])=>[x+c*2,y+r*2]);
+const patBoard=(rule,title,hole)=>{ const polys=[]; for(let r=0;r<4;r++) for(let c=0;c<4;c++){ if(hole&&hole[0]===r&&hole[1]===c) continue; polys.push({pts:tileAt(rule,r,c),noDot:true}); }
+  return {cols:8,rows:8,title,polys,cells:function(ctx){ const b=this; ctx.strokeStyle='#8a7555'; ctx.lineWidth=2; for(let i=2;i<8;i+=2){ ctx.beginPath(); ctx.moveTo(b.x+i*b.s,b.y); ctx.lineTo(b.x+i*b.s,b.y+8*b.s); ctx.moveTo(b.x,b.y+i*b.s); ctx.lineTo(b.x+8*b.s,b.y+i*b.s); ctx.stroke(); }
+    if(hole){ ctx.fillStyle='#fff6e6'; ctx.fillRect(b.x+hole[1]*2*b.s+2,b.y+hole[0]*2*b.s+2,2*b.s-4,2*b.s-4); ctx.fillStyle='#c0392b'; ctx.font=`bold ${b.s}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('?',b.x+(hole[1]*2+1)*b.s,b.y+(hole[0]*2+1)*b.s); } }}; };
+SHOW.patFree=(p,X)=>{
+  X.innerHTML=`<div class="q">지금 규칙: <span class="h"></span></div><div class="tip">같은 조각 하나를 <b>밀기</b>, <b>뒤집기</b>, <b>돌리기</b> 중 한 가지 규칙으로 늘어놓아 무늬를 만들어요. 세 무늬가 어떻게 다른지 비교해 봐요.</div>`;
+  const T={push:'오른쪽·아래쪽으로 밀기만 했어요.',flip:'오른쪽으로 뒤집고, 아래 줄은 아래쪽으로 뒤집었어요.',turn:'2칸씩 4개를 묶어 시계 방향으로 90°씩 돌렸어요.'};
+  const set=k=>{ boards=[patBoard(k,'무늬')]; X.querySelector('.h').textContent=T[k]; redraw(); };
+  Object.keys(RULES).forEach(k=>tool(RULES[k].n+' 무늬',()=>set(k))); set('push');
+};
+SHOW.patQ=(p,X)=>{
+  const view=patBoard(p.rule,'빈칸에 알맞은 조각은?',p.hole); boards=[view];
+  const norm=k=>applyAll(MOTIF,k?[turn(90*k)]:[],[1,1]); const ans=tileAt(p.rule,...p.hole).map(([x,y])=>[x-p.hole[1]*2,y-p.hole[0]*2]);
+  const opts=shuffle(p.rule==='turn'?[0,1,2,3].map(norm):[[],[flip('R')],[flip('D')],[turn(180)]].map(o=>applyAll(MOTIF,o,[1,1])));
+  X.innerHTML=`<div class="choices"></div><div class="ans res"></div>`;
+  opts.forEach((o,i)=>{ const ch=el(`<div class="choice">${'①②③④'[i]}</div>`); const c=document.createElement('canvas'); c.width=c.height=168; c.style.width='84px'; const x=c.getContext('2d'); x.scale(2,2); paint(x,{x:2,y:2,s:40,cols:2,rows:2,polys:[{pts:o,noDot:true}]}); ch.appendChild(c);
+    ch.onclick=()=>{ X.querySelectorAll('.choice').forEach(q=>q.classList.remove('sel')); ch.classList.add('sel'); const ok=same(o,ans); result(X.querySelector('.res'),ok,'정답! '+RULES[p.rule].n+' 규칙이에요.','옆 칸이 어떤 규칙으로 바뀌는지 봐요.'); if(ok){ boards=[patBoard(p.rule,RULES[p.rule].n+' 무늬 완성')]; redraw(); } }; X.querySelector('.choices').appendChild(ch); });
+};
+// 9) 돌려서 암호 찾기
+const HOLES=[[0,0],[1,3],[2,2],[1,2]];
+SHOW.code=(p,X)=>{
+  const rot=([r,c],k)=>{ for(let i=0;i<k;i++)[r,c]=[c,3-r]; return [r,c]; };
+  const holesAt=k=>HOLES.map(h=>rot(h,k)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const letters=Array.from({length:4},()=>Array(4).fill('')); let n=0; for(let k=0;k<4;k++) holesAt(k).forEach(([r,c])=>letters[r][c]=p.text[n++]);
+  let k=0, ang=0;
+  const txt=(ctx,b)=>{ ctx.fillStyle='#222'; ctx.font=`bold ${b.s*.55}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; for(let r=0;r<4;r++)for(let c=0;c<4;c++) ctx.fillText(letters[r][c],b.x+(c+.5)*b.s,b.y+(r+.5)*b.s); };
+  const card=(ctx,b)=>{ const {x,y,s}=b, cx=x+2*s, cy=y+2*s; ctx.save(); ctx.translate(cx,cy); ctx.rotate(ang); ctx.translate(-2*s,-2*s); ctx.beginPath(); ctx.rect(0,0,4*s,4*s); HOLES.forEach(([r,c])=>ctx.rect(c*s+4,r*s+4,s-8,s-8)); ctx.fillStyle='#003B41'; ctx.fill('evenodd'); dot(ctx,s*.2,s*.2,Math.max(5,s*.1),'#c0392b'); ctx.fillStyle='#F5EDE0'; ctx.font=`bold ${s*.3}px sans-serif`; ctx.textAlign='center'; ctx.fillText('▲ 암호판',2*s,3.6*s); ctx.restore(); };
+  const A={cols:4,rows:4,title:'글자판 위에 암호판을 올렸어요',cells(ctx){ txt(ctx,this); card(ctx,this); }}; boards=[A];
+  X.innerHTML=`<div class="q">지금: <span class="h">처음 (돌리지 않음)</span></div><div class="ans"><span>암호</span></div><div class="ans"><input class="in" style="width:100%;text-align:left" placeholder="16글자를 차례로 써요"></div><div class="ans"><button class="btn2">확인</button><span class="res"></span></div><div class="tip">암호판의 구멍으로 보이는 글자를 <b>위에서부터, 왼쪽에서 오른쪽으로</b> 읽어요. 그다음 암호판을 <b>시계 방향으로 90°</b> 돌려 또 읽어요. 모두 네 번!</div>`;
+  X.querySelector('button').onclick=()=>result(X.querySelector('.res'),X.querySelector('.in').value.replace(/\s/g,'')===p.text,'암호를 풀었어요!','빠진 글자나 순서를 다시 봐요.');
+  tool('↻ 시계 방향 90° 돌리기',()=>{ if(busy) return; const from=ang; animate(800,u=>{ ang=from+Math.PI/2*u; },()=>{ k=(k+1)%4; ang=k*Math.PI/2; X.querySelector('.h').textContent=k?`${k*90}°만큼 돌렸음`:'360° = 처음과 같음'; redraw(); }); },'go');
+  tool('처음으로',()=>{ stopAnim(); k=0; ang=0; X.querySelector('.h').textContent='처음 (돌리지 않음)'; redraw(); });
+};
+
+// ===== 문제 목록 (미래엔 2022 개정 수학 4-1, 4단원 차시 순서) =====
+const G=['1. 평면도형을 밀어 봐요 (교과서 76~78쪽)','2. 평면도형을 뒤집어 봐요 (79~81쪽)','3. 평면도형을 돌려 봐요 (82~85쪽)','4. 물건의 이동 (86~87쪽)','5. 점의 이동 (88~89쪽)','6. 규칙적인 무늬 (90~91쪽)','7. 돌려서 암호 찾기 (92~93쪽)'];
+const P=[];
+const add=(g,type,name,q,o={})=>P.push({g:G[g],type,name,q,...o});
+add(0,'free','해 보기: 도형 밀기','도형을 여러 방향으로 밀어 보세요. 모양과 위치 중 무엇이 변하나요?',{kind:'push',tip:'밀면 모양은 그대로이고 <b>위치만</b> 바뀌어요.'});
+add(0,'draw','그리기 ① 오른쪽으로 7칸','삼각형을 <b>오른쪽으로 7칸</b> 밀었을 때의 도형을 그려 보세요.',{shape:'tri',at:[-1,1],ops:[push('R',7)],tip:'꼭짓점 하나하나를 오른쪽으로 7칸씩 옮겨요.'});
+add(0,'draw','그리기 ② 왼쪽으로 6칸','도형을 <b>왼쪽으로 6 cm</b> 밀었을 때의 도형을 그려 보세요.',{shape:'trap',at:[7,1],ops:[push('L',6)]});
+add(0,'draw','그리기 ③ 두 번 밀기','도형을 <b>오른쪽으로 6칸</b> 밀고, <b>아래쪽으로 3칸</b> 밀었을 때의 도형을 그려 보세요.',{shape:'flag',at:[0,-1],ops:[push('R',6),push('D',3)]});
+add(1,'free','해 보기: 도형 뒤집기','도형을 왼쪽·오른쪽·위쪽·아래쪽으로 뒤집어 보세요.',{kind:'flip',tip:'왼쪽·오른쪽으로 뒤집으면 <b>왼쪽과 오른쪽</b>이, 위쪽·아래쪽으로 뒤집으면 <b>위쪽과 아래쪽</b>이 서로 바뀌어요.'});
+add(1,'choose','고르기: 오른쪽으로 뒤집기','도형을 <b>오른쪽으로 뒤집었을</b> 때의 도형을 골라 보세요.',{shape:'flag',ops:[flip('R')]});
+add(1,'draw','그리기 ① 오른쪽으로 뒤집기','삼각형을 <b>오른쪽으로 뒤집었을</b> 때의 도형을 그려 보세요.',{shape:'tri',ops:[flip('R')]});
+add(1,'draw','그리기 ② 아래쪽으로 뒤집기','도형을 <b>아래쪽으로 뒤집었을</b> 때의 도형을 그려 보세요.',{shape:'trap',ops:[flip('D')]});
+add(1,'draw','그리기 ③ 두 번 뒤집기','도형을 <b>왼쪽으로 뒤집고, 위쪽으로 뒤집었을</b> 때의 도형을 그려 보세요.',{shape:'L',ops:[flip('L'),flip('U')]});
+add(1,'how','어떻게 뒤집었을까?','처음 도형을 어떻게 움직였는지 골라 보세요.',{shape:'flag',op:flip('U')});
+add(2,'free','해 보기: 도형 돌리기','도형을 시계 방향(↻)과 시계 반대 방향(↺)으로 90°, 180°, 270°, 360° 돌려 보세요.',{kind:'turn',tip:'↻ 90°와 ↺ 270°를 차례로 눌러 비교해 봐요. <b>360°</b> 돌리면 처음 도형과 같아요.'});
+add(2,'choose','고르기: ↻ 90°','도형을 <b>시계 방향으로 90°</b> 돌렸을 때의 도형을 골라 보세요.',{shape:'L',ops:[turn(90)],tip:'90° 돌리면 위쪽 → 오른쪽, 오른쪽 → 아래쪽으로 가요.'});
+add(2,'draw','그리기 ① ↻ 90°','삼각형을 <b>시계 방향으로 90°</b> 돌렸을 때의 도형을 그려 보세요.',{shape:'tri',ops:[turn(90)],tip:'위쪽에 있던 부분이 오른쪽으로 가요.'});
+add(2,'draw','그리기 ② 180°','도형을 <b>시계 방향으로 180°</b> 돌렸을 때의 도형을 그려 보세요.',{shape:'trap',ops:[turn(180)],tip:'위쪽에 있던 부분이 아래쪽으로 가요.'});
+add(2,'draw','그리기 ③ ↺ 90°','도형을 <b>시계 반대 방향으로 90°</b> 돌렸을 때의 도형을 그려 보세요.',{shape:'flag',ops:[turn(90,false)],tip:'위쪽에 있던 부분이 왼쪽으로 가요.'});
+add(2,'how','어떻게 돌렸을까?','처음 도형을 어떻게 움직였는지 골라 보세요.',{shape:'L',op:turn(90,false)});
+add(2,'match','조각 돌려 맞추기','내 조각을 <b>돌려서</b> 오른쪽(아래) 모양과 똑같이 만들어 보세요.',{shape:'hook',ops:[turn(270)],kind:'turn',best:1});
+add(2,'match','도전: 뒤집고 돌리기','내 조각을 <b>뒤집기와 돌리기</b>로 목표 모양과 똑같이 만들어 보세요.',{shape:'flag',ops:[flip('R'),turn(90)],kind:'flip,turn',best:2});
+add(3,'fish','물고기 잡기 ①','배를 어떻게 움직이면 물고기를 모두 잡을 수 있을까요?',{start:[0,7],fish:[[3,7],[3,3],[6,3]],rocks:[]});
+add(3,'fish','물고기 잡기 ② 바위 피하기','바위를 피해 물고기를 모두 잡아 보세요.',{start:[0,0],fish:[[4,1],[1,5],[6,6]],rocks:[[2,0],[2,1],[2,2],[4,4],[4,5],[4,6],[5,4]]});
+add(4,'ptFree','해 보기: 점 움직이기','점 ㄱ을 움직이고 <b>어느 쪽으로 몇 칸</b> 갔는지 말해 보세요.');
+add(4,'ptGo','점 옮기기 ①','점 ㄱ을 <b>오른쪽으로 4 cm, 위쪽으로 3 cm</b> 이동한 곳을 눌러 보세요.',{a:[2,7],moves:[['R',4],['U',3]]});
+add(4,'ptGo','점 옮기기 ②','점 ㄱ을 <b>왼쪽으로 5 cm, 아래쪽으로 2 cm</b> 이동한 곳을 눌러 보세요.',{a:[8,3],moves:[['L',5],['D',2]]});
+add(4,'ptSay','이동 설명하기 ①','점 ㄱ을 점 ㄴ까지 어떻게 이동했는지 써 보세요.',{a:[2,8],c:[7,4]});
+add(4,'ptSay','이동 설명하기 ②','점 ㄱ을 점 ㄴ까지 어떻게 이동했는지 써 보세요.',{a:[8,2],c:[2,7]});
+add(5,'patFree','해 보기: 무늬 만들기','밀기, 뒤집기, 돌리기로 만든 무늬를 비교해 보세요.');
+add(5,'patQ','무늬 완성 ①','어떤 규칙인지 찾고, 빈칸에 들어갈 조각을 골라 보세요.',{rule:'flip',hole:[2,3]});
+add(5,'patQ','무늬 완성 ②','어떤 규칙인지 찾고, 빈칸에 들어갈 조각을 골라 보세요.',{rule:'turn',hole:[3,2]});
+add(6,'code','암호판 돌리기','암호판을 90°씩 돌리며 구멍에 보이는 글자를 읽어 암호를 풀어 보세요.',{text:'돌리고뒤집고밀면수학이참재미있다'});
+
+// 랜덤 도전
+function randomProblem(){
+  const shape=rnd(Object.keys(S)), t=rnd(['flip','turn','two']), type=rnd(['draw','choose']);
+  const one=()=>Math.random()<.5?flip(rnd(['L','R','U','D'])):turn(rnd([90,180,270]),Math.random()<.5);
+  let ops; do{ ops=t==='flip'?[flip(rnd(['L','R','U','D']))]:t==='turn'?[turn(rnd([90,180,270]),Math.random()<.5)]:[one(),one()]; }while(same(applyAll(S[shape],ops),S[shape]));
+  return {g:'랜덤 도전',type,name:'랜덤 도전',shape,ops,q:`도형을 <b>${ops.map(opName).join('</b>, 그다음 <b>')}</b> 했을 때의 도형을 ${type==='draw'?'그려':'골라'} 보세요.`,random:true};
+}
+
+let cur=0;
+function open(p){
+  stopAnim(); onTap=null; boards=[]; $('tools').innerHTML=''; $('msg').style.display='none';
+  const left=$('left'); left.innerHTML=''; left.scrollTop=0;
+  const card=el(`<div class="card"><span class="tag">${p.g}</span><div class="q">${p.q}</div><div class="extra"></div></div>`); left.appendChild(card);
+  $('title').textContent=p.name;
+  SHOW[p.type](p,card.querySelector('.extra'));
+  const i=P.indexOf(p); if(i>=0) cur=i;
+  const nav=el('<div class="nav"></div>');
+  if(p.random){ const b=el('<button class="btn2">새 문제 ▶</button>'); b.onclick=()=>open(randomProblem()); nav.appendChild(b); }
+  else { const a=el('<button class="btn3">◀ 이전</button>'), b=el('<button class="btn2">다음 ▶</button>'); a.disabled=i<=0; a.style.opacity=i<=0?.4:1; a.onclick=()=>open(P[i-1]); b.onclick=()=>i<P.length-1?open(P[i+1]):showList(); nav.append(a,b); }
+  left.appendChild(nav); redraw();
+}
+function showList(){ const pn=$('listPanel'); pn.innerHTML='<h2>문제 고르기</h2><div class="small">초4-1 4단원 평면도형의 이동</div>'; let g0='';
+  const item=(t,fn)=>{ const b=el(`<button class="item">${t}</button>`); b.onclick=()=>{ $('list').style.display='none'; fn(); }; pn.appendChild(b); };
+  item('🎲 랜덤 도전 (뒤집기·돌리기 새 문제가 계속 나와요)',()=>open(randomProblem()));
+  P.forEach(p=>{ if(p.g!==g0){ g0=p.g; pn.appendChild(el(`<div class="grp">${g0}</div>`)); } item(p.name,()=>open(p)); });
+  item('닫기',()=>{}); $('list').style.display='block'; }
+$('btnList').onclick=showList; $('list').onclick=e=>{ if(e.target.id==='list') $('list').style.display='none'; };
+const qp=new URLSearchParams(location.search).get('p');
+open(qp!=null&&P[+qp]?P[+qp]:P[0]);
+window.__dbg={P,S,applyAll,same,open,randomProblem,flip,turn,push,get boards(){return boards;}};
+</script>
+</body>
+</html>
