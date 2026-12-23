@@ -51,7 +51,7 @@ select{font-size:16px;font-family:inherit;padding:6px;border:2px solid #cbb99c;b
 </head>
 <body>
 <div id="app">
-<header><h1 id="title">올핏 도형의 이동 놀이터</h1><button class="hb" id="btnList">문제 고르기</button></header>
+<header><h1 id="title">올핏 도형의 이동 놀이터</h1><button class="hb" id="btnMine">내 도형 만들기</button><button class="hb" id="btnList">문제 고르기</button></header>
 <div id="main">
   <div id="left"></div>
   <div id="right">
@@ -83,7 +83,8 @@ const opName=o=>o.t==='push'?`${DIR[o.d]}으로 ${o.n}칸 밀기`:o.t==='flip'?`
 // 점 하나를 움직임. u: 0 -> 1 (움직이는 중간 모습)
 function movePt([x,y],o,c,u=1){
   if(o.t==='push') return [x+VEC[o.d][0]*o.n*u, y+VEC[o.d][1]*o.n*u];
-  if(o.t==='flip'){ const k=u===1?-1:Math.cos(Math.PI*u); return (o.d==='L'||o.d==='R')?[c[0]+(x-c[0])*k,y]:[x,c[1]+(y-c[1])*k]; }
+  if(o.t==='flip'){ if(u===1) return (o.d==='L'||o.d==='R')?[2*c[0]-x,y]:[x,2*c[1]-y]; const k=Math.cos(Math.PI*u), h=.28*Math.sin(Math.PI*u)*(o.d==='R'||o.d==='D'?1:-1)/4;
+    return (o.d==='L'||o.d==='R')?[c[0]+(x-c[0])*k, y+(y-c[1])*h*(x-c[0])]:[x+(x-c[0])*h*(y-c[1]), c[1]+(y-c[1])*k]; }
   const a=(o.cw?1:-1)*o.deg*Math.PI/180*u; let co=Math.cos(a), si=Math.sin(a); if(u===1){co=Math.round(co);si=Math.round(si);}
   const dx=x-c[0],dy=y-c[1]; return [c[0]+dx*co-dy*si, c[1]+dx*si+dy*co];
 }
@@ -96,7 +97,7 @@ function same(a,b){ a=clean(a).map(String); b=clean(b).map(String); if(a.length!
 
 // ===== 그리기 =====
 const cv=$('cv'), g=cv.getContext('2d');
-let boards=[], onTap=null;
+let boards=[], onTap=null, onDrag=null;
 const COL={fill:'rgba(205,155,106,.6)',line:'#003B41'};
 function paint(ctx,b){ // b: {x,y,s,cols,rows,title,polys,pts,draw,cells,axis}
   const {x,y,s,cols,rows}=b;
@@ -105,12 +106,43 @@ function paint(ctx,b){ // b: {x,y,s,cols,rows,title,polys,pts,draw,cells,axis}
   ctx.strokeStyle='#8a7555'; ctx.lineWidth=2; ctx.strokeRect(x,y,cols*s,rows*s);
   if(b.title){ ctx.fillStyle='#003B41'; ctx.font='bold 15px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(b.title,x+cols*s/2,y-5); }
   if(b.cells) b.cells(ctx);
+  ghosts(ctx,b);
   for(const p of b.polys||[]){ if(!p.pts.length) continue; ctx.beginPath(); p.pts.forEach(([a,c],i)=>i?ctx.lineTo(x+a*s,y+c*s):ctx.moveTo(x+a*s,y+c*s)); ctx.closePath();
     ctx.setLineDash(p.dash?[6,5]:[]); if(!p.dash){ctx.fillStyle=p.fill||COL.fill;ctx.fill();} ctx.strokeStyle=p.line||COL.line; ctx.lineWidth=p.dash?2:3; ctx.lineJoin='round'; ctx.stroke(); ctx.setLineDash([]);
     if(!p.noDot){ dot(ctx,x+p.pts[0][0]*s,y+p.pts[0][1]*s,Math.max(5,s*.17),p.dash?'#e8a39a':'#c0392b'); } }
+  paths(ctx,b); (b.arrows||[]).forEach(a=>arrow(ctx,b,a));
   if(b.draw){ const d=b.draw; ctx.strokeStyle='#c0392b'; ctx.lineWidth=3; ctx.beginPath(); d.pts.forEach(([a,c],i)=>i?ctx.lineTo(x+a*s,y+c*s):ctx.moveTo(x+a*s,y+c*s)); if(d.closed){ctx.closePath();ctx.fillStyle='rgba(192,57,43,.16)';ctx.fill();} ctx.stroke(); d.pts.forEach(([a,c],i)=>dot(ctx,x+a*s,y+c*s,i?5:7,'#c0392b')); }
   for(const p of b.points||[]){ dot(ctx,x+p.x*s,y+p.y*s,Math.max(7,s*.2),p.color||'#c0392b'); if(p.label){ ctx.fillStyle='#222'; ctx.font=`bold ${Math.max(14,s*.45)}px sans-serif`; ctx.textAlign='left'; ctx.textBaseline='bottom'; ctx.fillText(p.label,x+p.x*s+7,y+p.y*s-4); } }
 }
+// 자취: 처음 자리(점선), 지나간 중간 모양(흐리게), 점이 지나간 길
+function ghosts(ctx,b){ const {x,y,s}=b; (b.trace||[]).forEach((sg,i,all)=>{ const {o,c,u}=sg, age=i===all.length-1?1:.6;
+  const steps=o.t==='push'?Array.from({length:o.n},(_,k)=>k/o.n):o.t==='flip'?[0,.2,.4,.6,.8]:Array.from({length:o.deg/45},(_,k)=>k*45/o.deg);
+  steps.forEach(v=>{ if(v>=u&&v>0) return; sg.polys.forEach(p=>{ const q=moveShape(p,o,c,v); ctx.beginPath(); q.forEach(([a,d],j)=>j?ctx.lineTo(x+a*s,y+d*s):ctx.moveTo(x+a*s,y+d*s)); ctx.closePath();
+    ctx.fillStyle=`rgba(0,59,65,${(.03+.07*v)*age})`; ctx.fill(); ctx.setLineDash(v===0?[6,4]:[]); ctx.strokeStyle=`rgba(0,59,65,${(v===0?.7:.22+.25*v)*age})`; ctx.lineWidth=v===0?2:1.5; ctx.stroke(); ctx.setLineDash([]); }); }); }); }
+function paths(ctx,b){ const {x,y,s,cols,rows}=b; const P2=([a,d])=>[x+a*s,y+d*s];
+  (b.trace||[]).forEach(sg=>{ const {o,c,u}=sg;
+    if(o.t==='flip'){ const [cx,cy]=P2(c); ctx.beginPath(); ctx.setLineDash([10,5,2,5]); ctx.strokeStyle='#8e44ad'; ctx.lineWidth=2.5; if(o.d==='L'||o.d==='R'){ctx.moveTo(cx,y);ctx.lineTo(cx,y+rows*s);} else {ctx.moveTo(x,cy);ctx.lineTo(x+cols*s,cy);} ctx.stroke(); ctx.setLineDash([]); }
+    if(o.t==='turn'){ const [cx,cy]=P2(c); dot(ctx,cx,cy,Math.max(4,s*.14),'#8e44ad'); ctx.fillStyle='#8e44ad'; ctx.font=`bold ${Math.max(10,s*.34)}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText('중심',cx,cy+6); }
+    if(o.t==='push'||u<=0) return;
+    sg.marks.forEach((m,j)=>{ const n=40, pts=Array.from({length:n+1},(_,k)=>P2(movePt(m,o,c,u*k/n))); ctx.beginPath(); pts.forEach(([a,d],k)=>k?ctx.lineTo(a,d):ctx.moveTo(a,d)); ctx.setLineDash([5,4]); ctx.strokeStyle=j===0?'#c0392b':'rgba(142,68,173,.55)'; ctx.lineWidth=j===0?2.5:1.5; ctx.stroke(); ctx.setLineDash([]);
+      const e=pts[n], q=pts[n-2]; if(Math.hypot(e[0]-q[0],e[1]-q[1])>1) head(ctx,q,e,j===0?'#c0392b':'#8e44ad',j===0?11:8); }); }); }
+function head(ctx,from,to,color,r){ const a=Math.atan2(to[1]-from[1],to[0]-from[0]); ctx.beginPath(); ctx.moveTo(to[0],to[1]); ctx.lineTo(to[0]-r*Math.cos(a-.45),to[1]-r*Math.sin(a-.45)); ctx.lineTo(to[0]-r*Math.cos(a+.45),to[1]-r*Math.sin(a+.45)); ctx.closePath(); ctx.fillStyle=color; ctx.fill(); }
+// 밀기 화살표: 칸마다 번호 + "오른쪽으로 7칸"
+function arrow(ctx,b,{from,to}){ const {x,y,s,cols}=b, dx=to[0]-from[0], dy=to[1]-from[1], len=Math.abs(dx)+Math.abs(dy); if(len<.05) return; const ux=Math.sign(dx), uy=Math.sign(dy), n=Math.floor(len+.001);
+  const a=[x+from[0]*s,y+from[1]*s], z=[x+to[0]*s,y+to[1]*s]; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...z); ctx.strokeStyle='#d35400'; ctx.lineWidth=3; ctx.stroke(); head(ctx,a,z,'#d35400',12);
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(let i=1;i<=n;i++){ const px=a[0]+ux*(i-.5)*s, py=a[1]+uy*(i-.5)*s; ctx.beginPath(); ctx.arc(px,py,Math.max(6,s*.27),0,7); ctx.fillStyle='#fff'; ctx.fill(); ctx.lineWidth=1.5; ctx.strokeStyle='#d35400'; ctx.stroke(); ctx.fillStyle='#d35400'; ctx.font=`bold ${Math.max(9,s*.36)}px sans-serif`; ctx.fillText(i,px,py+1); }
+  if(!n) return; const label=`${DIR[ux>0?'R':ux<0?'L':uy>0?'D':'U']}으로 ${n}칸`; ctx.font=`bold ${Math.max(12,s*.45)}px sans-serif`; const w=ctx.measureText(label).width+12, h=Math.max(18,s*.7);
+  let lx=(a[0]+z[0])/2, ly=(a[1]+z[1])/2; if(dx) ly+=(from[1]<1.2?1:-1)*(h/2+s*.35); else lx+=(from[0]>cols-4?-1:1)*(w/2+s*.35); lx=Math.min(x+cols*s-w/2,Math.max(x+w/2,lx));
+  ctx.fillStyle='#d35400'; ctx.fillRect(lx-w/2,ly-h/2,w,h); ctx.fillStyle='#fff'; ctx.fillText(label,lx,ly+1); }
+const arrowsFor=(a,z)=>[{from:a,to:[z[0],a[1]]},{from:[z[0],a[1]],to:z}].filter(q=>Math.abs(q.to[0]-q.from[0])+Math.abs(q.to[1]-q.from[1])>.01);
+const opArrows=(start,ops)=>{ let p=start; return ops.filter(o=>o.t==='push').flatMap(o=>{ const q=movePt(p,o,[4,4]), r=arrowsFor(p,q); p=q; return r; }); };
+// 한 번 움직이면서 자취 남기기. chain: 이어서 움직일 때 앞 자취도 남김
+function traceMove(b,o,polys,{c=[4,4],marks=polys[0],chain=false,frame,done}){ const sg={o,c,polys,marks,u:0};
+  b.trace=(chain||(o.t==='push'&&(b.trace||[]).every(q=>q.o.t==='push')))?[...(b.trace||[]),sg]:[sg];
+  const ms=o.t==='push'?Math.max(350,260*o.n):o.t==='flip'?1600:700+o.deg*4;
+  animate(ms,v=>{ sg.u=v; frame(polys.map(p=>moveShape(p,o,c,v)),v); },()=>done(polys.map(p=>moveShape(p,o,c,1)))); }
+const doneTrace=(start,ops,c=[4,4])=>{ let p=start; return ops.map(o=>{ const sg={o,c,polys:[p],marks:p,u:1}; p=moveShape(p,o,c,1); return sg; }); };
 function dot(ctx,x,y,r,c){ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=c; ctx.fill(); }
 function redraw(){
   const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1); if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);}
@@ -127,6 +159,7 @@ function redraw(){
 new ResizeObserver(redraw).observe($('stage'));
 cv.addEventListener('pointerdown',e=>{ if(!onTap) return; const r=cv.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
   for(const b of boards){ const gx=(px-b.x)/b.s, gy=(py-b.y)/b.s; if(gx>-.5&&gy>-.5&&gx<b.cols+.5&&gy<b.rows+.5){ onTap(b,gx,gy); return; } } });
+cv.addEventListener('pointermove',e=>{ if(!onDrag||!e.buttons) return; const r=cv.getBoundingClientRect(); for(const b of boards){ const gx=(e.clientX-r.left-b.x)/b.s, gy=(e.clientY-r.top-b.y)/b.s; if(gx>=0&&gy>=0&&gx<b.cols&&gy<b.rows){ onDrag(b,gx,gy); return; } } });
 let animId=0, busy=false;
 function animate(ms,fn,done){ const id=++animId, t0=performance.now(); busy=true;
   const step=()=>{ if(id!==animId) return; let u=Math.min(1,(performance.now()-t0)/ms); const e=u<1?u*u*(3-2*u):1; fn(e); redraw(); if(u<1) setTimeout(step,16); else { busy=false; done&&done(); } }; step(); }
@@ -155,11 +188,11 @@ SHOW.free=(p,X)=>{
   sel.onchange=()=>{ name=sel.value; reset(); };
   opTools(p.kind==='all'?'flip,turn':p.kind,o=>{ if(busy) return;
     if(o.t==='push'&&!moveShape(pts,o,[4,4]).every(([x,y])=>x>=0&&y>=0&&x<=size[0]&&y<=size[1])){ flash('모눈 끝이에요'); return; }
-    const from=pts, b=boards[boards.length-1], poly=b.polys[b.polys.length-1];
-    animate(o.t==='push'?250:700,u=>{ poly.pts=moveShape(from,o,[4,4],u); },()=>{ pts=poly.pts=moveShape(from,o,[4,4],1);
+    const from=pts, b=boards[boards.length-1], poly=b.polys[b.polys.length-1], home0=start()[0];
+    traceMove(b,o,[from],{frame:([q])=>{ poly.pts=q; if(o.t==='push') b.arrows=arrowsFor(home0,q[0]); },done:([q])=>{ pts=poly.pts=q; if(o.t==='push') b.arrows=arrowsFor(home0,q[0]);
       if(o.t==='push'&&hist.length&&hist.at(-1).t==='push'&&hist.at(-1).d===o.d) hist.at(-1).n++; else hist.push({...o});
       const home=same(pts,start());
-      H.innerHTML=hist.slice(-8).map(opName).join(' → ')+(home?'<br><span class="ok">처음 도형과 똑같아졌어요!</span>':''); redraw(); }); });
+      H.innerHTML=hist.slice(-8).map(opName).join(' → ')+(home?'<br><span class="ok">처음 도형과 똑같아졌어요!</span>':''); redraw(); }}); });
   tool('처음으로',reset,'go'); reset();
 };
 // 2) 모눈에 직접 그리기
@@ -169,7 +202,9 @@ SHOW.draw=(p,X)=>{
   const ans=applyAll(src,p.ops);
   const d={pts:[],closed:false};
   const ab={cols:size[0],rows:size[1],title:'여기에 그려요',draw:d,polys:[]};
-  if(isPush){ ab.title='처음 도형 (모눈 한 칸 = 1 cm) · 여기에 그려요'; ab.polys=[{pts:src}]; boards=[ab]; }
+  if(isPush){ ab.title='처음 도형 (모눈 한 칸 = 1 cm) · 여기에 그려요'; ab.polys=[{pts:src}]; boards=[ab];
+    // 채점 전에는 정답 자리와 겹치지 않는 아래쪽에 칸 수 자만 보여 줌
+    size[1]=11; ab.rows=11; ab.ruler=p.ops.filter(o=>o.d==='R'||o.d==='L').map(o=>o.d==='R'?{from:[0,10.3],to:[o.n,10.3]}:{from:[8,10.3],to:[8-o.n,10.3]}); p.ops.filter(o=>o.d==='D'||o.d==='U').forEach(o=>{ size[0]=ab.cols=15; ab.ruler.push({from:[14.3,o.d==='D'?1:1+o.n],to:[14.3,o.d==='D'?1+o.n:1]}); }); ab.arrows=ab.ruler; }
   else boards=[{cols:8,rows:8,title:'처음 도형',polys:[{pts:src}]},ab];
   X.innerHTML=`<div class="ans res"></div><div class="tip">꼭짓점이 올 자리를 순서대로 콕콕 누르고, 마지막에 첫 번째 점을 한 번 더 누르면 도형이 닫혀요.<br>${p.tip||''}</div>`;
   const R=X.querySelector('.res');
@@ -177,11 +212,11 @@ SHOW.draw=(p,X)=>{
     if(d.closed) return; if(d.pts.length>2&&d.pts[0][0]===x&&d.pts[0][1]===y){ d.closed=true; R.innerHTML='"채점하기"를 눌러요.'; }
     else if(!d.pts.some(q=>q[0]===x&&q[1]===y)) d.pts.push([x,y]); redraw(); };
   tool('↶ 점 하나 지우기',()=>{ if(d.closed) d.closed=false; else d.pts.pop(); R.textContent=''; redraw(); });
-  tool('모두 지우기',()=>{ stopAnim(); d.pts.length=0; d.closed=false; R.textContent=''; if(isPush) ab.polys=[{pts:src}]; else ab.polys=[]; redraw(); });
+  tool('모두 지우기',()=>{ stopAnim(); ab.trace=[]; ab.arrows=ab.ruler||[]; d.pts.length=0; d.closed=false; R.textContent=''; if(isPush) ab.polys=[{pts:src}]; else ab.polys=[]; redraw(); });
   tool('채점하기',()=>{ if(!d.closed&&d.pts.length>2) d.closed=true; redraw(); if(d.pts.length<3){ R.innerHTML='<span class="no">먼저 도형을 그려요</span>'; return; }
-    const ok=same(d.pts,ans); result(R,ok,'정답! 똑같이 그렸어요.',isPush?'아직 달라요. 꼭짓점 하나를 골라 칸 수를 다시 세어 봐요.':'아직 달라요. 빨간 점이 어디로 가는지 먼저 생각해 봐요.'); },'go');
+    const ok=same(d.pts,ans); ab.trace=[]; ab.arrows=ab.ruler||[]; if(ok){ ab.trace=doneTrace(src,p.ops); if(isPush) ab.arrows=opArrows(src[0],p.ops); } redraw(); result(R,ok,'정답! 똑같이 그렸어요.',isPush?'아직 달라요. 꼭짓점 하나를 골라 칸 수를 다시 세어 봐요.':'아직 달라요. 빨간 점이 어디로 가는지 먼저 생각해 봐요.'); },'go');
   tool('▶ 움직여서 확인',()=>{ if(busy) return; let from=src, k=0; const poly={pts:src,fill:'rgba(0,59,65,.25)'}; ab.polys=isPush?[{pts:src,dash:true},poly]:[poly];
-    const next=()=>{ const o=p.ops[k]; animate(isPush?1400:900,u=>{ poly.pts=moveShape(from,o,[4,4],u); },()=>{ from=moveShape(from,o,[4,4],1); if(++k<p.ops.length) setTimeout(next,300); }); }; next(); });
+    ab.trace=[]; ab.arrows=[]; let past=[]; const next=()=>{ const o=p.ops[k], dot0=from[0]; traceMove(ab,o,[from],{chain:true,frame:([q])=>{ poly.pts=q; if(o.t==='push') ab.arrows=[...past,...arrowsFor(dot0,q[0])]; },done:([q])=>{ from=poly.pts=q; if(o.t==='push') past=ab.arrows=[...past,...arrowsFor(dot0,q[0])]; redraw(); if(++k<p.ops.length) setTimeout(next,400); }}); }; next(); });
 };
 function thumb(pts,dotOn=true){ const c=document.createElement('canvas'), s=15, d=2; c.width=(8*s+4)*d; c.height=(8*s+4)*d; c.style.width=(8*s+4)+'px'; const x=c.getContext('2d'); x.scale(d,d); paint(x,{x:2,y:2,s,cols:8,rows:8,polys:[{pts,noDot:!dotOn}]}); return c; }
 // 3) 알맞은 모양 고르기
@@ -193,8 +228,8 @@ SHOW.choose=(p,X)=>{
   const view={cols:8,rows:8,title:'처음 도형',polys:[{pts:src}]}; boards=[view];
   X.innerHTML=`<div class="choices"></div><div class="ans res"></div>${p.tip?`<div class="tip">${p.tip}</div>`:''}`;
   opts.forEach((o,i)=>{ const ch=el(`<div class="choice">${'①②③④'[i]}</div>`); ch.appendChild(thumb(o)); ch.onclick=()=>{ X.querySelectorAll('.choice').forEach(q=>q.classList.remove('sel')); ch.classList.add('sel'); result(X.querySelector('.res'),same(o,ans),'정답!','다시 생각해 봐요. 아래 "움직여서 확인"을 눌러도 돼요.'); }; X.querySelector('.choices').appendChild(ch); });
-  tool('▶ 움직여서 확인',()=>{ if(busy) return; let from=src,k=0; view.title='움직이는 중'; const next=()=>{ const o=p.ops[k]; animate(900,u=>{ view.polys=[{pts:moveShape(from,o,[4,4],u)}]; },()=>{ from=moveShape(from,o,[4,4],1); if(++k<p.ops.length) setTimeout(next,300); else { view.title='움직인 도형'; redraw(); } }); }; next(); },'go');
-  tool('처음 도형 보기',()=>{ stopAnim(); view.title='처음 도형'; view.polys=[{pts:src}]; redraw(); });
+  tool('▶ 움직여서 확인',()=>{ if(busy) return; let from=src,k=0; view.title='움직이는 중'; view.trace=[]; const next=()=>{ const o=p.ops[k]; traceMove(view,o,[from],{chain:true,frame:([q])=>{ view.polys=[{pts:q}]; },done:([q])=>{ from=q; view.polys=[{pts:q}]; if(++k<p.ops.length) setTimeout(next,400); else view.title='움직인 도형'; redraw(); }}); }; next(); },'go');
+  tool('처음 도형 보기',()=>{ stopAnim(); view.trace=[]; view.title='처음 도형'; view.polys=[{pts:src}]; redraw(); });
 };
 // 4) 어떻게 움직였을까
 SHOW.how=(p,X)=>{
@@ -206,15 +241,15 @@ SHOW.how=(p,X)=>{
   X.innerHTML=`<div></div><div class="ans res"></div>`; const list=X.firstElementChild;
   opts.forEach(o=>{ const b=el(`<button class="opt">${opName(o)}</button>`); b.onclick=()=>{ if(busy) return; list.querySelectorAll('.opt').forEach(q=>q.classList.remove('sel')); b.classList.add('sel'); X.querySelector('.res').textContent='직접 움직여 볼게요...';
       const poly={pts:src,fill:'rgba(0,59,65,.25)'}; B.polys=[{pts:ans,dash:true},poly];
-      animate(900,u=>{ poly.pts=moveShape(src,o,[4,4],u); },()=>result(X.querySelector('.res'),same(moveShape(src,o,[4,4],1),ans),'정답! 점선과 딱 겹쳐요.','점선과 겹치지 않아요. 다시 골라 봐요.')); }; list.appendChild(b); });
+      traceMove(B,o,[src],{frame:([q])=>{ poly.pts=q; },done:([q])=>{ poly.pts=q; redraw(); result(X.querySelector('.res'),same(q,ans),'정답! 점선과 딱 겹쳐요.','점선과 겹치지 않아요. 다시 골라 봐요.'); }}); }; list.appendChild(b); });
 };
 // 5) 조각을 움직여 목표 모양 만들기
 SHOW.match=(p,X)=>{
   const src=S[p.shape], goal=applyAll(src,p.ops); let pts=src, n=0;
   const A={cols:8,rows:8,title:'내 조각',polys:[{pts}]}; boards=[A,{cols:8,rows:8,title:'이 모양을 만들어요',polys:[{pts:goal,fill:'rgba(0,59,65,.3)'}]}];
   X.innerHTML=`<div class="ans res">움직인 횟수: 0번</div><div class="tip">먼저 머릿속으로 어떻게 움직일지 정하고 눌러요. ${p.best}번 만에 만들 수 있어요.</div>`; const R=X.querySelector('.res');
-  opTools(p.kind,o=>{ if(busy) return; const from=pts; animate(700,u=>{ A.polys=[{pts:moveShape(from,o,[4,4],u)}]; },()=>{ pts=moveShape(from,o,[4,4],1); n++; const ok=same(pts,goal); R.innerHTML=ok?`<span class="ok">${n}번 만에 성공!</span>`:`움직인 횟수: ${n}번`; if(ok) flash('똑같이 만들었어요!'); }); });
-  tool('처음으로',()=>{ stopAnim(); pts=src; n=0; A.polys=[{pts}]; R.textContent='움직인 횟수: 0번'; redraw(); },'go');
+  opTools(p.kind,o=>{ if(busy) return; traceMove(A,o,[pts],{frame:([q])=>{ A.polys=[{pts:q}]; },done:([q])=>{ pts=q; A.polys=[{pts:q}]; redraw(); n++; const ok=same(pts,goal); R.innerHTML=ok?`<span class="ok">${n}번 만에 성공!</span>`:`움직인 횟수: ${n}번`; if(ok) flash('똑같이 만들었어요!'); }}); });
+  tool('처음으로',()=>{ stopAnim(); A.trace=[]; pts=src; n=0; A.polys=[{pts}]; R.textContent='움직인 횟수: 0번'; redraw(); },'go');
 };
 // 6) 점의 이동
 const describe=(a,b)=>{ const dx=b[0]-a[0],dy=b[1]-a[1], r=[]; if(dx) r.push(`${dx>0?'오른쪽':'왼쪽'}으로 ${Math.abs(dx)}칸`); if(dy) r.push(`${dy>0?'아래쪽':'위쪽'}으로 ${Math.abs(dy)}칸`); return r.join(', '); };
@@ -232,32 +267,32 @@ SHOW.ptGo=(p,X)=>{ // 설명대로 점 찍기
   const a=p.a, to=a.slice(); p.moves.forEach(([d,n])=>{ to[0]+=VEC[d][0]*n; to[1]+=VEC[d][1]*n; });
   const b={cols:10,rows:10,title:'도착할 곳을 눌러요 (1칸 = 1 cm)',points:[{x:a[0],y:a[1],label:'ㄱ'}]}; boards=[b];
   X.innerHTML=`<div class="ans res"></div>`; const R=X.querySelector('.res');
-  onTap=(bb,gx,gy)=>{ const x=Math.round(gx),y=Math.round(gy); if(x<0||y<0||x>10||y>10) return; b.points=[{x:a[0],y:a[1],label:'ㄱ'},{x,y,color:'#003B41',label:'ㄴ'}]; redraw(); result(R,x===to[0]&&y===to[1],'정답! '+p.moves.map(([d,n])=>`${DIR[d]} ${n}칸`).join(', ')+' 갔어요.','다시! 점 ㄱ에서부터 한 칸씩 세어 봐요.'); };
+  onTap=(bb,gx,gy)=>{ const x=Math.round(gx),y=Math.round(gy); if(x<0||y<0||x>10||y>10) return; b.points=[{x:a[0],y:a[1],label:'ㄱ'},{x,y,color:'#003B41',label:'ㄴ'}]; b.arrows=(x===to[0]&&y===to[1])?opArrows(a,p.moves.map(([d,n])=>push(d,n))):[]; redraw(); result(R,x===to[0]&&y===to[1],'정답! '+p.moves.map(([d,n])=>`${DIR[d]} ${n}칸`).join(', ')+' 갔어요.','다시! 점 ㄱ에서부터 한 칸씩 세어 봐요.'); };
 };
 SHOW.ptSay=(p,X)=>{ // 어떻게 이동했는지 쓰기
   const {a,c}=p, dx=c[0]-a[0], dy=c[1]-a[1];
   const b={cols:10,rows:10,title:'모눈 한 칸 = 1 cm',points:[{x:a[0],y:a[1],label:'ㄱ'},{x:c[0],y:c[1],color:'#003B41',label:'ㄴ'}]}; boards=[b];
   X.innerHTML=`<div class="ans"><select class="h"><option>왼쪽</option><option>오른쪽</option></select>으로 <input class="hn" inputmode="numeric"> cm</div><div class="ans"><select class="v"><option>위쪽</option><option>아래쪽</option></select>으로 <input class="vn" inputmode="numeric"> cm</div><div class="ans"><button class="btn2">확인</button><span class="res"></span></div>`;
-  X.querySelector('button').onclick=()=>{ const ok=X.querySelector('.h').value===(dx>0?'오른쪽':'왼쪽')&&+X.querySelector('.hn').value===Math.abs(dx)&&X.querySelector('.v').value===(dy>0?'아래쪽':'위쪽')&&+X.querySelector('.vn').value===Math.abs(dy); result(X.querySelector('.res'),ok,'정답!','방향과 칸 수를 따로따로 다시 세어 봐요.'); };
+  X.querySelector('button').onclick=()=>{ const ok=X.querySelector('.h').value===(dx>0?'오른쪽':'왼쪽')&&+X.querySelector('.hn').value===Math.abs(dx)&&X.querySelector('.v').value===(dy>0?'아래쪽':'위쪽')&&+X.querySelector('.vn').value===Math.abs(dy); b.arrows=ok?arrowsFor(a,c):[]; redraw(); result(X.querySelector('.res'),ok,'정답!','방향과 칸 수를 따로따로 다시 세어 봐요.'); };
 };
 // 7) 물건의 이동: 명령을 만들어 물고기 잡기
 SHOW.fish=(p,X)=>{
-  const st=p.start; let pos=st.slice(), cmds=[], got=new Set();
+  const st=p.start; let pos=st.slice(), cmds=[], got=new Set(); let way=[st.slice()];
   const b={cols:8,rows:8,title:'배를 움직여 물고기를 모두 잡아요'}; boards=[b];
   X.innerHTML=`<div class="q">명령</div><div class="hist"></div><div class="ans res"></div><div class="tip">화살표 하나가 1칸이에요. 명령을 다 넣고 "출발"을 눌러요. 바위(검은 칸)는 지나갈 수 없어요.</div>`;
   const H=X.querySelector('.hist'), R=X.querySelector('.res');
   const draw=()=>{ b.cells=ctx=>{ const {x,y,s}=b; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font=`${s*.7}px sans-serif`;
       p.rocks.forEach(([i,j])=>{ ctx.fillStyle='#4a4a4a'; ctx.fillRect(x+i*s+2,y+j*s+2,s-4,s-4); });
-      p.fish.forEach(([i,j],k)=>{ if(!got.has(k)) ctx.fillText('🐟',x+(i+.5)*s,y+(j+.5)*s); }); ctx.fillText('⛵',x+(pos[0]+.5)*s,y+(pos[1]+.5)*s); }; redraw(); };
+      p.fish.forEach(([i,j],k)=>{ if(!got.has(k)) ctx.fillText('🐟',x+(i+.5)*s,y+(j+.5)*s); }); ctx.beginPath(); [...way,pos].forEach(([i,j],k)=>k?ctx.lineTo(x+(i+.5)*s,y+(j+.5)*s):ctx.moveTo(x+(i+.5)*s,y+(j+.5)*s)); ctx.setLineDash([6,5]); ctx.strokeStyle='#d35400'; ctx.lineWidth=3; ctx.stroke(); ctx.setLineDash([]); way.forEach(([i,j])=>dot(ctx,x+(i+.5)*s,y+(j+.5)*s,3,'#d35400')); ctx.fillStyle='#222'; ctx.fillText('⛵',x+(pos[0]+.5)*s,y+(pos[1]+.5)*s); }; redraw(); };
   const show=()=>{ const g2=[]; cmds.forEach(d=>{ if(g2.length&&g2.at(-1)[0]===d) g2.at(-1)[1]++; else g2.push([d,1]); }); H.textContent=g2.map(([d,n])=>`${DIR[d]}으로 ${n}칸`).join(' → ')||'아직 없어요'; };
-  const reset=()=>{ stopAnim(); pos=st.slice(); got=new Set(); R.textContent=''; draw(); };
+  const reset=()=>{ stopAnim(); pos=st.slice(); way=[st.slice()]; got=new Set(); R.textContent=''; draw(); };
   [['←','L'],['↑','U'],['↓','D'],['→','R']].forEach(([l,d])=>tool(l,()=>{ if(busy) return; cmds.push(d); show(); }));
   tool('하나 지우기',()=>{ if(busy) return; cmds.pop(); show(); });
   tool('모두 지우기',()=>{ cmds=[]; show(); reset(); });
   tool('▶ 출발',()=>{ if(busy||!cmds.length) return; reset(); let k=0; const step=()=>{ if(k>=cmds.length){ const ok=got.size===p.fish.length; R.innerHTML=ok?`<span class="ok">모두 잡았어요! (${cmds.length}칸)</span>`:`<span class="no">${p.fish.length}마리 중 ${got.size}마리. 명령을 고쳐 봐요.</span>`; if(ok) flash('성공!'); return; }
       const from=pos.slice(), v=VEC[cmds[k]], to=[from[0]+v[0],from[1]+v[1]];
       if(to[0]<0||to[1]<0||to[0]>7||to[1]>7||p.rocks.some(([i,j])=>i===to[0]&&j===to[1])){ R.innerHTML=`<span class="no">${k+1}번째 칸에서 막혔어요.</span>`; return; }
-      animate(220,u=>{ pos=[from[0]+v[0]*u,from[1]+v[1]*u]; draw(); },()=>{ pos=to; p.fish.forEach(([i,j],n)=>{ if(i===to[0]&&j===to[1]) got.add(n); }); draw(); k++; step(); }); }; step(); },'go');
+      animate(220,u=>{ pos=[from[0]+v[0]*u,from[1]+v[1]*u]; draw(); },()=>{ pos=to; way.push(to); p.fish.forEach(([i,j],n)=>{ if(i===to[0]&&j===to[1]) got.add(n); }); draw(); k++; step(); }); }; step(); },'go');
   show(); draw();
 };
 // 8) 규칙적인 무늬
@@ -289,7 +324,7 @@ SHOW.code=(p,X)=>{
   const letters=Array.from({length:4},()=>Array(4).fill('')); let n=0; for(let k=0;k<4;k++) holesAt(k).forEach(([r,c])=>letters[r][c]=p.text[n++]);
   let k=0, ang=0;
   const txt=(ctx,b)=>{ ctx.fillStyle='#222'; ctx.font=`bold ${b.s*.55}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; for(let r=0;r<4;r++)for(let c=0;c<4;c++) ctx.fillText(letters[r][c],b.x+(c+.5)*b.s,b.y+(r+.5)*b.s); };
-  const card=(ctx,b)=>{ const {x,y,s}=b, cx=x+2*s, cy=y+2*s; ctx.save(); ctx.translate(cx,cy); ctx.rotate(ang); ctx.translate(-2*s,-2*s); ctx.beginPath(); ctx.rect(0,0,4*s,4*s); HOLES.forEach(([r,c])=>ctx.rect(c*s+4,r*s+4,s-8,s-8)); ctx.fillStyle='#003B41'; ctx.fill('evenodd'); dot(ctx,s*.2,s*.2,Math.max(5,s*.1),'#c0392b'); ctx.fillStyle='#F5EDE0'; ctx.font=`bold ${s*.3}px sans-serif`; ctx.textAlign='center'; ctx.fillText('▲ 암호판',2*s,3.6*s); ctx.restore(); };
+  const card=(ctx,b)=>{ const {x,y,s}=b, cx=x+2*s, cy=y+2*s; ctx.save(); ctx.translate(cx,cy); ctx.rotate(ang); ctx.translate(-2*s,-2*s); ctx.beginPath(); ctx.rect(0,0,4*s,4*s); HOLES.forEach(([r,c])=>ctx.rect(c*s+4,r*s+4,s-8,s-8)); ctx.fillStyle='#003B41'; ctx.fill('evenodd'); dot(ctx,s*.2,s*.2,Math.max(5,s*.1),'#c0392b'); ctx.fillStyle='#F5EDE0'; ctx.font=`bold ${s*.3}px sans-serif`; ctx.textAlign='center'; ctx.fillText('▲ 암호판',2*s,3.6*s); ctx.restore(); if(ang>0){ const rr=1.75*s, a0=-Math.PI*3/4, P3=t=>[cx+rr*Math.cos(t),cy+rr*Math.sin(t)]; ctx.beginPath(); ctx.arc(cx,cy,rr,a0,a0+ang); ctx.setLineDash([6,5]); ctx.strokeStyle='#c0392b'; ctx.lineWidth=3; ctx.stroke(); ctx.setLineDash([]); head(ctx,P3(a0+ang-.08),P3(a0+ang),'#c0392b',12); } };
   const A={cols:4,rows:4,title:'글자판 위에 암호판을 올렸어요',cells(ctx){ txt(ctx,this); card(ctx,this); }}; boards=[A];
   X.innerHTML=`<div class="q">지금: <span class="h">처음 (돌리지 않음)</span></div><div class="ans"><span>암호</span></div><div class="ans"><input class="in" style="width:100%;text-align:left" placeholder="16글자를 차례로 써요"></div><div class="ans"><button class="btn2">확인</button><span class="res"></span></div><div class="tip">암호판의 구멍으로 보이는 글자를 <b>위에서부터, 왼쪽에서 오른쪽으로</b> 읽어요. 그다음 암호판을 <b>시계 방향으로 90°</b> 돌려 또 읽어요. 모두 네 번!</div>`;
   X.querySelector('button').onclick=()=>result(X.querySelector('.res'),X.querySelector('.in').value.replace(/\s/g,'')===p.text,'암호를 풀었어요!','빠진 글자나 순서를 다시 봐요.');
@@ -297,8 +332,34 @@ SHOW.code=(p,X)=>{
   tool('처음으로',()=>{ stopAnim(); k=0; ang=0; X.querySelector('.h').textContent='처음 (돌리지 않음)'; redraw(); });
 };
 
-// ===== 문제 목록 (미래엔 2022 개정 수학 4-1, 4단원 차시 순서) =====
-const G=['1. 평면도형을 밀어 봐요 (교과서 76~78쪽)','2. 평면도형을 뒤집어 봐요 (79~81쪽)','3. 평면도형을 돌려 봐요 (82~85쪽)','4. 물건의 이동 (86~87쪽)','5. 점의 이동 (88~89쪽)','6. 규칙적인 무늬 (90~91쪽)','7. 돌려서 암호 찾기 (92~93쪽)'];
+// ===== 내 도형 만들기 (칸을 칠하고 마음대로 움직이기) =====
+SHOW.mine=(p,X)=>{
+  const N=10, C=[5,5], cells=[]; let cur=[], red=null, red0=null, hist=[], anchor=null, painting=true;
+  const A={cols:N,rows:N,title:'칸을 눌러 도형 만들기'}, B={cols:N,rows:N,title:'움직인 도형'}; boards=[A,B];
+  X.innerHTML='<div class="hist"></div><div class="tip">"칸을 눌러 도형 만들기" 모눈을 누르거나 문질러서 도형을 만들어요. 다시 누르면 지워져요.<br>그다음 밀기·뒤집기·돌리기를 눌러 봐요. 주황 화살표는 민 칸 수, 점선은 지나간 자취예요.<br>빨간 점은 처음 칠한 칸이에요.</div>';
+  const H=X.querySelector('.hist');
+  const sq=([i,j])=>[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];
+  const polys=list=>list.map(q=>({pts:q,noDot:true}));
+  const redPt=q=>q?[{x:q[0],y:q[1]}]:[];
+  const sync=()=>{ stopAnim(); hist=[]; cur=cells.map(sq); red=red0=cells.length?[cells[0][0]+.5,cells[0][1]+.5]:null; anchor=red;
+    A.polys=polys(cur); A.points=redPt(red0); B.polys=polys(cur); B.points=redPt(red); B.trace=[]; B.arrows=[];
+    H.textContent=cells.length?cells.length+'칸을 칠했어요. 이제 움직여 봐요.':'먼저 칸을 칠해 주세요.'; redraw(); };
+  const paintCell=(b,gx,gy,first)=>{ if(b!==A) return; const i=Math.floor(gx), j=Math.floor(gy); if(i<0||j<0||i>=N||j>=N) return; const k=cells.findIndex(c=>c[0]===i&&c[1]===j); if(first) painting=k<0; if(painting&&k<0) cells.push([i,j]); else if(!painting&&k>=0) cells.splice(k,1); else return; sync(); };
+  onTap=(b,x,y)=>paintCell(b,x,y,true); onDrag=(b,x,y)=>paintCell(b,x,y,false);
+  const run=o=>{ if(busy) return; if(!cells.length) return flash('먼저 칸을 칠해요');
+    if(o.t==='push'&&!cur.every(q=>moveShape(q,o,C).every(([x,y])=>x>=0&&y>=0&&x<=N&&y<=N))) return flash('모눈 끝이에요');
+    const xs=cur.flat().map(v=>v[0]), ys=cur.flat().map(v=>v[1]), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+    const r0=red, show=(qs,r)=>{ B.polys=polys(qs); B.points=redPt(r); if(o.t==='push') B.arrows=arrowsFor(anchor,r); };
+    if(o.t!=='push') B.arrows=[];
+    traceMove(B,o,cur,{c:C,marks:[red,[x0,y0],[x1,y0],[x1,y1],[x0,y1]],frame:(qs,v)=>show(qs,movePt(r0,o,C,v)),done:qs=>{ cur=qs; red=movePt(r0,o,C,1); show(qs,red); if(o.t!=='push') anchor=red;
+      if(o.t==='push'&&hist.length&&hist.at(-1).t==='push'&&hist.at(-1).d===o.d) hist.at(-1).n++; else hist.push({...o}); H.textContent=hist.slice(-8).map(opName).join(' → '); redraw(); }}); };
+  opTools('push,flip',run); [turn(90),turn(180),turn(90,false)].forEach(o=>tool((o.cw?'↻ ':'↺ ')+o.deg+'°',()=>run(o)));
+  tool('처음 위치로',sync,'go'); tool('모두 지우기',()=>{ cells.length=0; sync(); });
+  sync();
+};
+
+// ===== 문제 목록 (4-1 4단원 차시 순서) =====
+const G=['1. 평면도형을 밀어 봐요','2. 평면도형을 뒤집어 봐요','3. 평면도형을 돌려 봐요','4. 물건의 이동','5. 점의 이동','6. 규칙적인 무늬','7. 돌려서 암호 찾기'];
 const P=[];
 const add=(g,type,name,q,o={})=>P.push({g:G[g],type,name,q,...o});
 add(0,'free','해 보기: 도형 밀기','도형을 여러 방향으로 밀어 보세요. 모양과 위치 중 무엇이 변하나요?',{kind:'push',tip:'밀면 모양은 그대로이고 <b>위치만</b> 바뀌어요.'});
@@ -340,27 +401,30 @@ function randomProblem(){
 }
 
 let cur=0;
+const MINE={g:'자유 연습',type:'mine',name:'내 도형 만들기',q:'모눈을 칠해 내 도형을 만들고 밀기·뒤집기·돌리기를 해 보세요.',mine:true};
 function open(p){
-  stopAnim(); onTap=null; boards=[]; $('tools').innerHTML=''; $('msg').style.display='none';
+  stopAnim(); onTap=null; onDrag=null; boards=[]; $('tools').innerHTML=''; $('msg').style.display='none';
   const left=$('left'); left.innerHTML=''; left.scrollTop=0;
   const card=el(`<div class="card"><span class="tag">${p.g}</span><div class="q">${p.q}</div><div class="extra"></div></div>`); left.appendChild(card);
   $('title').textContent=p.name;
   SHOW[p.type](p,card.querySelector('.extra'));
   const i=P.indexOf(p); if(i>=0) cur=i;
   const nav=el('<div class="nav"></div>');
+  if(p.mine){ redraw(); return; }
   if(p.random){ const b=el('<button class="btn2">새 문제 ▶</button>'); b.onclick=()=>open(randomProblem()); nav.appendChild(b); }
   else { const a=el('<button class="btn3">◀ 이전</button>'), b=el('<button class="btn2">다음 ▶</button>'); a.disabled=i<=0; a.style.opacity=i<=0?.4:1; a.onclick=()=>open(P[i-1]); b.onclick=()=>i<P.length-1?open(P[i+1]):showList(); nav.append(a,b); }
   left.appendChild(nav); redraw();
 }
 function showList(){ const pn=$('listPanel'); pn.innerHTML='<h2>문제 고르기</h2><div class="small">초4-1 4단원 평면도형의 이동</div>'; let g0='';
   const item=(t,fn)=>{ const b=el(`<button class="item">${t}</button>`); b.onclick=()=>{ $('list').style.display='none'; fn(); }; pn.appendChild(b); };
+  item('내 도형 만들기 (모눈을 칠하고 자유롭게 움직이기)',()=>open(MINE));
   item('🎲 랜덤 도전 (뒤집기·돌리기 새 문제가 계속 나와요)',()=>open(randomProblem()));
   P.forEach(p=>{ if(p.g!==g0){ g0=p.g; pn.appendChild(el(`<div class="grp">${g0}</div>`)); } item(p.name,()=>open(p)); });
   item('닫기',()=>{}); $('list').style.display='block'; }
-$('btnList').onclick=showList; $('list').onclick=e=>{ if(e.target.id==='list') $('list').style.display='none'; };
+$('btnList').onclick=showList; $('btnMine').onclick=()=>open(MINE); $('list').onclick=e=>{ if(e.target.id==='list') $('list').style.display='none'; };
 const qp=new URLSearchParams(location.search).get('p');
-open(qp!=null&&P[+qp]?P[+qp]:P[0]);
-window.__dbg={P,S,applyAll,same,open,randomProblem,flip,turn,push,get boards(){return boards;}};
+open(qp==='my'?MINE:qp!=null&&P[+qp]?P[+qp]:P[0]);
+window.__dbg={P,S,applyAll,same,open,randomProblem,flip,turn,push,MINE,get boards(){return boards;}};
 </script>
 </body>
 </html>
