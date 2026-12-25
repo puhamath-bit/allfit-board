@@ -1,8 +1,20 @@
 [
  {
+  "file": "allfit-intro-mini.html",
+  "title": "올핏 소개 · 축약판",
+  "sub": "설명회 끝 마무리용 · 5장",
+  "shelf": "설명회"
+ },
+ {
+  "file": "allfit-intro-baegot.html",
+  "title": "올핏 소개 · 배곧캠퍼스",
+  "sub": "배곧 설명회용 · 12장",
+  "shelf": "설명회"
+ },
+ {
   "file": "allfit-intro.html",
-  "title": "올핏 소개 (온라인 설명회용)",
-  "sub": "자랑거리 · 수업 질문 · 온라인 후기 · 32장",
+  "title": "올핏 소개 · 전체판 (온라인)",
+  "sub": "자랑거리 · 수업 질문 · 후기 · 40장",
   "shelf": "설명회"
  },
  {
