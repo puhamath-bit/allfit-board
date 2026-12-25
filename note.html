@@ -9,7 +9,7 @@
 <script>
 (function(){
 const q=new URLSearchParams(location.search),id=q.get('id'),imp=q.get('imp');
-const eng=new URL('board.js?v=20261221h',location.href).href;
+const eng=new URL('board.js?v=20261226a',location.href).href;
 if(imp){const html=localStorage.getItem('allfit-imp:'+imp);if(!html){document.write('<p style="color:#fff">불러온 파일을 찾지 못했어요.</p>');return}
   const inj='<script>window.BOARD_CFG={key:"imp:'+imp+'"}<\/script><script src="'+eng+'"><\/script>';
   let h=html.replace(/<script[^>]*board\.js[^>]*><\/script>/i,'');
