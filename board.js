@@ -146,9 +146,9 @@ addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoomAt(view.z*(e.d
 function cancelDraw(){clearTimeout(holdT);drawing=null;lassoPath=null;if(drag&&xf){drag=null;xf=null}else drag=null;activeId=null;rebuild()}
 
 // ---------------- ink model ----------------
-const COLORS=[['#2EF2C2','민트'],['#FF4FA3','핑크'],['#FFE94D','옐로'],['#3DA9FF','블루'],['#C6FF3D','라임'],['#FF8A3D','오렌지'],['#FFFFFF','흰색'],['#111111','검정']];
-const PEN_WS=[3,5,9],HL_WS=[16,26,38],ER_W=34,SE_R=18,HOLD_MS=550;
-let mode=lessonSlides.length?'':'pen',color='#2EF2C2',widx=1,drawing=null,holdT=null,anchor=null,penSeen=false,activeId=null;
+const COLORS=[['#5CFFD6','민트'],['#FF8CC6','핑크'],['#FFE94D','옐로'],['#7CCBFF','블루'],['#C6FF3D','라임'],['#FFAE70','오렌지'],['#FFFFFF','흰색'],['#111111','검정']];
+const PEN_WS=[4,6.5,10],HL_WS=[16,26,38],ER_W=34,SE_R=18,HOLD_MS=550;
+let mode=lessonSlides.length?'':'pen',color='#5CFFD6',widx=1,drawing=null,holdT=null,anchor=null,penSeen=false,activeId=null;
 let sel=null,lassoPath=null,drag=null,xf=null;
 const HIST={},REDO={};
 const pid=()=>pages[cur].dataset.id;
@@ -171,7 +171,7 @@ function drawStroke(g,s){g.save();g.globalAlpha=s.a??1;
   if(s.t==='img'){const[a,b]=s.p,im=imgOf(s.src);if(im.complete&&im.naturalWidth)g.drawImage(im,a[0],a[1],b[0]-a[0],b[1]-a[1]);else{g.strokeStyle='#555';g.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}g.restore();return}
   if(s.t==='txt'){g.fillStyle=s.c;g.font=`${s.z||34}px 'Bahnschrift SemiBold Condensed','Malgun Gothic',sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(s.s,s.p[0][0],s.p[0][1]);g.restore();return}
   g.lineCap='round';g.lineJoin='round';g.strokeStyle=s.c;g.lineWidth=s.w;
-  if(s.g){g.shadowColor=s.c;g.shadowBlur=14}
+  // 2026-12-28 원장님: 네온 번짐(shadowBlur) 삭제, 선명한 선만
   if(s.p.length===1){g.fillStyle=s.c;g.beginPath();g.arc(s.p[0][0],s.p[0][1],s.w/2,0,7);g.fill()}
   else{path(g,s.p,s.closed);g.stroke()}
   g.restore()}
@@ -327,6 +327,7 @@ async function buildBox(pm,noAns){document.getElementById('printbox')?.remove();
     if(noAns){cl.querySelectorAll('[data-ans],.ans').forEach(e=>e.remove());cl.querySelectorAll('.pill').forEach(e=>{if(/^\s*정답/.test(e.textContent))e.remove()})}
     const blank=pg.classList.contains('blank');
     if(blank){const g=/grid/.test(pg.className),w=/bg-white|bg-wgrid/.test(pg.className);if(pm)cl.className='slide blank on '+(g?'bg-wgrid':'bg-white');inner.style.background=pm||w?'#fff':'#000'}
+    if(!pm&&!blank)inner.style.background=cs.backgroundColor;
     inner.appendChild(cl);sc.appendChild(inner);pp.appendChild(sc);box.appendChild(pp);if(pm&&!blank)recolor(inner);
     const im=new Image();im.className='pink';im.src=inkImage(pg.dataset.id,pm);sc.appendChild(im);imgs.push(im)});
   await Promise.all(imgs.map(i=>i.decode().catch(()=>{})));return box}

@@ -50,4 +50,4 @@ addEventListener('pointerdown',ev=>{eat=false;if(ev.target.closest&&ev.target.cl
  else{const t=T().find(e=>hit(e,ev.clientX,ev.clientY));if(t){t.classList.toggle('op');done=true}}
  if(done){lab();eat=true;ev.stopImmediatePropagation();ev.preventDefault()}},true);
 ['pointerup','click'].forEach(n=>addEventListener(n,ev=>{if(eat){ev.stopImmediatePropagation();ev.preventDefault();if(n=='click')eat=false}},true))}
-</script><script src="board.js?v=20261226a"></script></body></html>
+</script><script src="board.js?v=20261228b"></script></body></html>
